@@ -1,10 +1,10 @@
 {
-  "name": "Gjuha Filmike",
-  "short_name": "Gjuha Filmike",
+  "name": "NEXTSHOT",
+  "short_name": "NEXTSHOT",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#101114",
-  "theme_color": "#101114",
+  "background_color": "#f4f2ed",
+  "theme_color": "#203c32",
   "lang": "sq",
   "icons": [
     {
