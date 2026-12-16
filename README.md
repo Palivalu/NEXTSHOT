@@ -1,44 +1,43 @@
-# GJUHA FILMIKE
+# NEXTSHOT
 
-A film-language learning and reference application in Albanian, built from the Albanian final source package and the German reference structure.
+**FILM KNOWLEDGE. FOR LIFE.**
 
-## Development status
+An offline-first film-education and professional reference platform. Gjuha Filmike is the first established educational collection within NEXTSHOT.
 
-- Stable baseline: `main` (kept untouched).
-- Active development: `platform-foundation`.
-- Review: [Pull Request #1](https://github.com/Palivalu/GjuhaFilmike/pull/1) — draft, not merged.
-- Builds: [GitHub Actions](https://github.com/Palivalu/GjuhaFilmike/actions).
+**Approved homepage sentence:** “Njohuri, mjete dhe metoda për të kuptuar, analizuar dhe realizuar filma.”
 
-## Included in the development branch
+## Product purpose
 
-- A–Z film terminology glossary: 426 entries.
-- Topic browser reconstructed from the German source hierarchy: 27 categories, 136 placements, 113 unique linked pages.
-- Analysis/checklist material: 35 tools.
-- Albanian legacy dictionary illustrations with repaired relative paths and source-completion corrections.
-- Local book editor with nested chapters/subchapters, cover preview, text, image, video and PDF blocks.
-- Student-facing book shelf and structured chapter reader with local draft/published visibility.
-- Local JSON backup/restore for book structures and linked media.
-- Mobile scrolling, safe-area and fixed-navigation improvements.
+- **Education** — structured learning, courses, exercises and teacher workflows.
+- **Pocket reference** — a permanent filmmaking reference students can keep after graduation.
+- **Studio practice** — practical resources, examples, workflows and tools.
 
-## Downloading the Android test build
+The canonical content layer remains the book system and its complete hierarchy. A connected learning layer will add knowledge relationships, competencies, prerequisites, activities and explainable recommendations; it must not replace or flatten the books.
 
-1. Open [GitHub Actions](https://github.com/Palivalu/GjuhaFilmike/actions).
-2. Open the latest successful **Build Gjuha Filmike APK** run.
-3. Download the `Gjuha-Filmike-APK` artifact and extract `app-debug.apk`.
-4. Install it on Android. This is a debug test build, not a production-signed release.
+## Repository and safety
 
-The `Gjuha-Filmike-Modern-Development-ZIP` artifact is the complete updated Android/web project source. It is for development, not Android installation.
+- Active development: [`development`](https://github.com/Palivalu/NEXTSHOT/tree/development).
+- Stable branch: `main` — intentionally untouched.
+- Original source: [`Palivalu/GjuhaFilmike`](https://github.com/Palivalu/GjuhaFilmike), preserved separately.
+- Imported application: `app/Gjuha-Filmike-Final/`.
+- Retained source archive: `source-archives/Gjuha-Filmike-Final.zip`.
 
-## Master roadmap
+Read [`docs/NEXTSHOT-HANDOVER.md`](docs/NEXTSHOT-HANDOVER.md) before changing architecture. It preserves the original BigBang decisions, implementation gates, status and next execution sequence. The 36-step scope remains in [`docs/MASTER-ROADMAP.md`](docs/MASTER-ROADMAP.md).
 
-The complete 36-step implementation, testing and future-book plan is tracked in [docs/MASTER-ROADMAP.md](docs/MASTER-ROADMAP.md). These are planned items, not a claim that they are already functional. The roadmap also defines the requirement for locally bundled, offline-ready book media in the APK and explains the distinction between app-bundled assets and device-local uploads.
+## Current implementation status
 
-## Current limitations
+The original application, Albanian content corpus, category hierarchy, offline media and local book editor/reader have been transferred and extended. The development workflow has produced Android debug APKs. Audio blocks and structured media metadata have been added to the local editor.
 
-The book editor, administrator PIN, draft/published state, books and media are stored locally on one device/browser. There are not yet secure shared teacher/student accounts, server-enforced permissions, cloud media storage, course enrollment or synchronization across devices. The proposed backend and teaching workflows are documented in [docs/PLATFORM-ARCHITECTURE.md](docs/PLATFORM-ARCHITECTURE.md).
+The central learning dependency graph, explainable next-step engine, student/teacher workflows, secure server-side accounts, immutable publishing/version history and real-device release QA are **not yet implemented or release-verified**. The local PIN is not secure authentication. Backup restore still requires a non-destructive recovery design and a real-data round-trip test.
 
-The source comparison confirms page and illustration parity, but full human terminology and sentence-level proofreading of all 426 entries remains outstanding. Real Android-device testing of scrolling, media playback, backup/restore and responsive layouts is also required before release.
+## Android development build
 
-## Build overview
+Open [GitHub Actions](https://github.com/Palivalu/NEXTSHOT/actions), select the latest successful build and download the APK artifact. This is a debug test build, not a production-signed release. Install and test on an Android device; CI success alone is not device QA.
 
-The workflow extracts the exact Albanian final ZIP, applies the source-controlled navigation, editor, reader, media-path and source-completion scripts, validates the result, then builds the Android debug APK and development ZIP. See [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml).
+## Working rules
+
+- Preserve existing content, IDs, hierarchy, media, credits and working functions.
+- Keep essential approved learning media inside the app/offline package; external links are supplementary.
+- Track rights and attribution; discoverability is not permission to republish.
+- Work on `development`; do not modify `main` or merge source PRs without explicit approval.
+- Mark features as implemented, partial, planned or unverified based on evidence, not documentation alone.
