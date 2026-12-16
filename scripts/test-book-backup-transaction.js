@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs');
 const app=fs.readFileSync('app/Gjuha-Filmike-Final/www/app.js','utf8');
-const start=app.indexOf('async function importBooksBackup(file){'),end=app.indexOf("\\n$('#exportBooksBackup')",start);
+const start=app.indexOf('async function importBooksBackup(file){'),end=app.indexOf("\n$('#exportBooksBackup')",start);
 if(start<0||end<0)throw new Error('Book backup importer is missing');
 const code=app.slice(start,end);
 const checks=[
