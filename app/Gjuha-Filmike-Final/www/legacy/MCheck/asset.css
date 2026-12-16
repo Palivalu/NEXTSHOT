@@ -1,0 +1,229 @@
+/*
+ * $Id: asset.css 32016 2013-04-24 15:41:11Z robertj $
+ */
+ 
+body
+{
+	font-family: helvetica;
+	font-size: 100%;
+	line-height: 1.4em;
+	word-wrap: break-word;
+	-webkit-text-size-adjust: none;
+	-webkit-touch-callout: none;
+	-webkit-animation-name: FadeInAnimation;
+	-webkit-animation-duration: 0.5s;
+}
+
+body[orient='landscape']
+{
+	font-size: 120%;
+}
+
+@media screen and (orientation: landscape)
+{
+	body
+	{
+		font-size: 120%;
+	}
+}
+
+@media only screen and (min-device-width: 768px)
+{
+	body
+	{
+		font-size: 120%;
+	}
+}
+
+a, a:active, a:visited
+{
+	text-decoration: none;
+	color: #213f75 !important;
+}
+
+/*
+ * Animation Definitions
+ */
+@-webkit-keyframes FadeInAnimation
+{
+	from {
+		opacity: 0;
+		-webkit-transition: opacity;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* counter */
+
+.counter_small
+{
+	width: 42px;
+	height: 25px;
+	padding: 4px 1px 6px 5px;
+	margin: 0;
+	color: #fff;
+	font-size: 28px;
+	line-height: 26px;
+	letter-spacing: 0.16em;
+	text-align: right;
+	background: url(Images/bg_small.png) transparent no-repeat;
+	clear: both;
+}
+
+.counterbox_small
+{
+	padding: 0;
+	margin: 0;
+	overflow: auto;
+}
+
+.counterbox_small table
+{
+	width: 100%;
+}
+
+.counterbox_small td
+{
+	border-bottom: 1px solid #aaa;
+}
+
+.button_minus, .button_zero
+{
+	background: #fff;
+	border: 1px solid #aaa;
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom-left-radius: 4px;
+	color: #052E6D;
+	width: 20px !important;
+	height: 20px !important;
+	padding: 0 0 2px 0;
+	margin: 6px 4px 8px 0;
+}
+
+.table-input 
+{
+	position: relative !important;
+	left: auto !important;
+	top: auto !important;
+	width: auto !important;
+	height: auto !important;
+}
+
+.captions
+{
+	width: 100%;
+	float: left;
+	clear: both;
+	padding: 0;
+	margin: 0;
+}
+
+.captions p
+{
+	float: left;
+	padding: 0;
+	margin: 0;
+}
+
+.arrows
+{
+	padding: 0;
+	margin: 10px 0 10px 0;
+}
+
+.arrow-left
+{
+	width: 0;
+	height: 0;
+	border-top: 0.6em solid transparent;
+	border-bottom: 0.6em solid transparent;
+	border-right: 0.6em solid #aaa;
+}
+
+.arrow-right
+{
+	width: 0;
+	height: 0;
+	border-top: 0.6em solid transparent;
+	border-bottom: 0.6em solid transparent;
+	border-left: 0.6em solid #aaa;
+}
+
+.linie
+{
+	border: none;
+	border-top: 1px solid #aaa;
+	background-color: #fff;
+	height: 1px;
+}
+
+/*
+ * jQuery Mobile
+ */
+
+
+h1
+{
+    font-size: 110%;
+    color: #213f75;
+    text-shadow: none;
+}
+
+/* adjust content's padding */
+.ui-content
+{
+    padding: 10px !important;
+}
+
+/* we want normal-weighted links... */
+.ui-link
+{
+    font-weight: inherit !important;
+}
+
+/* ... and boxes. */
+.ui-checkbox .ui-btn,
+.ui-radio .ui-btn
+{
+    font-weight: inherit !important;
+}
+
+/* represents the right side of a slider axis */
+.slider-axis .ui-block-b
+{
+    text-align: right;
+}
+
+/* full-slider: a ui-slider with 100% width */
+.full-slider .ui-slider .ui-slider-track
+{
+    margin: 0;
+}
+
+.full-slider .ui-slider .ui-input-text
+{
+    display: none;
+}
+
+/* tips */
+.tip
+{
+    max-width: 350px;
+}
+
+/* links to tips */
+a[data-rel="popup"]
+{
+    border-bottom: 1px dotted;
+}
+
+/* notes */
+.note
+{
+    font-size: smaller;
+    color: darkgray;
+}
