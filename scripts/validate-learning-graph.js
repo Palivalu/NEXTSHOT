@@ -6,10 +6,10 @@ const schema=JSON.parse(fs.readFileSync(path.resolve('platform-data/schemas/lear
 const input=process.argv[2] || 'platform-data/fixtures/learning-graph-v1.valid.json';
 const bundle=JSON.parse(fs.readFileSync(path.resolve(input),'utf8'));
 const errors=[];
+const fail=m=>errors.push(m);
 const schemaRefs=[];
 (function scan(value,where){if(!value||typeof value!=='object')return;if(typeof value.$ref==='string')schemaRefs.push({ref:value.$ref,where});for(const [key,child] of Object.entries(value))scan(child,where+'.'+key);})(schema,'schema');
 for(const item of schemaRefs){if(!item.ref.startsWith('#/$defs/'))fail('Unsupported schema reference '+item.ref);else if(!schema.$defs[item.ref.slice('#/$defs/'.length)])fail('Unresolved schema reference '+item.ref);}
-const fail=m=>errors.push(m);
 const required=(o,keys,label)=>keys.forEach(k=>{if(o[k]===undefined)fail(label+' missing '+k);});
 const ids=new Set();
 const add=(items,type)=>{for(const x of items||[]){if(!x.id)fail(type+' without id');else if(ids.has(x.id))fail('Duplicate id: '+x.id);else ids.add(x.id);}};
