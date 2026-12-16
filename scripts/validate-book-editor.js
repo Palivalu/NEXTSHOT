@@ -14,7 +14,7 @@ const requiredHtml = [
 ];
 const requiredJs = [
   'BOOK_ASSET_DB','function openBookEditor','function openBookReader','function drawBookReaderToc','function renderBookShelf','function visibleBooks','function renderChapterTree',
-  'function renderChapterEditor','data-openbook','data-readchapter',"$('#bookStatusInput').value","b.status=$('#bookStatusInput').value","libTab='books'",'function createBook','function persistBook',
+  'function renderChapterEditor','data-openbook','data-readchapter',"$('#bookStatusInput').value","const requestedStatus=$('#bookStatusInput').value","libTab='books'",'function createBook','function persistBook',
   'data-editbook','data-chapter','data-addblock','data-blockfile',
   'saveBookAsset','getBookAsset','bookEditorBack','addSubchapterBtn',
   'saveBookBtn','bookCoverInput','renderBookCoverPreview','activeBookId=b.id','data-moveblock','data-movechapter','data-removechapter','function collectBookAssetIds','function exportBooksBackup','function importBooksBackup','gjuha-filmike-books-backup','booksBackupFile'
