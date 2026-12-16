@@ -18,6 +18,9 @@ if(!icon.includes('aria-label="NEXTSHOT"')||!icon.includes('#203c32'))throw new 
 const adaptiveIcon=fs.readFileSync(path.resolve('android-res-overrides/mipmap-anydpi-v26/ic_launcher.xml'),'utf8');
 const iconForeground=fs.readFileSync(path.resolve('android-res-overrides/drawable/ic_launcher_foreground.xml'),'utf8');
 if(!adaptiveIcon.includes('@drawable/ic_launcher_foreground')||!iconForeground.includes('#F4F0E7'))throw new Error('NEXTSHOT Android adaptive launcher icon is incomplete');
+const nativeStrings=fs.readFileSync(path.resolve('android-res-overrides/values/strings.xml'),'utf8');
+if(!nativeStrings.includes('<string name="app_name">NEXTSHOT</string>'))throw new Error('Native Android launcher label must be NEXTSHOT');
+if(!css.includes('padding-top: 32px !important')||!css.includes('min-height: 108px !important'))throw new Error('Android header must reserve status-bar space');
 if(capacitor.appName!=='NEXTSHOT')throw new Error('Android launcher label must be NEXTSHOT');
 if(JSON.stringify(graph)!==JSON.stringify(packagedGraph))throw new Error('Packaged offline graph differs from canonical validated fixture');
 if(!precache.includes('./learning-graph-demo.json'))throw new Error('Learning graph is missing from offline precache manifest');
