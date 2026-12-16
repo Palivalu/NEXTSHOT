@@ -54,7 +54,8 @@ jobs:
           unzip -q /tmp/nextshot-source/Gjuha-Filmike-Final.zip -d /tmp/nextshot-source/unpacked
           test -f /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/package.json
           test -f /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/www/index.html
-          rsync -a --exclude='.github/' /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/ app/
+          cp -a /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/. app/
+          test -f app/SOURCE-AUDIT.md
           cp app/SOURCE-AUDIT.md docs/ORIGINAL-SOURCE-AUDIT.md
           rm -rf transfer-staging
           cat > docs/SOURCE-TRANSFER-RECORD.md <<'EOF'
