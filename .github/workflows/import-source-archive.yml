@@ -43,7 +43,7 @@ jobs:
           echo MARKER-2
           cat transfer-staging/Gjuha-Filmike-Final.zip.b64.* | tr -d '\r\n' | base64 -d > /tmp/nextshot-source/Gjuha-Filmike-Final.zip
           actual=$(git hash-object /tmp/nextshot-source/Gjuha-Filmike-Final.zip)
-          test "$actual" = "46beb8bd81577fcb371542a6a4e2f7865db98a6"
+          test "$actual" = "46beb8bd81577fcb3715426a0a4e2f7865db98a6"
           echo MARKER-3
           unzip -tq /tmp/nextshot-source/Gjuha-Filmike-Final.zip
           echo MARKER-4
@@ -69,7 +69,7 @@ jobs:
           - Source commit: d3a2836cbd4c5645a8716bfd8ccf16b1c2a8403d
           - Canonical application archive: Gjuha-Filmike-Final.zip
           - Application version: 1.1.0
-          - Original Git blob SHA-1: 46beb8bd81577fcb371542a6a4e2f7865db98a6
+          - Original Git blob SHA-1: 46beb8bd81577fcb3715426a0a4e2f7865db98a6
           - Transfer verification: reconstructed archive Git blob hash matched the source repository; ZIP integrity test passed.
           - Application location: app/Gjuha-Filmike-Final/
           - Original archive retained at: source-archives/Gjuha-Filmike-Final.zip
