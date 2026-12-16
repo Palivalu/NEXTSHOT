@@ -1,0 +1,176 @@
+name: Import verified Gjuha Filmike source and build NEXTSHOT
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - ".github/workflows/import-source-archive.yml"
+      - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nextshot-source-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out NEXTSHOT development
+        uses: actions/checkout@v4
+        with:
+          ref: development
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+          cmdline-tools-version: latest
+
+      - name: Reconstruct and verify exact source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/nextshot-source source-archives app docs
+          cat transfer-staging/Gjuha-Filmike-Final.zip.b64.* | tr -d '\r\n' | base64 -d > /tmp/nextshot-source/Gjuha-Filmike-Final.zip
+          actual=$(git hash-object /tmp/nextshot-source/Gjuha-Filmike-Final.zip)
+          test "$actual" = "46beb8bd81577fcb371542a6a4e2f7865db98a6"
+          unzip -tq /tmp/nextshot-source/Gjuha-Filmike-Final.zip
+          cp /tmp/nextshot-source/Gjuha-Filmike-Final.zip source-archives/
+          unzip -q /tmp/nextshot-source/Gjuha-Filmike-Final.zip -d /tmp/nextshot-source/unpacked
+          test -f /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/package.json
+          test -f /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/www/index.html
+          rsync -a --exclude='.github/' /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/ app/
+          cp app/SOURCE-AUDIT.md docs/ORIGINAL-SOURCE-AUDIT.md
+          rm -rf transfer-staging
+          cat > docs/SOURCE-TRANSFER-RECORD.md <<'EOF'
+          # NEXTSHOT source transfer record
+
+          - Destination: Palivalu/NEXTSHOT
+          - Working branch: development
+          - Source repository: Palivalu/GjuhaFilmike
+          - Source branch: platform-redesign
+          - Source commit: d3a2836cbd4c5645a8716bfd8ccf16b1c2a8403d
+          - Canonical application archive: Gjuha-Filmike-Final.zip
+          - Application version: 1.1.0
+          - Original Git blob SHA-1: 46beb8bd81577fcb371542a6a4e2f7865db98a6
+          - Transfer verification: reconstructed archive Git blob hash matched the source repository; ZIP integrity test passed.
+          - Application location: app/
+          - Original archive retained at: source-archives/Gjuha-Filmike-Final.zip
+          - The source repository and its main branch were not modified.
+          - The two additional source archives were independently hash-verified; their originals remain in the source repository.
+          EOF
+
+      - name: Apply verified platform migration scripts to imported app
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp platform-data/category-index.sq.json app/www/category-index.sq.json
+          node scripts/apply-category-navigation.js app/www
+          node scripts/apply-book-editor.js app/www
+          node scripts/apply-book-reader.js app/www
+          node scripts/apply-source-completions.js app/www
+          node scripts/apply-media-path-fixes.js app/www
+          node scripts/validate-media-paths.js app/www
+          node scripts/audit-content-media.js app/www
+          node scripts/validate-content-schema.js
+          node scripts/test-local-book-migration.js
+          node scripts/validate-source-completions.js app/www
+          node scripts/apply-mobile-experience.js app/www
+          node scripts/validate-mobile-experience.js app/www
+          node --check scripts/apply-platform-redesign.js
+          node scripts/apply-platform-redesign.js app/www
+          node scripts/apply-approved-terminology.js app/www
+          node --check app/www/app.js
+          node scripts/validate-platform-redesign.js app/www
+          node scripts/validate-book-editor.js app/www
+
+      - name: Verify preserved educational content and offline media
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const www = 'app/www';
+          const content = JSON.parse(fs.readFileSync(path.join(www, 'content-index.json'), 'utf8'));
+          const map = JSON.parse(fs.readFileSync(path.join(www, 'category-index.sq.json'), 'utf8'));
+          const counts = {categories:0, placements:0, files:[]};
+          const walk = nodes => nodes.forEach(node => {
+            if (typeof node === 'string') { counts.placements++; counts.files.push(node); }
+            else { counts.categories++; walk(node.children || []); }
+          });
+          walk(map.tree);
+          const unique = new Set(counts.files);
+          if (content.terms.length !== 426) throw new Error('Glossary count mismatch: '+content.terms.length);
+          if (content.checks.length !== 35) throw new Error('Checklist count mismatch: '+content.checks.length);
+          if (content.supplements.length !== 11) throw new Error('Supplement count mismatch: '+content.supplements.length);
+          if (counts.categories !== 27 || counts.placements !== 136 || unique.size !== 113) throw new Error('Category map mismatch: '+JSON.stringify(counts));
+          const precache = JSON.parse(fs.readFileSync(path.join(www, 'precache-manifest.json'), 'utf8'));
+          const missing = precache.filter(item => item.startsWith('./') && !fs.existsSync(path.join(www, item.slice(2))));
+          if (missing.length) throw new Error('Offline precache contains missing files: '+missing.slice(0,20).join(', '));
+          console.log('Verified 426 glossary entries, 35 checklists, 11 supplements, 27 categories, 136 placements, 113 unique pages.');
+          console.log('Offline precache entries: '+precache.length+'; all local precache paths resolve.');
+          NODE
+
+      - name: Commit imported and verified application source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app source-archives docs/ORIGINAL-SOURCE-AUDIT.md docs/SOURCE-TRANSFER-RECORD.md transfer-staging
+          git commit -m "Import verified Gjuha Filmike 1.1.0 app and offline resources"
+          git push origin HEAD:development
+
+      - name: Install app dependencies and validate build
+        working-directory: app
+        run: |
+          set -euo pipefail
+          npm install
+          npm run build
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+
+      - name: Build installable Android APK
+        working-directory: app/android
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXTSHOT-Gjuha-Filmike-1.1.0-APK
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Package imported application source
+        run: |
+          set -euo pipefail
+          zip -qr NEXTSHOT-application-source.zip app docs platform-data scripts source-archives README.md
+      - name: Upload application source package
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXTSHOT-application-source
+          path: NEXTSHOT-application-source.zip
+          if-no-files-found: error
+          retention-days: 30
