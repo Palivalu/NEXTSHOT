@@ -140,7 +140,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git status --short | head -80
+          git status --short | sed -n '1,80p'
           git commit -m "Import verified Gjuha Filmike 1.1.0 application and offline media"
           git push origin HEAD:development
 
