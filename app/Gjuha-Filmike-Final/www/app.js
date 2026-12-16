@@ -126,7 +126,7 @@ function importBackup(file){
  if(!file)return;
  if(file.size>100*1024*1024){toast('Kopja rezervë është mbi kufirin 100 MB.');return;}
  const r=new FileReader();
- r.onload=()=>{
+ r.onload=async()=>{
   try{
    const x=validateAppBackup(JSON.parse(r.result));
    const cleanOverrides={};for(const [k,v] of Object.entries(x.overrides||{}))cleanOverrides[k]={title:String(v.title||''),body:cleanHtml(v.body||'')};
@@ -135,10 +135,17 @@ function importBackup(file){
    const next={...saved,overrides:cleanOverrides,customEntries:cleanCustom,books:x.books||[],bookmarks:x.bookmarks||[],notes:x.notes||{},studioProjects:x.studioProjects||[],...(importedLearning?{learning:importedLearning}:{})};
    const serialized=JSON.stringify(next);
    if(serialized.length>80*1024*1024)throw new Error('Të dhënat e kopjes rezervë kalojnë kufirin e ruajtjes lokale.');
-   const previous=saved;
-   try{localStorage.setItem(STORE,serialized);}catch(storageError){throw new Error('Nuk ka hapësirë të mjaftueshme. Të dhënat ekzistuese nuk u ndryshuan.');}
+   const previousSerialized=localStorage.getItem(STORE);
+   try{
+    localStorage.setItem(STORE,serialized);
+    const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('GjuhaFilmikeDB',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('state'))req.result.createObjectStore('state');};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Databaza lokale nuk u hap.'));});
+    await new Promise((resolve,reject)=>{const tx=db.transaction('state','readwrite');tx.objectStore('state').put(next,'app');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Ruajtja e kopjes rezervë dështoi.'));tx.onabort=()=>reject(tx.error||new Error('Ruajtja e kopjes rezervë u ndërpre.'));});
+    db.close();
+   }catch(storageError){
+    if(previousSerialized===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,previousSerialized);
+    throw new Error('Rikthimi nuk u ruajt plotësisht. Të dhënat ekzistuese nuk u ndryshuan. '+storageError.message);
+   }
    saved=next;
-   try{const req=indexedDB.open('GjuhaFilmikeDB',1);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('state','readwrite');tx.objectStore('state').put(saved,'app');tx.onabort=()=>console.warn('IndexedDB backup mirror failed; localStorage snapshot retained');};}catch(e){console.warn('IndexedDB backup mirror unavailable',e);}
    renderAdmin();renderLibrary();renderStudioProjects();toast('Kopja rezervë u rikthye. Projektet dhe të dhënat lokale u ruajtën.');
   }catch(err){console.error('Backup import rejected without replacing current data',err);toast('Importi u refuzua: '+err.message);}
  };
