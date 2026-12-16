@@ -178,3 +178,12 @@ html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;over
 
 /* Searchable discipline destinations: source-linked, honest about curriculum status. */
 .discipline-index{margin:24px 0 34px}.discipline-index-head{padding:22px;background:#eeece5;border:1px solid #dedbd1}.discipline-index-head>p{max-width:760px;color:#626b63;line-height:1.7;font-size:14px}.discipline-search-label{display:block;margin:20px 0 7px;font-size:10px;letter-spacing:.14em;font-weight:700;color:#69736a}.discipline-index-head input{width:100%;max-width:620px;min-height:48px;border:1px solid #c9c8bd;background:#fffefa;padding:12px 14px;border-radius:2px;color:#26372f}.discipline-result-count{font-size:11px!important;letter-spacing:.04em}.discipline-term-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.discipline-term{display:grid;gap:7px;text-align:left;padding:17px;background:#fffefa;border:1px solid #e0ded5;color:#27382f;cursor:pointer;min-width:0}.discipline-term>span{font-size:9px;letter-spacing:.16em;color:#a16f53}.discipline-term>b{font:normal 21px/1.2 Georgia,serif;overflow-wrap:anywhere}.discipline-term>small{font-size:12px;line-height:1.55;color:#70776f}.discipline-term>i{font-size:10px;font-style:normal;color:#93694f}.discipline-source-note{font-size:11px;line-height:1.65;color:#72786f;margin-top:18px;padding-top:14px;border-top:1px solid #dedbd1}@media(max-width:650px){.discipline-term-list{grid-template-columns:1fr}.discipline-index-head{padding:17px}.discipline-term{padding:15px}}
+
+.book-version-history{margin:28px 0;padding:20px;border:1px solid var(--line,#d8d8d2);border-radius:18px;background:var(--surface,#fff)}
+.book-version-head,.book-version-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.book-version-head h3{margin:5px 0 0;font-size:1.1rem}
+.book-version-head>span,.book-version-row small{color:var(--muted,#777);font-size:.78rem}
+.book-version-row{padding:14px 0;border-top:1px solid var(--line,#ddd)}
+.book-version-row>div{display:grid;gap:4px}
+.book-version-row button{flex-shrink:0}
+@media(max-width:520px){.book-version-row{align-items:flex-start;flex-direction:column}.book-version-row button{width:100%}}
