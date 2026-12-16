@@ -13,6 +13,7 @@ on:
       - "docs/**"
       - "README.md"
       - "source-archives/**"
+      - "android-res-overrides/**"
       - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
 
 permissions:
@@ -185,6 +186,7 @@ jobs:
           cp ../../android-res-overrides/mipmap-anydpi-v26/ic_launcher_round.xml android/app/src/main/res/mipmap-anydpi-v26/
           cp ../../android-res-overrides/drawable/ic_launcher_foreground.xml android/app/src/main/res/drawable/
           cp ../../android-res-overrides/values/ic_launcher_background.xml android/app/src/main/res/values/
+          cp ../../android-res-overrides/values/strings.xml android/app/src/main/res/values/strings.xml
 
       - name: Test non-destructive book backup migration
         run: node scripts/test-book-backup-migration.js
