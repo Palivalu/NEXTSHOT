@@ -1,5 +1,7 @@
 name: Import verified Gjuha Filmike source and build NEXTSHOT
 
+# Re-run source transfer verification and first full NEXTSHOT Android build.
+
 on:
   push:
     branches: [development]
