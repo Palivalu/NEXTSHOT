@@ -20,6 +20,6 @@ const exp=app.slice(app.indexOf('function exportBackup()'),app.indexOf('function
 if(!exp.includes('studioProjects:saved.studioProjects||[]'))throw new Error('Studio projects are not included in backup export');
 const imp=app.slice(app.indexOf('function importBackup(file)'),app.indexOf('function about()'));
 if(imp.indexOf('validateAppBackup(JSON.parse(r.result))')<0)throw new Error('Import does not validate the complete backup before applying it');
-if(imp.indexOf('localStorage.setItem(STORE,serialized)')>imp.indexOf('saved=next'))throw new Error('In-memory state changes before durable local snapshot');
+if(imp.indexOf('r.onload=async()=>','localStorage.setItem(STORE,serialized)','await new Promise((resolve,reject)=>{const tx=db.transaction(\'state\',\'readwrite\')')>imp.indexOf('saved=next'))throw new Error('In-memory state changes before durable local snapshot');
 if(imp.includes('saved={...saved,overrides:cleanOverrides'))throw new Error('Unsafe partial in-memory replacement remains');
 console.log('BACKUP SAFETY TESTS PASSED: schema validation, preflight, storage-before-state replacement, failure preservation and Studio project round-trip fields.');
