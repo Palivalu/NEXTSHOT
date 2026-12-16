@@ -125,6 +125,7 @@ jobs:
           node scripts/validate-book-editor.js "$WEB"
           node scripts/test-book-backup-migration.js
           node scripts/test-backup-safety.js
+          node scripts/test-platform-search.js
           node scripts/test-learning-graph.js
           node scripts/validate-learning-graph.js platform-data/fixtures/learning-graph-v1.valid.json
           node scripts/test-learning-ui.js
