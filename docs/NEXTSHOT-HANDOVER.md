@@ -65,6 +65,7 @@ Preserve the glossary, categories, cross-references, checklists, media, book she
 - Android debug build workflow has produced successful artifacts.
 
 ### Partial / not yet release-proven
+- A local curriculum authoring prototype is now in the learning screen for local-admin mode: create/edit/delete concepts and activities, link concepts to existing glossary entries, define prerequisite relationships, validate missing IDs/duplicate IDs/cycles, save drafts on-device, and import/export graph JSON. It does not write to canonical repository content or publish to learners automatically. CI and Android device verification are pending.
 - First local learning vertical slice is now in the app navigation: two book-linked concepts (shot size and framing), a practical analysis activity, locally persisted learner evidence, prerequisite-based next activity, local teacher review and reasoned override controls. The same graph fixture is packaged in the app and added to the offline precache. This remains a prototype until the new CI checks pass and Android device/offline behavior is tested.
 - Local book editor and reader; real device interaction QA remains.
 - Audio and metadata controls; full UI/device behavior and real user backup round-trip remain.
