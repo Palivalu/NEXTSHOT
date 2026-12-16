@@ -178,6 +178,11 @@ jobs:
           npm run build
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
+          mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable android/app/src/main/res/values
+          cp ../../android-res-overrides/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/
+          cp ../../android-res-overrides/mipmap-anydpi-v26/ic_launcher_round.xml android/app/src/main/res/mipmap-anydpi-v26/
+          cp ../../android-res-overrides/drawable/ic_launcher_foreground.xml android/app/src/main/res/drawable/
+          cp ../../android-res-overrides/values/ic_launcher_background.xml android/app/src/main/res/values/
 
       - name: Test non-destructive book backup migration
         run: node scripts/test-book-backup-migration.js
@@ -197,7 +202,7 @@ jobs:
           retention-days: 30
 
       - name: Package application source
-        run: zip -qr NEXTSHOT-application-source.zip app docs platform-data scripts source-archives README.md
+        run: zip -qr NEXTSHOT-application-source.zip app android-res-overrides docs platform-data scripts source-archives README.md
       - uses: actions/upload-artifact@v4
         with:
           name: NEXTSHOT-application-source
