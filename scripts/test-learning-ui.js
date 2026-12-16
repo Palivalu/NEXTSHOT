@@ -10,6 +10,8 @@ const schema=JSON.parse(fs.readFileSync(path.resolve('platform-data/schemas/lear
 const graph=JSON.parse(fs.readFileSync(path.resolve('platform-data/fixtures/learning-graph-v1.valid.json'),'utf8'));
 const packagedGraph=JSON.parse(fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/learning-graph-demo.json'),'utf8'));
 const precache=JSON.parse(fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/precache-manifest.json'),'utf8'));
+const capacitor=JSON.parse(fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/capacitor.config.json'),'utf8'));
+if(capacitor.appName!=='NEXTSHOT')throw new Error('Android launcher label must be NEXTSHOT');
 if(JSON.stringify(graph)!==JSON.stringify(packagedGraph))throw new Error('Packaged offline graph differs from canonical validated fixture');
 if(!precache.includes('./learning-graph-demo.json'))throw new Error('Learning graph is missing from offline precache manifest');
 const terms=new Set((content.terms||[]).map(x=>x.id));
