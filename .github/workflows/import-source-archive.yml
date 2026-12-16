@@ -18,30 +18,23 @@ jobs:
   import-and-build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out NEXTSHOT development
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: development
           fetch-depth: 0
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "22"
-
-      - name: Set up Java 21
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v3
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
           cmdline-tools-version: latest
 
-      - name: Reconstruct and verify exact source archive
+      - name: Reconstruct and verify source archive
         shell: bash
         run: |
           set -euo pipefail
@@ -51,11 +44,12 @@ jobs:
           test "$actual" = "46beb8bd81577fcb371542a6a4e2f7865db98a6"
           unzip -tq /tmp/nextshot-source/Gjuha-Filmike-Final.zip
           cp /tmp/nextshot-source/Gjuha-Filmike-Final.zip source-archives/
-          unzip -q /tmp/nextshot-source/Gjuha-Filmike-Final.zip -d /tmp/nextshot-source/unpacked
-          test -f /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/package.json
-          test -f /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/www/index.html
-          cp -a /tmp/nextshot-source/unpacked/Gjuha-Filmike-Final/. app/
-          if [ -f app/SOURCE-AUDIT.md ]; then cp app/SOURCE-AUDIT.md docs/ORIGINAL-SOURCE-AUDIT.md; fi
+          unzip -q /tmp/nextshot-source/Gjuha-Filmike-Final.zip -d app
+          test -f app/Gjuha-Filmike-Final/package.json
+          test -f app/Gjuha-Filmike-Final/www/index.html
+          if [ -f app/Gjuha-Filmike-Final/SOURCE-AUDIT.md ]; then
+            cp app/Gjuha-Filmike-Final/SOURCE-AUDIT.md docs/ORIGINAL-SOURCE-AUDIT.md
+          fi
           rm -rf transfer-staging
           cat > docs/SOURCE-TRANSFER-RECORD.md <<'EOF'
           # NEXTSHOT source transfer record
@@ -69,44 +63,45 @@ jobs:
           - Application version: 1.1.0
           - Original Git blob SHA-1: 46beb8bd81577fcb371542a6a4e2f7865db98a6
           - Transfer verification: reconstructed archive Git blob hash matched the source repository; ZIP integrity test passed.
-          - Application location: app/
+          - Application location: app/Gjuha-Filmike-Final/
           - Original archive retained at: source-archives/Gjuha-Filmike-Final.zip
           - The source repository and its main branch were not modified.
           - The two additional source archives were independently hash-verified; their originals remain in the source repository.
           EOF
 
-      - name: Apply verified platform migration scripts to imported app
+      - name: Apply platform migration scripts
         shell: bash
         run: |
           set -euo pipefail
-          cp platform-data/category-index.sq.json app/www/category-index.sq.json
-          node scripts/apply-category-navigation.js app/www
-          node scripts/apply-book-editor.js app/www
-          node scripts/apply-book-reader.js app/www
-          node scripts/apply-source-completions.js app/www
-          node scripts/apply-media-path-fixes.js app/www
-          node scripts/validate-media-paths.js app/www
-          node scripts/audit-content-media.js app/www
+          WEB=app/Gjuha-Filmike-Final/www
+          cp platform-data/category-index.sq.json "$WEB/category-index.sq.json"
+          node scripts/apply-category-navigation.js "$WEB"
+          node scripts/apply-book-editor.js "$WEB"
+          node scripts/apply-book-reader.js "$WEB"
+          node scripts/apply-source-completions.js "$WEB"
+          node scripts/apply-media-path-fixes.js "$WEB"
+          node scripts/validate-media-paths.js "$WEB"
+          node scripts/audit-content-media.js "$WEB"
           node scripts/validate-content-schema.js
           node scripts/test-local-book-migration.js
-          node scripts/validate-source-completions.js app/www
-          node scripts/apply-mobile-experience.js app/www
-          node scripts/validate-mobile-experience.js app/www
+          node scripts/validate-source-completions.js "$WEB"
+          node scripts/apply-mobile-experience.js "$WEB"
+          node scripts/validate-mobile-experience.js "$WEB"
           node --check scripts/apply-platform-redesign.js
-          node scripts/apply-platform-redesign.js app/www
-          node scripts/apply-approved-terminology.js app/www
-          node --check app/www/app.js
-          node scripts/validate-platform-redesign.js app/www
-          node scripts/validate-book-editor.js app/www
+          node scripts/apply-platform-redesign.js "$WEB"
+          node scripts/apply-approved-terminology.js "$WEB"
+          node --check "$WEB/app.js"
+          node scripts/validate-platform-redesign.js "$WEB"
+          node scripts/validate-book-editor.js "$WEB"
 
-      - name: Verify preserved educational content and offline media
+      - name: Verify educational content and offline media
         shell: bash
         run: |
           set -euo pipefail
           node <<'NODE'
           const fs = require('node:fs');
           const path = require('node:path');
-          const www = 'app/www';
+          const www = 'app/Gjuha-Filmike-Final/www';
           const content = JSON.parse(fs.readFileSync(path.join(www, 'content-index.json'), 'utf8'));
           const map = JSON.parse(fs.readFileSync(path.join(www, 'category-index.sq.json'), 'utf8'));
           const counts = {categories:0, placements:0, files:[]};
@@ -127,20 +122,19 @@ jobs:
           console.log('Offline precache entries: '+precache.length+'; all local precache paths resolve.');
           NODE
 
-      - name: Commit imported and verified application source
+      - name: Commit complete imported application
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Import verified Gjuha Filmike 1.1.0 app and offline resources"
+          git status --short | head -80
+          git commit -m "Import verified Gjuha Filmike 1.1.0 application and offline media"
           git push origin HEAD:development
 
-      - name: Install app dependencies and validate build
-        working-directory: app
+      - name: Install and prepare Android
+        working-directory: app/Gjuha-Filmike-Final
         run: |
           set -euo pipefail
           npm install
@@ -148,27 +142,23 @@ jobs:
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
 
-      - name: Build installable Android APK
-        working-directory: app/android
+      - name: Build Android APK
+        working-directory: app/Gjuha-Filmike-Final/android
         run: |
           set -euo pipefail
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
-      - name: Upload installable APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: NEXTSHOT-Gjuha-Filmike-1.1.0-APK
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          path: app/Gjuha-Filmike-Final/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
 
-      - name: Package imported application source
-        run: |
-          set -euo pipefail
-          zip -qr NEXTSHOT-application-source.zip app docs platform-data scripts source-archives README.md
-      - name: Upload application source package
-        uses: actions/upload-artifact@v4
+      - name: Package application source
+        run: zip -qr NEXTSHOT-application-source.zip app docs platform-data scripts source-archives README.md
+      - uses: actions/upload-artifact@v4
         with:
           name: NEXTSHOT-application-source
           path: NEXTSHOT-application-source.zip
