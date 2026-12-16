@@ -24,6 +24,7 @@ for(const view of ['learning','glossary','checks','library'])if(!html.includes('
 if(!html.includes('KOLEKSIONI THEMELUES I NEXTSHOT')||!html.includes('Gjuha Filmike'))throw new Error('Gjuha Filmike is not represented as the first NEXTSHOT collection');
 if(!html.includes('data-view="learning"')||!html.includes('<small>Mësimi</small>'))throw new Error('Mobile primary navigation does not expose learning');
 if(!css.includes('.nextshot-hero')||!css.includes('.nextshot-tools-grid')||!css.includes('@media(max-width:760px)'))throw new Error('NEXTSHOT responsive homepage styles are missing');
+if(!css.includes('env(safe-area-inset-top')||!css.includes('Android edge-to-edge'))throw new Error('NEXTSHOT header does not protect the brand from Android status-bar overlap');
 if(!css.includes('.learning-recommendation')||!css.includes('@media(max-width:620px)'))throw new Error('Responsive learning styles missing');
 for(const concept of graph.concepts)for(const link of concept.sourceLinks||[])if(link.kind==='term'&&!terms.has(link.targetId))throw new Error('Missing glossary source '+link.targetId);
 for(const activity of graph.activities)for(const link of activity.sourceLinks||[])if(link.kind==='term'&&!terms.has(link.targetId))throw new Error('Missing activity source '+link.targetId);
