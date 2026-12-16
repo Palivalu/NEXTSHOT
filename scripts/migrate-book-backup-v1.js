@@ -60,7 +60,7 @@ function migrateBackup(backup, options = {}) {
     contentBlocks: [], mediaAssets: [], categories: [], terms: [],
     termCategoryLinks: [], checklists: [], mediaCredits: []
   };
-  const usedNodeIds = new Set(), usedBlockIds = new Set(), referencedAssets = new Set();
+  const usedNodeIds = new Set(), usedBlockIds = new Set(), usedCreditIds = new Set(), referencedAssets = new Set();
   const allAssetIds = new Set(assetsById.keys());
   const claim = (set, id, kind) => {
     if (set.has(id)) throw new Error('Duplicate ' + kind + ' ID: ' + id);
@@ -110,6 +110,25 @@ function migrateBackup(backup, options = {}) {
             item.assetId = assetId; referencedAssets.add(assetId);
             if (block.caption) item.caption = String(block.caption);
             if (block.altText) item.altText = String(block.altText);
+            if (block.mediaCredit && typeof block.mediaCredit === 'object') {
+              const credit = block.mediaCredit;
+              const creditId = safeId(credit.id || blockId + '.credit');
+              claim(usedCreditIds, creditId, 'media credit');
+              const rights = ['verified','permission-required','restricted','public-domain','unknown'].includes(credit.rightsStatus)
+                ? credit.rightsStatus : 'unknown';
+              const record = {
+                id:creditId, author:String(credit.author || ''),
+                source:String(credit.source || 'Not provided'),
+                license:String(credit.license || 'Not provided'),
+                rightsStatus:rights
+              };
+              if (credit.attribution) record.attribution = String(credit.attribution);
+              if (credit.acquiredAt) record.acquiredAt = String(credit.acquiredAt);
+              if (Array.isArray(credit.restrictions)) record.restrictions = credit.restrictions.map(String);
+              if (credit.notes) record.notes = String(credit.notes);
+              bundle.mediaCredits.push(record);
+              item.sourceCreditId = creditId;
+            }
           }
           bundle.contentBlocks.push(item); ownBlocks.push(blockId); blockIds.push(blockId);
         });
