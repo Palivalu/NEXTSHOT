@@ -20,6 +20,10 @@ const iconForeground=fs.readFileSync(path.resolve('android-res-overrides/drawabl
 if(!adaptiveIcon.includes('@drawable/ic_launcher_foreground')||!iconForeground.includes('#F4F0E7'))throw new Error('NEXTSHOT Android adaptive launcher icon is incomplete');
 const nativeStrings=fs.readFileSync(path.resolve('android-res-overrides/values/strings.xml'),'utf8');
 if(!nativeStrings.includes('<string name="app_name">NEXTSHOT</string>'))throw new Error('Native Android launcher label must be NEXTSHOT');
+const appJs=fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/app.js'),'utf8');
+const appHtml=fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/index.html'),'utf8');
+if(!appHtml.includes('id="studioProjectList"')||!appJs.includes('function editStudioProject')||!appJs.includes('data-studio-delete')||!appJs.includes("if(name==='studio')renderStudioProjects()"))throw new Error('NEXTSHOT Studio project workspace is incomplete');
+if(!appJs.includes('saved.studioProjects')||!appJs.includes('createdAt:existing?.createdAt'))throw new Error('Studio projects must persist locally with creation/update metadata');
 if(!css.includes('padding-top: 32px !important')||!css.includes('min-height: 108px !important'))throw new Error('Android header must reserve status-bar space');
 if(capacitor.appName!=='NEXTSHOT')throw new Error('Android launcher label must be NEXTSHOT');
 if(JSON.stringify(graph)!==JSON.stringify(packagedGraph))throw new Error('Packaged offline graph differs from canonical validated fixture');
