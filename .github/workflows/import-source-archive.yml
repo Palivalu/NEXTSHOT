@@ -103,6 +103,10 @@ jobs:
             node scripts/apply-approved-terminology.js "$WEB"
           fi
 
+          node scripts/apply-book-media-enhancements.js "$WEB"
+          node scripts/test-book-media-enhancements.js
+          node --check "$WEB/app.js"
+
           node scripts/validate-media-paths.js "$WEB"
           node scripts/audit-content-media.js "$WEB"
           node scripts/validate-content-schema.js
