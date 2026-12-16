@@ -65,6 +65,7 @@ Preserve the glossary, categories, cross-references, checklists, media, book she
 - Android debug build workflow has produced successful artifacts.
 
 ### Partial / not yet release-proven
+- First local learning vertical slice is now in the app navigation: two book-linked concepts (shot size and framing), a practical analysis activity, locally persisted learner evidence, prerequisite-based next activity, local teacher review and reasoned override controls. The same graph fixture is packaged in the app and added to the offline precache. This remains a prototype until the new CI checks pass and Android device/offline behavior is tested.
 - Local book editor and reader; real device interaction QA remains.
 - Audio and metadata controls; full UI/device behavior and real user backup round-trip remain.
 - Backup conversion tests; real exported user data has not completed end-to-end reader/export/import validation.
@@ -72,9 +73,9 @@ Preserve the glossary, categories, cross-references, checklists, media, book she
 - Existing local restore remains destructive and needs a safe snapshot/transactional recovery design before reliance on user data.
 
 ### Not implemented
-- Knowledge dependency graph, competency/mastery model and explainable next-step engine.
-- Student learning map and learning/activity record.
-- Teacher override and teacher intervention workflow.
+- Production-grade mastery model and explainable recommendation engine across the curriculum.
+- Secure student learning map and server-backed learning/activity record.
+- Secure teacher override, class intervention and auditable server workflow; current teacher controls are local-only prototype controls.
 - Secure server-side teacher/student/admin identity and permissions.
 - Courses, cohorts/classes, enrollment, assignments, submissions, annotations, rubrics, grades and secure cross-device sync.
 - Immutable book publishing/version history, review/approval and rollback.
