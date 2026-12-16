@@ -6,7 +6,13 @@ on:
   push:
     branches: [development]
     paths:
-      - ".github/workflows/import-source-archive.yml"
+      - ".github/workflows/**"
+      - "app/**"
+      - "scripts/**"
+      - "platform-data/**"
+      - "docs/**"
+      - "README.md"
+      - "source-archives/**"
       - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
 
 permissions:
