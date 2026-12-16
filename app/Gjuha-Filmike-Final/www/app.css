@@ -163,3 +163,12 @@ html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;over
     padding-bottom: 8px;
   }
 }
+
+
+/* Native Android WebView: reserve the status-bar row even when WebView reports a zero safe inset. */
+@media (max-width: 760px) {
+  .topbar {
+    padding-top: 32px !important;
+    min-height: 108px !important;
+  }
+}
