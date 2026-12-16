@@ -11,6 +11,10 @@ const graph=JSON.parse(fs.readFileSync(path.resolve('platform-data/fixtures/lear
 const packagedGraph=JSON.parse(fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/learning-graph-demo.json'),'utf8'));
 const precache=JSON.parse(fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/precache-manifest.json'),'utf8'));
 const capacitor=JSON.parse(fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/capacitor.config.json'),'utf8'));
+const manifest=JSON.parse(fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/manifest.webmanifest'),'utf8'));
+const icon=fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/icons/icon.svg'),'utf8');
+if(manifest.name!=='NEXTSHOT'||manifest.short_name!=='NEXTSHOT')throw new Error('Installable app manifest must use NEXTSHOT identity');
+if(!icon.includes('aria-label="NEXTSHOT"')||!icon.includes('#203c32'))throw new Error('NEXTSHOT icon artwork is missing');
 if(capacitor.appName!=='NEXTSHOT')throw new Error('Android launcher label must be NEXTSHOT');
 if(JSON.stringify(graph)!==JSON.stringify(packagedGraph))throw new Error('Packaged offline graph differs from canonical validated fixture');
 if(!precache.includes('./learning-graph-demo.json'))throw new Error('Learning graph is missing from offline precache manifest');
