@@ -15,7 +15,7 @@ const fixture = {
     chapters:[{
       id:'chapter-existing-01',title:'Kapitulli 1',blocks:[
         {id:'text-existing-01',type:'text',content:'Teksti mbetet i paprekur.'},
-        {id:'image-existing-01',type:'image',assetId:'asset-cover',fileName:'cover.png'}
+        {id:'image-existing-01',type:'image',assetId:'asset-cover',fileName:'cover.png',caption:'Shembull kornize',altText:'Kamera në trekëmbësh',mediaCredit:{id:'credit-existing-01',author:'Autor shembulli',source:'Arkivi i kursit',license:'Leje e dhënë',rightsStatus:'verified'}}
       ],children:[{
         id:'section-existing-01',title:'Nënkapitulli',blocks:[
           {id:'video-existing-01',type:'video',assetId:'asset-video',fileName:'clip.mp4'}
@@ -39,6 +39,11 @@ assert.equal(bundle.contentBlocks.length,3);
 assert.equal(bundle.contentBlocks[0].id,'text-existing-01');
 assert.equal(bundle.contentBlocks[0].text,'Teksti mbetet i paprekur.');
 assert.equal(bundle.contentBlocks[2].assetId,'asset-video');
+assert.equal(bundle.contentBlocks[1].caption,'Shembull kornize');
+assert.equal(bundle.contentBlocks[1].altText,'Kamera në trekëmbësh');
+assert.equal(bundle.contentBlocks[1].sourceCreditId,'credit-existing-01');
+assert.equal(bundle.mediaCredits[0].rightsStatus,'verified');
+assert.equal(bundle.mediaCredits[0].source,'Arkivi i kursit');
 assert.equal(bundle.mediaAssets.length,2);
 assert.equal(bundle.mediaAssets[0].sha256,crypto.createHash('sha256').update(bytes).digest('hex'));
 assert.equal(bundle.mediaAssets[0].offlineRequired,true);
