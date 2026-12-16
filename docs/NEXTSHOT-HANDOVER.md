@@ -65,13 +65,14 @@ Preserve the glossary, categories, cross-references, checklists, media, book she
 - Android debug build workflow has produced successful artifacts.
 
 ### Partial / not yet release-proven
-- A local curriculum authoring prototype is now in the learning screen for local-admin mode: create/edit/delete concepts and activities, link concepts and activities to glossary terms, checklists, book chapters/subchapters and individual content blocks, define prerequisite relationships, validate missing IDs/duplicate IDs/cycles, save drafts on-device, and import/export graph JSON. Source links open the actual reader at the selected chapter or block. The authoring draft does not write to canonical repository content or publish to learners automatically. The glossary-only authoring slice passed CI; this expanded book-link slice awaits its own CI and Android device verification.
-- First local learning vertical slice is now in the app navigation: two book-linked concepts (shot size and framing), a practical analysis activity, locally persisted learner evidence, prerequisite-based next activity, local teacher review and reasoned override controls. The same graph fixture is packaged in the app and added to the offline precache. This remains a prototype until the new CI checks pass and Android device/offline behavior is tested.
+- A local curriculum authoring prototype is now in the learning screen for local-admin mode: create/edit/delete concepts and activities, link concepts and activities to glossary terms, checklists, book chapters/subchapters and individual content blocks, define prerequisite relationships, validate missing IDs/duplicate IDs/cycles, save drafts on-device, and import/export graph JSON. Source links open the actual reader at the selected chapter or block. The authoring draft does not write to canonical repository content or publish to learners automatically. The expanded canonical book-link authoring slice has passed CI on the development branch; Android device and offline interaction verification remain.
+- First local learning vertical slice is now in the app navigation: two book-linked concepts (shot size and framing), a practical analysis activity, locally persisted learner evidence, prerequisite-based next activity, local teacher review and reasoned override controls. The same graph fixture is packaged in the app and added to the offline precache. The learning slice has passed CI; it remains a local prototype until Android device/offline behavior is tested.
 - Local book editor and reader; real device interaction QA remains.
 - Audio and metadata controls; full UI/device behavior and real user backup round-trip remain.
 - Backup conversion tests; real exported user data has not completed end-to-end reader/export/import validation.
 - Offline precache and local media checks; full rights audit and real-device airplane-mode QA remain.
-- Existing local restore remains destructive and needs a safe snapshot/transactional recovery design before reliance on user data.
+- Existing whole-app restore remains destructive and needs a safe snapshot/transactional recovery design before reliance on user data.
+- Local curriculum editorial release workflow: validated draft submission, explicit local-admin approval, immutable numbered/timestamped published graph snapshots, student selection of the latest published snapshot, and rollback by creating a new draft from a historical version. Published versions and review state are included in offline backup export/import. CI regression checks cover review, publishing, history, rollback and backup preservation. This is local-device workflow only; it is not secure multi-user or server-backed publishing.
 
 ### Not implemented
 - Production-grade mastery model and explainable recommendation engine across the curriculum.
@@ -79,7 +80,7 @@ Preserve the glossary, categories, cross-references, checklists, media, book she
 - Secure teacher override, class intervention and auditable server workflow; current teacher controls are local-only prototype controls.
 - Secure server-side teacher/student/admin identity and permissions.
 - Courses, cohorts/classes, enrollment, assignments, submissions, annotations, rubrics, grades and secure cross-device sync.
-- Immutable book publishing/version history, review/approval and rollback.
+- Server-backed canonical book publishing/version history, secure multi-user review/approval and rollback for book content.
 - Book II curriculum and authored learning content.
 - Full editorial, rights, accessibility and actual Android device release QA.
 
