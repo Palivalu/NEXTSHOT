@@ -50,4 +50,8 @@ for(const token of releaseRequired)if(!app.includes(token))throw new Error('Curr
 for(const token of ['function normalizeLearningBackup','learning:saved.learning||{}','normalizeLearningBackup(x.learning)','publishedVersions=(Array.isArray(copy.publishedVersions)?copy.publishedVersions:[])'])if(!app.includes(token))throw new Error('Learning backup does not preserve release history: '+token);
 const releaseFn=app.slice(app.indexOf('function renderLearningReleaseManager'),app.indexOf('function renderLearningAuthoring'));
 if(!releaseFn.includes('versions.slice().reverse()')||!releaseFn.includes('publishedAt'))throw new Error('Published version history is incomplete');
+const disciplineRoutes=['theory','directing','screenwriting','generative','visual','editing','acting','productionDesign','sound','production','animation'];
+for(const key of disciplineRoutes){if(!app.includes("id:'"+key+"'")||!app.includes("renderDisciplineLanding(name)"))throw new Error('Searchable discipline destination missing: '+key);}
+if(!app.includes('function renderDisciplineLanding')||!app.includes('data-discipline-content')||!app.includes('discipline-search-label')||!css.includes('.discipline-term-list'))throw new Error('Discipline source index UI is incomplete');
+if(!app.includes('Kjo faqe është indeks navigimi i materialit ekzistues'))throw new Error('Discipline destinations must disclose that they are not authored textbook chapters');
 console.log('LEARNING UI TESTS PASSED: curriculum authoring, canonical book/source links, source-link round trip, student evidence, teacher review, editorial review requests, immutable published snapshots, version history, rollback-to-new-draft, offline backup/restore of release history and fixture parity.');
