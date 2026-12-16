@@ -40,28 +40,30 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          echo MARKER-1
           mkdir -p /tmp/nextshot-source source-archives app docs
-          echo MARKER-2
-          cat transfer-staging/Gjuha-Filmike-Final.zip.b64.* | tr -d '\r\n' | base64 -d > /tmp/nextshot-source/Gjuha-Filmike-Final.zip
-          actual=$(git hash-object /tmp/nextshot-source/Gjuha-Filmike-Final.zip)
-          test "$actual" = "46beb8bd81577fcb3715426a0a4e2f7865db98a6"
-          echo MARKER-3
-          unzip -tq /tmp/nextshot-source/Gjuha-Filmike-Final.zip
-          echo MARKER-4
-          cp /tmp/nextshot-source/Gjuha-Filmike-Final.zip source-archives/
-          echo MARKER-5
-          unzip -q /tmp/nextshot-source/Gjuha-Filmike-Final.zip -d app
-          echo MARKER-6
-          test -f app/Gjuha-Filmike-Final/package.json
-          test -f app/Gjuha-Filmike-Final/www/index.html
-          echo MARKER-7
-          if [ -f app/Gjuha-Filmike-Final/SOURCE-AUDIT.md ]; then
-            cp app/Gjuha-Filmike-Final/SOURCE-AUDIT.md docs/ORIGINAL-SOURCE-AUDIT.md
-          fi
-          rm -rf transfer-staging
-          echo MARKER-8
-          cat > docs/SOURCE-TRANSFER-RECORD.md <<'EOF'
+
+          if [ -f app/Gjuha-Filmike-Final/package.json ] && [ -f app/Gjuha-Filmike-Final/www/index.html ]; then
+            echo "Existing imported application found; validating retained source archive."
+            if [ -f source-archives/Gjuha-Filmike-Final.zip ]; then
+              actual=$(git hash-object source-archives/Gjuha-Filmike-Final.zip)
+              test "$actual" = "46beb8bd81577fcb3715426a0a4e2f7865db98a6"
+              unzip -tq source-archives/Gjuha-Filmike-Final.zip
+            fi
+          else
+            echo "No imported application found; reconstructing from staged transfer chunks."
+            test -f transfer-staging/Gjuha-Filmike-Final.zip.b64.00
+            cat transfer-staging/Gjuha-Filmike-Final.zip.b64.* | tr -d '\r\n' | base64 -d > /tmp/nextshot-source/Gjuha-Filmike-Final.zip
+            actual=$(git hash-object /tmp/nextshot-source/Gjuha-Filmike-Final.zip)
+            test "$actual" = "46beb8bd81577fcb3715426a0a4e2f7865db98a6"
+            unzip -tq /tmp/nextshot-source/Gjuha-Filmike-Final.zip
+            cp /tmp/nextshot-source/Gjuha-Filmike-Final.zip source-archives/
+            unzip -q /tmp/nextshot-source/Gjuha-Filmike-Final.zip -d app
+            test -f app/Gjuha-Filmike-Final/package.json
+            test -f app/Gjuha-Filmike-Final/www/index.html
+            if [ -f app/Gjuha-Filmike-Final/SOURCE-AUDIT.md ]; then
+              cp app/Gjuha-Filmike-Final/SOURCE-AUDIT.md docs/ORIGINAL-SOURCE-AUDIT.md
+            fi
+            cat > docs/SOURCE-TRANSFER-RECORD.md <<'EOF'
           # NEXTSHOT source transfer record
 
           - Destination: Palivalu/NEXTSHOT
@@ -76,10 +78,10 @@ jobs:
           - Application location: app/Gjuha-Filmike-Final/
           - Original archive retained at: source-archives/Gjuha-Filmike-Final.zip
           - The source repository and its main branch were not modified.
-          - The two additional source archives were independently hash-verified; their originals remain in the source repository.
           EOF
-          echo MARKER-9
+          fi
 
+          rm -rf transfer-staging
       - name: Apply platform migration scripts
         shell: bash
         run: |
