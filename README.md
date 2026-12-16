@@ -28,7 +28,7 @@ Read [`docs/NEXTSHOT-HANDOVER.md`](docs/NEXTSHOT-HANDOVER.md) before changing ar
 
 The original application, Albanian content corpus, category hierarchy, offline media and local book editor/reader have been transferred and extended. The development workflow has produced Android debug APKs. Audio blocks and structured media metadata have been added to the local editor.
 
-The central learning dependency graph, explainable next-step engine, student/teacher workflows, secure server-side accounts, immutable publishing/version history and real-device release QA are **not yet implemented or release-verified**. The local PIN is not secure authentication. Backup restore still requires a non-destructive recovery design and a real-data round-trip test.
+A first local learning prototype now links shot-size and framing concepts to the existing glossary, records student evidence on-device, recommends the next activity from prerequisite evidence, and demonstrates teacher review/override. Its CI checks and Android device/offline behavior are still pending. The production mastery/recommendation engine, secure teacher/student accounts, server-backed workflows, immutable publishing/version history and release QA are **not yet implemented or release-verified**. The local PIN is not secure authentication. Backup restore still requires a non-destructive recovery design and a real-data round-trip test.
 
 ## Android development build
 
