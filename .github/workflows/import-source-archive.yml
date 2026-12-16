@@ -153,6 +153,9 @@ jobs:
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
 
+      - name: Test non-destructive book backup migration
+        run: node scripts/test-book-backup-migration.js
+
       - name: Build Android APK
         working-directory: app/Gjuha-Filmike-Final/android
         run: |
