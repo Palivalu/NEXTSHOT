@@ -1,0 +1,53 @@
+name: Inspect preserved source archives
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - ".github/workflows/inspect-source-archives.yml"
+      - "transfer-staging/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Gjuha-Filmike-Final
+            prefix: Gjuha-Filmike-Final.zip
+            expected: 46beb8bd81577fcb3715426a0a4e2f7865db98a6
+          - name: GjuhaFilmike-Modern-GitHub
+            prefix: GjuhaFilmike-Modern-GitHub.zip
+            expected: 85b98f9c7b1f55ecd35dd7280b3d21ab152f483f
+          - name: GjuhaFilmike
+            prefix: GjuhaFilmike.zip
+            expected: b20fa4b467db1ecbe9f915807ad8905a1d10718b
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct and verify archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p inspection
+          cat transfer-staging/${{ matrix.prefix }}.b64.* | tr -d '\r\n' | base64 -d > "inspection/${{ matrix.prefix }}"
+          actual=$(git hash-object "inspection/${{ matrix.prefix }}")
+          echo "Expected Git blob: ${{ matrix.expected }}"
+          echo "Actual Git blob:   $actual"
+          test "$actual" = "${{ matrix.expected }}"
+          unzip -tq "inspection/${{ matrix.prefix }}"
+          unzip -Z1 "inspection/${{ matrix.prefix }}" > "inspection/${{ matrix.name }}-files.txt"
+          sha256sum "inspection/${{ matrix.prefix }}" > "inspection/${{ matrix.name }}-sha256.txt"
+          echo "Archive verified: ${{ matrix.name }}"
+          echo "Entries: $(wc -l < "inspection/${{ matrix.name }}-files.txt")"
+          head -80 "inspection/${{ matrix.name }}-files.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inspection-${{ matrix.name }}
+          path: inspection/
+          if-no-files-found: error
+          retention-days: 14
