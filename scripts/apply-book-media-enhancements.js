@@ -49,8 +49,8 @@ js=replaceOnce(js,
   "(block.type==='image'?'FOTOGRAFI':block.type==='video'?'VIDEO':block.type==='audio'?'AUDIO':'DOKUMENT PDF')",
   'reader audio label');
 js=replaceOnce(js,
-  "'<p>'+esc(block.fileName||'Skedar')+'</p><div class=\"empty-state\">Po ngarkohet materiali…</div></section>'",
-  "'<p>'+esc(block.fileName||'Skedar')+'</p>'+(block.caption?'<p class=\"book-reader-caption\">'+esc(block.caption)+'</p>':'')+(block.mediaCredit?.author||block.mediaCredit?.source?'<small class=\"book-reader-credit\">'+esc(block.mediaCredit.author||'')+(block.mediaCredit.source?' · '+esc(block.mediaCredit.source):'')+(block.mediaCredit.license?' · '+esc(block.mediaCredit.license):'')+'</small>':'')+'<div class=\"empty-state\">Po ngarkohet materiali…</div></section>'",
+  "<p>'+esc(block.fileName||'Skedar')+'</p><div class=\"empty-state\">Po ngarkohet materiali…</div></section>'",
+  "<p>'+esc(block.fileName||'Skedar')+'</p>'+(block.caption?'<p class=\"book-reader-caption\">'+esc(block.caption)+'</p>':'')+(block.mediaCredit?.author||block.mediaCredit?.source?'<small class=\"book-reader-credit\">'+esc(block.mediaCredit.author||'')+(block.mediaCredit.source?' · '+esc(block.mediaCredit.source):'')+(block.mediaCredit.license?' · '+esc(block.mediaCredit.license):'')+'</small>':'')+'<div class=\"empty-state\">Po ngarkohet materiali…</div></section>'",
   'reader caption and credit');
 js=replaceOnce(js,
   "target.innerHTML=block.type==='image'?'<img class=\"book-reader-image\" src=\"'+url+'\" alt=\"'+esc(block.fileName||'Ilustrim')+'\">':block.type==='video'?'<video class=\"book-reader-video\" controls preload=\"metadata\" src=\"'+url+'\"></video>':'<iframe class=\"book-reader-pdf\" title=\"'+esc(block.fileName||'Dokument PDF')+'\" src=\"'+url+'\"></iframe>';",
