@@ -18,5 +18,4 @@ if(!html.includes('id="learningView"')||!html.includes('id="learningContent"'))t
 if(!css.includes('.learning-recommendation')||!css.includes('@media(max-width:620px)'))throw new Error('Responsive learning styles missing');
 for(const concept of graph.concepts)for(const link of concept.sourceLinks||[])if(link.kind==='term'&&!terms.has(link.targetId))throw new Error('Missing glossary source '+link.targetId);
 for(const activity of graph.activities)for(const link of activity.sourceLinks||[])if(link.kind==='term'&&!terms.has(link.targetId))throw new Error('Missing activity source '+link.targetId);
-if(!graph.activities.some(x=>x.id==='activity-framing'&&x.prerequisiteIds===undefined)){} 
 console.log('LEARNING UI TESTS PASSED: view mount, student evidence, teacher review/override controls, responsive styling and all glossary source links.');
