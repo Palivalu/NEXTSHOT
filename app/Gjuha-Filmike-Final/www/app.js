@@ -251,7 +251,40 @@ function blobToDataUrl(blob){return new Promise((resolve,reject)=>{const r=new F
 function dataUrlToBlob(url){const m=/^data:([^;,]*)(;base64)?,([\s\S]*)$/.exec(url||'');if(!m)throw new Error('Skedar i pavlefshëm në rezervim.');const type=m[1]||'application/octet-stream';if(m[2]){const raw=atob(m[3]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new Blob([bytes],{type});}return new Blob([decodeURIComponent(m[3])],{type});}
 async function exportBooksBackup(){const status=$('#booksBackupStatus');try{const books=JSON.parse(JSON.stringify(saved.books||[]));if(!books.length){toast('Nuk ka libra për eksport.');return;}const ids=collectBookAssetIds(books),assets=[];let total=0;for(const id of ids){const item=await getBookAsset(id);if(!item?.blob)throw new Error('Mungon skedari i lidhur me librin: '+id);total+=item.blob.size;if(total>600*1024*1024)throw new Error('Rezervimi kalon kufirin 600 MB. Eksporto librat në grupe më të vogla.');assets.push({id,name:item.name||id,type:item.type||item.blob.type||'application/octet-stream',size:item.size||item.blob.size,data:await blobToDataUrl(item.blob)});}const payload={format:'gjuha-filmike-books-backup',version:1,exportedAt:new Date().toISOString(),books,assets};const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='gjuha-filmike-rezervim-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);if(status)status.textContent='Rezervimi u përgatit: '+books.length+' libra, '+assets.length+' skedarë.';toast('Rezervimi u shkarkua.');}catch(err){console.error(err);if(status)status.textContent=err.message;toast('Eksporti dështoi: '+err.message);}}
 function validateBooksBackup(data){if(!data||data.format!=='gjuha-filmike-books-backup'||data.version!==1||!Array.isArray(data.books)||!Array.isArray(data.assets))throw new Error('Ky nuk është rezervim i vlefshëm i Gjuha Filmike.');const ids=new Set();for(const a of data.assets){if(!a||typeof a.id!=='string'||typeof a.data!=='string'||ids.has(a.id))throw new Error('Skedar i pavlefshëm ose ID e përsëritur në rezervim.');ids.add(a.id);}const required=collectBookAssetIds(data.books);const missing=required.filter(id=>!ids.has(id));if(missing.length)throw new Error('Rezervimi nuk përmban të gjithë skedarët e lidhur: '+missing.slice(0,5).join(', '));return data;}
-async function importBooksBackup(file){const status=$('#booksBackupStatus');try{if(!file) return;if(file.size>800*1024*1024)throw new Error('Skedari i rezervimit është mbi 800 MB.');const data=validateBooksBackup(JSON.parse(await file.text()));const decoded=data.assets.map(a=>({id:a.id,value:{blob:dataUrlToBlob(a.data),name:a.name||a.id,type:a.type||'application/octet-stream',size:a.size||0}}));const total=decoded.reduce((n,a)=>n+a.value.blob.size,0);if(total>600*1024*1024)throw new Error('Skedarët në rezervim kalojnë kufirin 600 MB.');const ok=confirm('Rikthimi do të ZËVENDËSOJË të gjithë librat lokalë aktualë me '+data.books.length+' libra nga rezervimi dhe do të zëvendësojë arkivin e skedarëve të librave. Ky veprim nuk mund të zhbëhet. Vazhdo?');if(!ok)return;const db=await bookAssetDb();await new Promise((resolve,reject)=>{const tx=db.transaction('assets','readwrite'),store=tx.objectStore('assets');store.clear();decoded.forEach(a=>store.put(a.value,a.id));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Ruajtja e skedarëve dështoi.'));tx.onabort=()=>reject(tx.error||new Error('Rikthimi u ndërpre.'));});saved.books=data.books;persist();activeBookId=null;activeChapterId=null;renderAdmin();if(status)status.textContent='U rikthyen '+data.books.length+' libra dhe '+decoded.length+' skedarë.';toast('Rezervimi u rikthye me sukses.');}catch(err){console.error(err);if(status)status.textContent=err.message;toast('Rikthimi dështoi: '+err.message);}finally{const input=$('#booksBackupFile');if(input)input.value='';}}
+async function importBooksBackup(file){
+ const status=$('#booksBackupStatus');let previousSerialized=null,localCommitted=false;
+ try{
+  if(!file)return;
+  if(file.size>800*1024*1024)throw new Error('Skedari i rezervimit është mbi 800 MB.');
+  const data=validateBooksBackup(JSON.parse(await file.text()));
+  const decoded=data.assets.map(a=>({id:a.id,value:{blob:dataUrlToBlob(a.data),name:a.name||a.id,type:a.type||'application/octet-stream',size:a.size||0}}));
+  const total=decoded.reduce((n,a)=>n+a.value.blob.size,0);
+  if(total>600*1024*1024)throw new Error('Skedarët në rezervim kalojnë kufirin 600 MB.');
+  for(const asset of decoded)if(!asset.value.blob.size&&asset.value.size)throw new Error('Skedari '+asset.id+' nuk u dekodua saktë.');
+  const ok=confirm('Rikthimi do të ZËVENDËSOJË të gjithë librat lokalë aktualë me '+data.books.length+' libra dhe arkivin e skedarëve të tyre. Veprimi do të ruhet si një transaksion i vetëm. Vazhdo?');
+  if(!ok)return;
+  const next={...saved,books:data.books},serialized=JSON.stringify(next);
+  if(serialized.length>80*1024*1024)throw new Error('Të dhënat e librave kalojnë kufirin e ruajtjes lokale.');
+  previousSerialized=localStorage.getItem(STORE);
+  try{localStorage.setItem(STORE,serialized);localCommitted=true;}
+  catch(e){throw new Error('Nuk ka hapësirë të mjaftueshme. Librat dhe skedarët ekzistues nuk u ndryshuan.');}
+  const db=await bookAssetDb();
+  try{
+   await new Promise((resolve,reject)=>{
+    const tx=db.transaction('assets','readwrite'),store=tx.objectStore('assets');
+    store.clear();for(const asset of decoded)store.put(asset.value,asset.id);
+    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Ruajtja e skedarëve dështoi.'));
+    tx.onabort=()=>reject(tx.error||new Error('Rikthimi i skedarëve u ndërpre.'));
+   });
+  }finally{db.close();}
+  saved=next;persist();activeBookId=null;activeChapterId=null;renderAdmin();
+  if(status)status.textContent='U rikthyen '+data.books.length+' libra dhe '+decoded.length+' skedarë.';
+  toast('Rezervimi i librave dhe skedarëve u rikthye.');
+ }catch(err){
+  if(localCommitted){try{if(previousSerialized===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,previousSerialized);}catch(rollbackError){console.error('Local backup rollback failed',rollbackError);}}
+  console.error(err);if(status)status.textContent=err.message;toast('Rikthimi dështoi: '+err.message);
+ }finally{const input=$('#booksBackupFile');if(input)input.value='';}
+}
 $('#exportBooksBackup').onclick=exportBooksBackup;$('#importBooksBackup').onclick=()=>$('#booksBackupFile').click();$('#booksBackupFile').onchange=e=>importBooksBackup(e.target.files?.[0]);
 let activeReaderBookId=null,activeReaderChapterId=null,bookReaderUrls=[];
 function visibleBooks(){return (saved.books||[]).filter(b=>role==='admin'||b.status==='published').sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));}
