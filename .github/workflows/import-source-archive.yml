@@ -123,6 +123,7 @@ jobs:
           node scripts/validate-platform-redesign.js "$WEB"
           node scripts/validate-book-editor.js "$WEB"
           node scripts/test-book-backup-migration.js
+          node scripts/test-learning-graph.js
 
       - name: Verify educational content and offline media
         shell: bash
