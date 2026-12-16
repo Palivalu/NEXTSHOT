@@ -1,0 +1,142 @@
+# NEXTSHOT — Master Handover and Continuity Record
+
+**Updated:** 2026-12-16  
+**Identity:** NEXTSHOT  
+**Tagline:** FILM KNOWLEDGE. FOR LIFE.  
+**Working branch:** `development`  
+**Stable branch:** `main` — do not modify or merge into without explicit approval.
+
+## 1. Continuity and source preservation
+
+NEXTSHOT continues the work in `Palivalu/GjuhaFilmike`; it is not a restart. Preserve the original repository, its `main`, the `platform-redesign` source branch and draft PR #3. The imported baseline is source commit `d3a2836cbd4c5645a8716bfd8ccf16b1c2a8403d`. The original application archive is retained at `source-archives/Gjuha-Filmike-Final.zip`; expected Git blob SHA-1: `46beb8bd81577fcb3715426a0a4e2f7865db98a6`.
+
+The original transition plan was recovered from `Palivalu/GjuhaFilmike`, branch `nextshot-platform`, file `docs/NEXTSHOT-TRANSITION-PLAN.md`. This document carries its decisions forward into the new repository.
+
+## 2. Product definition
+
+NEXTSHOT is a broader film-education and professional reference platform. **Gjuha Filmike is its first established educational collection**, not the entire platform identity.
+
+Three connected purposes:
+- **Education:** courses, lessons, exercises, assignments and teacher workflows.
+- **Pocket reference:** a permanent, offline-capable filmmaking reference students can keep after graduation.
+- **Studio practice:** practical filmmaking resources, repeatable workflows, examples and tools.
+
+Approved homepage sentence: “Njohuri, mjete dhe metoda për të kuptuar, analizuar dhe realizuar filma.”
+
+Use human-action terms such as `realizim`, `zhvillim`, `përgatitje`, `përpunim` and `ndërtim` in Albanian product copy. Avoid the rejected wording family recorded in the original checkpoint.
+
+## 3. Non-negotiable product and architecture decisions
+
+1. Preserve the book/content layer as canonical. The learning layer connects to books; it does not flatten or replace them.
+2. Keep complete book hierarchy: collection, book, parts, chapters, subchapters, sections and rich content blocks.
+3. Build knowledge nodes and relationships for concepts, competencies, prerequisites, examples and practical activities.
+4. Provide one explainable recommended next step while keeping the complete learning map accessible.
+5. Explain recommendation reasons; allow teacher override.
+6. Student exploration and choosing another route are not errors. A single wrong answer must not automatically imply lack of mastery.
+7. Offline-first: essential approved learning content and media must be bundled in the APK/offline package. External links may supplement research but must not be required to understand a lesson.
+8. Acquire and package external examples only when rights permit. Track creator, source, license/permission, attribution, acquisition date and restrictions. A Google Images result or accessible URL is not a license.
+9. Keep Capacitor and the existing implementation unless a documented, tested reason justifies replacement. Do not choose a backend before requirements and migration proof.
+10. Local PINs and client-side role flags are not secure authentication.
+
+## 4. Preservation baseline — historical evidence, not release claims
+
+The 2026-12-16 content/media audit recorded:
+- 426 glossary entries.
+- 35 checklists (18 Check and 17 MCheck).
+- 11 supplemental classifications, already represented among the 426 terms.
+- 27 category nodes, 136 placements and 113 unique linked pages.
+- 998 local media files (927 PNG, 29 SVG, 36 JPG, 5 GIF, 1 MP4).
+- 1,270 local HTML media references checked with no missing local paths in that audit.
+- 1,494 offline precache entries in the later build audit.
+
+Re-run validations against the exact artifact for every release. Historical counts do not prove later artifacts or all app behavior.
+
+Preserve the glossary, categories, cross-references, checklists, media, book shelf, editor, reader, local IndexedDB asset store, backup data, Capacitor packaging, scripts, schemas, tests and documentation.
+
+## 5. Implementation status at handover
+
+### Implemented / verified in source or CI
+- Original Albanian application archive imported and retained; archive hash and ZIP integrity verified.
+- Category, content and media inventory scripts and validators.
+- Normalized content-model v1 schema and schema validation.
+- Existing local book editor/reader foundation and migration prototype.
+- Audio block support, captions, image alt-text fields and structured media-credit/rights fields in the development editor.
+- Backup migration fixture tests for identifiers, nested hierarchy, order, media bytes/checksums and structured credits.
+- Android debug build workflow has produced successful artifacts.
+
+### Partial / not yet release-proven
+- Local book editor and reader; real device interaction QA remains.
+- Audio and metadata controls; full UI/device behavior and real user backup round-trip remain.
+- Backup conversion tests; real exported user data has not completed end-to-end reader/export/import validation.
+- Offline precache and local media checks; full rights audit and real-device airplane-mode QA remain.
+- Existing local restore remains destructive and needs a safe snapshot/transactional recovery design before reliance on user data.
+
+### Not implemented
+- Knowledge dependency graph, competency/mastery model and explainable next-step engine.
+- Student learning map and learning/activity record.
+- Teacher override and teacher intervention workflow.
+- Secure server-side teacher/student/admin identity and permissions.
+- Courses, cohorts/classes, enrollment, assignments, submissions, annotations, rubrics, grades and secure cross-device sync.
+- Immutable book publishing/version history, review/approval and rollback.
+- Book II curriculum and authored learning content.
+- Full editorial, rights, accessibility and actual Android device release QA.
+
+Never claim a feature is complete because it is in a roadmap, mock-up, schema, test string or document.
+
+## 6. Decision rule for existing components
+
+Assess every existing code, content item, asset, workflow, test and document individually:
+- **KEEP** — verified and suitable without structural change.
+- **ADAPT** — valuable but requires changes.
+- **REDESIGN** — existing approach constrains usability, pedagogy or maintainability.
+- **REBUILD** — only with evidence that the existing component cannot meet requirements safely.
+- **DEFER** — depends on research, rights, architecture or pilot evidence.
+
+Do not remove the old implementation until a replacement passes equal or stronger acceptance tests and migration is verified. Preserve a recovery path for every data migration.
+
+## 7. Five implementation gates
+
+### Gate A — forensic baseline
+Re-read docs and scripts; inspect exact APK/source artifacts; inventory code, content, media, tests and provenance; reconcile counts; identify missing source archives and rights questions.
+
+### Gate B — functional proof
+Test navigation, scrolling, search, categories, glossary, checklists, reader, editor, nested structures, playback, backup/restore, offline behavior and packaged media. Record actual devices/browsers tested. Make restore safe before relying on user-created data.
+
+### Gate C — product and information architecture
+Map existing destinations into Education, Pocket Reference and Studio Practice. Preserve the complete book hierarchy. Design student and teacher loops that reduce administration. Keep recommendations explainable and overridable.
+
+### Gate D — migration proof
+Copy real user data. Migrate a representative nested book and media. Verify IDs, hierarchy, ordering, block types, bytes and SHA-256. Open in the reader and complete export/import round-trip. Do not switch the live source of truth before passing.
+
+### Gate E — release proof
+Run full CI; install and test on actual Android devices; verify offline use, accessibility, navigation, media, storage and recovery; publish only after academic, language, rights and technical gates pass.
+
+## 8. Complete roadmap continuity
+
+The 36-step scope in `docs/MASTER-ROADMAP.md` remains in scope:
+- 1–6: home, navigation and search.
+- 7–15: content, media, books, device and editorial verification.
+- 16–18: identity, courses, student work and assessment.
+- 19–28: Book II — Generative Cinematography / AI Filmmaking.
+- 29–36: shared textbook system, activities, reading tools, rights, publishing, catalogue and release gate.
+
+The planned twelve-book catalogue is a curriculum map, not authored content. Unfinished areas must be labelled honestly.
+
+## 9. Immediate execution order
+
+1. Keep this handover, the original transition plan and roadmap synchronized in NEXTSHOT.
+2. Make CI trigger on real application, script, data and documentation changes.
+3. Complete a forensic audit of the current app shell, navigation and actual screens; reconcile NEXTSHOT identity without losing Gjuha Filmike as Collection I.
+4. Specify the canonical knowledge/competency/activity graph and its links to book nodes and source blocks.
+5. Implement and test a small vertical learning slice: one concept, its prerequisites, source lesson, practical activity, progress evidence, explainable next step and teacher override.
+6. Make backup/restore non-destructive and prove a real export/import round-trip.
+7. Continue teacher/backend, Book II and the wider collection only on the verified foundation.
+
+## 10. Working agreement
+
+- Work on `development`; keep NEXTSHOT `main` and original repository `main` untouched.
+- Do not merge the original PR #3 or replace stable source without explicit approval.
+- Make small, reviewable commits and repeatable CI builds.
+- Do not ask the user to repeat decisions already documented.
+- Do not require the user to say “continue” after each small step.
+- Report what was actually changed and tested; never imply background work continues after the conversation ends.
