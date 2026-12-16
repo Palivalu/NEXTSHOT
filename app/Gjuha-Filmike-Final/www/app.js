@@ -155,7 +155,7 @@ function importBackup(file){
 function about(){currentEntry={id:'about-content',type:'about'};currentList=[];$('#readerTitle').textContent='Autorët dhe burimet';$('#readerSection').textContent='RRETH PËRMBAJTJES';$('#readerMeta').textContent='AUTORËSIA E LIBRIT DHE KREDITË';$('#bookmarkBtn').textContent='☆';$('#editBtn').hidden=true;$('#contentFrame').src=new URL('legacy/Info/index.html',document.baseURI).href;showView('reader');}
 function renderHomeSearchResults(value){
  const panel=$('#homeSearchResults');if(!panel)return;const q=(value||'').trim().toLocaleLowerCase();if(!q){panel.hidden=true;panel.innerHTML='';return;}
- const terms=allTerms().filter(e=>((e.title||'')+' '+(e.text||'')+' '+(e.file||'')).toLocaleLowerCase().includes(q)).slice(0,7);
+ const matches=e=>((e.title||'')+' '+(e.text||'')+' '+(e.file||'')).toLocaleLowerCase().includes(q);const terms=DB.terms.filter(matches).concat((saved.customEntries||[]).filter(matches)).slice(0,7);
  const checks=DB.checks.filter(e=>((e.title||'')+' '+(e.text||'')).toLocaleLowerCase().includes(q)).slice(0,3);
  const rows=terms.map(e=>'<button type="button" data-open="'+esc(e.id)+'"><span>REFERENCË · FJALOR</span><b>'+esc(e.title)+'</b><small>'+esc((e.text||'').replace(/<[^>]*>/g,' ').slice(0,105))+'</small></button>')
  .concat(checks.map(e=>'<button type="button" data-open="'+esc(e.id)+'"><span>ANALIZË</span><b>'+esc(e.title)+'</b><small>'+esc((e.search||'').slice(0,105))+'</small></button>'));
