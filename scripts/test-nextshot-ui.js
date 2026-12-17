@@ -28,7 +28,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const browser=await chromium.launch({headless:true});
   try {
     const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});
-    page.on('pageerror',e=>errors.push(String(e)));
+    page.on('pageerror',e=>errors.push(e.stack||String(e)));
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     await page.waitForSelector('#nxLanguageToggle');
     await sleep(250);
@@ -98,6 +98,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await sleep(200);
     assert.doesNotMatch(await page.locator('#nxStudentDocList').innerText(),/nextshot-test.txt/,'student document delete works');
 
+    if(errors.length)console.error('Uncaught browser errors:\\n'+errors.join('\\n---\\n'));
     assert.deepEqual(errors,[],'no uncaught JavaScript errors during core UI flows');
     console.log('NEXTSHOT UI E2E PASS: boot, three-language cycle, glossary search, categories, film/theatre analysis, seven-programme catalogue/detail, student plus/note, learning, studio create, student document upload/delete.');
   } finally {
