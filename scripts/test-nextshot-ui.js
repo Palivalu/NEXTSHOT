@@ -31,6 +31,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     page.on('pageerror',e=>errors.push(e.stack||String(e)));
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     await page.waitForSelector('#nxLanguageToggle');
+    await page.waitForSelector('#nxCinemaFeed');
+    assert.ok(await page.locator('#nxFeedCards .nx-feed-card').count()>0,'Cinema Feed renders local film concepts');
+    assert.equal(await page.locator('#nxMinimizeChat').isHidden(),true,'minimize control is hidden until a conversation opens');
+    await page.locator('#nxPrompt').focus();
+    assert.equal(await page.locator('#nxMinimizeChat').isVisible(),true,'conversation overlay exposes minimize');
+    assert.match(await page.locator('#nxTranscript').getAttribute('class'),/nx-feed-transcript/,'conversation transcript overlays the feed');
+    await page.locator('#nxMinimizeChat').click();
+    assert.equal(await page.locator('#nxMinimizeChat').isHidden(),true,'minimize closes the conversation without a floating indicator');
+    assert.equal(await page.locator('#nxTranscript').evaluate(el=>el.parentElement.id),'nxCinemaFeed','minimized conversation is retained in feed DOM for history persistence');
+
     await sleep(250);
     assert.equal(await page.locator('html').getAttribute('lang'),'sq','initial Albanian language');
     assert.equal(await page.locator('#nxLanguageToggle').getAttribute('aria-label'),'Gjuha: Shqip','Albanian language control label');
