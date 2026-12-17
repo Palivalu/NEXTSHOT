@@ -79,6 +79,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#nxSaveStudentNote').click();
     assert.match(await page.locator('#toast').innerText(),/ruajt|saved|зачув/i,'student note saves');
 
+    await page.locator('#nxAdd').click();
+    await page.locator('.nx-plus-menu [data-plus-action="saved"]').click();
+    assert.match(await page.locator('#libraryView').getAttribute('class'),/active/,'student saved-material quick action opens the library');
+    await page.locator('#nxAdd').click();
+    await page.locator('.nx-plus-menu [data-plus-action="learning"]').click();
+    assert.match(await page.locator('#learningView').getAttribute('class'),/active/,'student learning quick action opens learning');
+    await page.locator('#nxAdd').click();
+    await page.locator('.nx-plus-menu [data-plus-action="question"]').click();
+    assert.match(await page.locator('#glossaryView').getAttribute('class'),/active/,'student reference-question quick action opens glossary search');
+
     await goDrawer('learning');
     assert.match(await page.locator('#learningView').getAttribute('class'),/active/,'learning view opens');
     assert.notEqual(await page.locator('#learningContent').innerHTML(),'','learning prototype renders');
@@ -106,12 +116,22 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#createPin').click();
     await page.waitForFunction(()=>document.querySelector('#roleBadge')?.textContent==='ADMIN');
     await page.locator('#nxAdd').click();
+    await page.locator('#nxPlusActions [data-plus-action="idea"]').click();
+    await page.waitForSelector('#studioTitle');
+    await page.locator('#studioCancel').click();
+    await page.locator('#nxAdd').click();
+    await page.locator('#nxPlusActions [data-plus-action="exercise"]').click();
+    assert.match(await page.locator('#nxAnalysisView').getAttribute('class'),/active/,'professor exercise quick action opens analysis tools');
+    await page.locator('#nxAdd').click();
     assert.equal(await page.locator('#nxPlusActions [data-plus-action]').count(),4,'four professor quick actions are present');
     await page.locator('#nxPlusActions [data-plus-action="qa"]').click();
     await page.locator('#nxQAQuestion').fill('What is mise-en-scène?');
     await page.locator('#nxQAAnswer').fill('Mise-en-scène is the arrangement of everything visible within the frame and the staging of action.');
-    await page.locator('#nxQASource').fill('Faculty-approved film language reference');
+    await page.locator('#nxQASource').fill('');
     await page.locator('#nxQAStatus').selectOption('published');
+    await page.locator('#nxQASave').click();
+    assert.match(await page.locator('#toast').innerText(),/source|burim|извор/i,'published Q&A requires a source');
+    await page.locator('#nxQASource').fill('Faculty-approved film language reference');
     await page.locator('#nxQASave').click();
     assert.match(await page.locator('#nxQAAdmin').innerText(),/What is mise-en-scène\?/,'professor Q&A is saved and listed');
 
@@ -148,7 +168,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
     if(errors.length)console.error('Uncaught browser errors:\\n'+errors.join('\\n---\\n'));
     assert.deepEqual(errors,[],'no uncaught JavaScript errors during core UI flows');
-    console.log('NEXTSHOT UI E2E PASS: boot, three-language cycle, glossary search, categories, film/theatre analysis, seven-programme catalogue/detail, student plus/note, learning, studio create, student document upload/delete.');
+    console.log('NEXTSHOT UI E2E PASS: language cycle, drawer routes, glossary/categories, film/theatre analysis, programme details, all student/professor quick actions, Q&A source gate and publication, book authoring/publishing/reader, studio, student notes and document upload/delete.');
   } finally {
     await browser.close();
     await new Promise(resolve=>server.close(resolve));
