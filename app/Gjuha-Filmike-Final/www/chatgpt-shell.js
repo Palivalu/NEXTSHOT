@@ -17,11 +17,12 @@
   scrim.addEventListener('click',close);
   drawer.addEventListener('click',e=>{if(e.target.closest('[data-view]'))close();});
 
-  $('#nxDrawerSearch').addEventListener('click',()=>{close();$('#nxPrompt').focus();});
+  $('#nxDrawerSearch').addEventListener('click',()=>{close();openReferenceSearch();});
   $('#nxMore').addEventListener('click',()=>menu.classList.toggle('open'));
   document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu'))menu.classList.remove('open');});
   const isAdmin=()=>document.querySelector('#roleBadge')?.textContent.trim()==='ADMIN';
   const closePlus=()=>{plusMenu.classList.remove('open');plusScrim.classList.remove('open');};
+  const openReferenceSearch=()=>{if(typeof showView==='function')showView('glossary');const input=$('#glossarySearch');if(input){input.placeholder=({sq:'Kërko term…',en:'Search a term…',mk:'Пребарај поим…'})[localStorage.getItem('nextshot-interface-language')||'sq'];input.focus();}};
   const plusCopy={
    sq:{admin:['Krijo dhe menaxho',['Ide / projekt i ri','Hap një projekt në Studio','Shto libër të ri','Krijo koleksion dhe kapituj','Term / pyetje–përgjigje e re','Shto përmbajtje në referencë','Menaxho ushtrimet','Hap mjetet e analizës']],student:['Mjetet e mia të studimit',['Shënim personal','Ruaj një ide gjatë studimit','Materialet e ruajtura','Hap bibliotekën tënde','Vazhdo mësimin','Kthehu te aktivitetet','Kërko në referencë','Gjej një term ose koncept']]},
    en:{admin:['Create and manage',['New idea / project','Open a Studio project','Add a new book','Create a collection and chapters','New term / Q&A','Add reference content','Manage exercises','Open analysis tools']],student:['My study tools',['Personal note','Save an idea while studying','Saved materials','Open your library','Continue learning','Return to activities','Search the reference','Find a term or concept']]},
@@ -40,7 +41,7 @@
    if(action==='note')createStudentNote();
    if(action==='saved'){if(typeof showView==='function')showView('library');document.querySelector('[data-libtab="saved"]')?.click();}
    if(action==='learning')document.querySelector('[data-view="learning"]')?.click();
-   if(action==='question'){$('#nxPrompt').focus();$('#nxPrompt').placeholder='Çfarë dëshiron të kërkosh?';}
+   if(action==='question')openReferenceSearch();
   });
   const refreshRoleActions=()=>{const b=$('#nxRoleAction');if(!b)return;const k=localStorage.getItem('nextshot-interface-language')||'sq',labels={sq:['Dil nga administrimi','Hyr si admin'],en:['Exit admin mode','Enter admin mode'],mk:['Излез од администраторски режим','Најави се како администратор']};const v=labels[k]||labels.sq;b.textContent=isAdmin()?v[0]:v[1];};
   const roleObserver=new MutationObserver(refreshRoleActions);const roleBadge=$('#roleBadge');if(roleBadge)roleObserver.observe(roleBadge,{childList:true,characterData:true,subtree:true});refreshRoleActions();
