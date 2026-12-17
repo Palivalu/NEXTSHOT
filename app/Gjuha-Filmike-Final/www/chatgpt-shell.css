@@ -198,3 +198,11 @@ html,body,.app-shell{background:#f7f7f8!important}
 .nx-recent-chat[aria-current="page"],.nx-recent-chat:active{background:#f0f0f0}
 .nx-history-empty{margin:4px 8px 10px;color:#888;font-size:11px;line-height:1.45}
 .nx-drawer .nx-recent-heading{padding-top:15px}
+
+/* Conversation deletion controls */
+.nx-clear-history{width:100%;min-height:34px;margin:0 0 7px;padding:6px 9px;border:1px solid #eadada;border-radius:9px;background:transparent;color:#a33;font:inherit;font-size:11px;text-align:left}
+.nx-clear-history[hidden]{display:none}
+.nx-recent-chat-row{display:flex;align-items:center;gap:3px}
+.nx-recent-chat-row .nx-recent-chat{flex:1;min-width:0}
+.nx-delete-chat{width:32px;height:32px;flex:none;border:0;border-radius:8px;background:transparent;color:#999;font-size:20px;line-height:1}
+.nx-delete-chat:hover,.nx-delete-chat:focus-visible{background:#fbeeee;color:#a33;outline:none}
