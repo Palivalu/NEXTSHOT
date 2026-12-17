@@ -191,6 +191,21 @@ jobs:
           cp ../../android-res-overrides/drawable/ic_launcher_foreground.xml android/app/src/main/res/drawable/
           cp ../../android-res-overrides/values/ic_launcher_background.xml android/app/src/main/res/values/
           cp ../../android-res-overrides/values/strings.xml android/app/src/main/res/values/strings.xml
+          python3 -m venv /tmp/nextshot-icon-venv
+          /tmp/nextshot-icon-venv/bin/pip install --quiet pillow
+          /tmp/nextshot-icon-venv/bin/python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          source = Image.open("www/icons/icon-512.png").convert("RGBA")
+          root = Path("android/app/src/main/res")
+          for density, size in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)]:
+              folder = root / ("mipmap-" + density)
+              folder.mkdir(parents=True, exist_ok=True)
+              icon = source.resize((size,size), Image.Resampling.LANCZOS)
+              icon.save(folder / "ic_launcher.png", optimize=True)
+              icon.save(folder / "ic_launcher_round.png", optimize=True)
+          print("Installed NEXTSHOT launcher icon in all legacy Android density buckets plus adaptive icon.")
+          PY
 
       - name: Install Chromium for browser regression tests
         working-directory: app/Gjuha-Filmike-Final
