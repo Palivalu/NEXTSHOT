@@ -8,6 +8,9 @@ const required=[
  "x[key]!==undefined&&!Array.isArray(x[key])",
  "x.studioProjects!==undefined&&!Array.isArray(x.studioProjects)",
  "studioProjects:saved.studioProjects||[]",
+ "qaEntries:saved.qaEntries||[]",
+ "qaEntries:x.qaEntries||[]",
+ "for(const key of ['customEntries','books','bookmarks','qaEntries'])",
  "studioProjects:x.studioProjects||[]",
  "const next={...saved,overrides:cleanOverrides",
  "localStorage.setItem(STORE,serialized)",
@@ -23,4 +26,5 @@ if(imp.indexOf('validateAppBackup(JSON.parse(r.result))')<0)throw new Error('Imp
 const localWrite=imp.indexOf('localStorage.setItem(STORE,serialized)'),idbWrite=imp.indexOf("tx.objectStore('state').put(next,'app')"),commitWait=imp.indexOf('tx.oncomplete=resolve'),stateSwap=imp.indexOf('saved=next');
 if(!imp.includes('r.onload=async()=>')||localWrite<0||idbWrite<0||commitWait<0||stateSwap<0||localWrite>idbWrite||idbWrite>commitWait||commitWait>stateSwap)throw new Error('Import must validate, persist localStorage and commit IndexedDB before replacing in-memory state');
 if(imp.includes('saved={...saved,overrides:cleanOverrides'))throw new Error('Unsafe partial in-memory replacement remains');
-console.log('BACKUP SAFETY TESTS PASSED: schema validation, preflight, storage-before-state replacement, failure preservation and Studio project round-trip fields.');
+if(!app.includes("for(const [i,q] of (x.qaEntries||[]).entries())")||!app.includes("typeof q.question!=='string'||typeof q.answer!=='string'"))throw new Error('Q&A backup entries are not shape-validated');
+console.log('BACKUP SAFETY TESTS PASSED: schema validation, preflight, storage-before-state replacement, failure preservation and Studio project and professor Q&A round-trip fields.');
