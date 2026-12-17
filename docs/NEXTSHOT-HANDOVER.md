@@ -2755,3 +2755,11 @@ Acceptance checks added to `scripts/test-nextshot-ui.js` for feed rendering, cha
 
 
 Implementation batch reference: Cinema Feed source, styles, app entry point and Playwright coverage are committed on `development`; verify the latest Actions run against the branch HEAD before APK delivery.
+
+
+## 16. Cinema Feed — source media and home-screen completion
+
+- Feed cards now resolve their original page in `legacy/Lex/` and reuse its first locally packaged illustration from `legacy/Lex/Images/`; no remote image dependency is introduced.
+- The feed reads teacher-added concepts from the canonical `gjuha-filmike-v1` state key (the same state used by the app), alongside the indexed source glossary.
+- On the home screen, the legacy welcome/transcript container is hidden behind the feed; the feed is the sole home content. The standard bottom navigation is hidden only while the Cinema Feed home view is active.
+- The source-media browser test waits for at least one original offline illustration to render. The Android build must still pass before an APK is declared ready.

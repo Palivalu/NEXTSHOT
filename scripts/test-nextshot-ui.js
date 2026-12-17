@@ -33,6 +33,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.waitForSelector('#nxLanguageToggle');
     await page.waitForSelector('#nxCinemaFeed');
     assert.ok(await page.locator('#nxFeedCards .nx-feed-card').count()>0,'Cinema Feed renders local film concepts');
+    await page.waitForFunction(()=>document.querySelectorAll('#nxFeedCards .nx-feed-card.has-source-media').length>0,{timeout:12000});
+    assert.ok(await page.locator('#nxFeedCards .nx-feed-card.has-source-media').count()>0,'Cinema Feed reuses illustrations from the offline Albanian source book');
     assert.equal(await page.locator('#nxMinimizeChat').isHidden(),true,'minimize control is hidden until a conversation opens');
     await page.locator('#nxPrompt').focus();
     assert.equal(await page.locator('#nxMinimizeChat').isVisible(),true,'conversation overlay exposes minimize');
