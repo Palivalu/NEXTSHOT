@@ -78,6 +78,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'sq','restore Albanian for remaining tests');
 
+    page.on('dialog',dialog=>dialog.accept());
     const openDrawer=async()=>{await page.locator('#nxMenu').click();};
     const goDrawer=async(view)=>{await openDrawer();await page.locator('.nx-drawer [data-view="'+view+'"]').click();await sleep(100);};
 
@@ -95,6 +96,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#nxMenu').click();
     await page.locator('#nxHistorySearch').fill('conversation archive alpha');
     assert.equal(await page.locator('#nxRecentChats [data-chat-id]').count(),1,'conversation archive persists after reload');
+    await page.locator('#nxRecentChats [data-chat-delete]').click();
+    assert.equal(await page.locator('#nxRecentChats [data-chat-id]').count(),0,'individual conversation deletion removes it from archive');
+    await page.locator('.nx-drawer [data-view="home"]').click();
+    await page.locator('#nxPrompt').fill('NEXTSHOT conversation archive clear all');
+    await page.locator('#nxComposer').evaluate(el=>el.requestSubmit());
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]').some(x=>(x.title||'').includes('NEXTSHOT conversation archive clear all')));
+    await page.locator('#nxMenu').click();
+    await page.locator('#nxClearHistory').click();
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]').length),0,'clear history removes saved conversations');
+    assert.equal(await page.locator('#nxRecentChats [data-chat-id]').count(),0,'clear history empties the drawer');
     await page.locator('.nx-drawer-scrim').click();
 
     await goDrawer('glossary');
