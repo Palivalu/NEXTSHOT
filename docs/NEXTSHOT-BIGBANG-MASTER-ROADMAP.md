@@ -820,3 +820,18 @@ The current CI success verifies the build and existing automated suite, but the 
 
 ### Session handover acceptance rule
 A future session receiving only the instruction **“Check GitHub / NEXTSHOT”** must read `docs/NEXTSHOT-HANDOVER.md`, this roadmap and the original 36-step `docs/MASTER-ROADMAP.md`; inspect live branch/commit/PR/Actions state; reconcile historical notes with the actual code; and continue from the first failed or unfinished task. It must not ask the user to recreate project history or treat the separate AI research as an instruction set.
+
+
+
+## 21. Repository hygiene cleanup — 17 December 2026
+
+A repository inventory confirmed four obsolete workflow files and removed them from development:
+- Root Gjuha Filmike archive-based APK workflow (old branch triggers and missing archive input).
+- Two one-off source archive inspection/comparison workflows that depended on transfer-staging chunks no longer tracked.
+- A nested app workflow that GitHub Actions would not discover.
+
+Only the current root NEXTSHOT workflow remains: .github/workflows/import-source-archive.yml. The 1,575 remaining tracked files include the app, original educational assets/media, reproducible migration scripts, tests, schemas, fixtures, audit records, roadmaps and source archive. These were preserved because they remain part of the product, reproducibility or project history. No tracked transfer-staging chunks, node_modules, Gradle caches, generated APKs or duplicate source archives were present.
+
+Cleanup is committed on development; see Section 12 of docs/NEXTSHOT-HANDOVER.md for the exact commit IDs and rationale. The workflow triggered by the cleanup is queued and must be checked before calling the cleanup build verified.
+
+Next hygiene task: perform a deeper static reference audit of app assets and scripts to identify truly unreferenced duplicates/dead code. Do not delete the legacy educational content tree by directory name; verify every candidate against runtime references, content indexes, HTML links, offline precache and rights/source records first.
