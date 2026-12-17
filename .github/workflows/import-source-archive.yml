@@ -94,7 +94,8 @@ jobs:
         run: |
           set -euo pipefail
           WEB=app/Gjuha-Filmike-Final/www
-          cp platform-data/category-index.sq.json "$WEB/category-index.sq.json"\n          node scripts/build-2025-course-catalogue.js platform-data/accreditation/2025-course-catalogue-v1.csv "$WEB/2025-course-catalogue-v1.json"
+          cp platform-data/category-index.sq.json "$WEB/category-index.sq.json"
+          node scripts/build-2025-course-catalogue.js platform-data/accreditation/2025-course-catalogue-v1.csv "$WEB/2025-course-catalogue-v1.json"
           node scripts/test-2025-course-catalogue.js
 
           if grep -q 'const BOOK_ASSET_DB=' "$WEB/app.js" && grep -q 'id="bookEditorView"' "$WEB/index.html"; then
