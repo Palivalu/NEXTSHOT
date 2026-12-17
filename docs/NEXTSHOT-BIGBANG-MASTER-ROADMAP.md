@@ -622,3 +622,74 @@ Working branch: `development`. The following implementation work has been commit
 - Student document backup is a separate JSON backup from the main application backup because the documents live in a separate IndexedDB store.
 - Local professor/student mode remains a device-local demonstration, not secure institutional authentication.
 - The assistant remains offline keyword retrieval, not a generative AI tutor.
+
+## 17. BigBang full-state audit — 17 December 2026
+
+### Repository and branch reality
+- Current NEXTSHOT working branch: `development`, HEAD `f35355023dda23b19df034656283f86824f2aa33`.
+- NEXTSHOT `main` remains at `cfc7912532833673206c74264e1f539cc88da118`; it has not been modified by this finishing batch.
+- `main` and `development` have diverged: development is 334 commits ahead and 4 commits behind main. Do not merge or reset either branch as a quick fix. The four main-only commits need a deliberate review/reconciliation later.
+- No open pull requests were returned for `Palivalu/NEXTSHOT`.
+- Original `Palivalu/GjuhaFilmike` PR #3 remains open, draft and unmerged, from `platform-redesign` to `main`. Do not merge it without explicit approval.
+- Original repository branches remain present: `main`, `platform-redesign`, `nextshot-platform`, `platform-foundation`, `visual-redesign`, `new-gjuha-filmike`, and `backup/main-before-platform-foundation-2026-12-16`.
+
+### Latest build/test status
+- The run on `38efbf3` failed only at the drawer-brand test assertion: the expected text omitted the Albanian diacritic (`PLANI TJETER` vs actual `PLANI TJETËR`). The browser suite stopped before Android build; this run does not provide a new APK.
+- Corrected the test expectation and committed `f35355023dda23b19df034656283f86824f2aa33`.
+- New CI run `50114594955`: in progress at the time of this audit. Source archive reconstruction, migration scripts, educational-content/offline-media checks and app-source commit steps passed; Android preparation was still running. Browser tests, APK build, artifact verification and upload have not yet completed.
+- Previous verified APK `NEXTSHOT-1.2.1.apk` was built from older commit `b87eed358c48680d65a42e9b9a8df30bbd21a4b6`; it does not include this finishing batch.
+- Do not label a new APK ready until run `50114594955` or a later run passes and the resulting APK artifact is downloaded and inspected.
+
+### Finishing-batch implementation now present on development
+- Programme cross-navigation to reference, books, learning and analysis across all seven programme shells.
+- Learning-space shortcuts to reference, books, analysis and Studio, with language-aware labels.
+- Studio project search and production-stage filter.
+- Separate student-document JSON export/restore, with format/file/size validation and transactional IndexedDB writes.
+- Localized document backup controls and role-aware plus-button accessibility labels.
+- Browser tests extended for programme links, all seven programme pages, learning routes, Studio filters and document backup/restore.
+- These changes are implemented in source; full CI and physical-device verification are still pending.
+
+### Accurate remaining work, prioritized
+
+**A. Immediate APK gate**
+1. Let CI run `50114594955` finish.
+2. Fix only any actual failing browser/build step; avoid unrelated refactors.
+3. Download the APK artifact, verify package ID `mk.gjuha.filmike`, version/versionCode and packaged web assets; calculate SHA-256.
+4. Provide the verified APK and note the debug-signing limitation.
+5. Install/test on a physical Android device: first launch, language switch, drawer/plus actions, all seven programme routes, Film/Theatre Analysis, file picker, offline access and backup/restore.
+
+**B. Small/medium improvements suitable for the next implementation batch**
+1. Finish remaining dynamic sq/en/mk interface strings and check live-screen language refresh in every major workspace.
+2. Complete programme page subsection consistency and role-visibility labels without inventing faculty content.
+3. Improve Studio project persistence, editing/deletion, search/filter and simple export; test offline/restart.
+4. Connect existing book chapters/source passages to the learning graph and relevant activities, using explicit verified links only.
+5. Finish document backup/restore tests and integrate the separate student-document backup into a clear user-facing backup explanation.
+6. Audit global search across glossary, books, chapters, Q&A and learning resources; fix missing destinations.
+
+**C. Medium/large academic work requiring source material or design**
+1. Obtain final approved curricula/source documents for the five programmes without imported course catalogues; resolve Production/Acting title discrepancy from official source.
+2. Verify current accreditation decisions and create the evidence register/faculty overview from official documents.
+3. Expand Film and Theatre Analysis with examples, exercises, assignments, rubrics, student submissions and lecturer feedback.
+4. Complete student and professor dashboards, personal learning paths, progress/history, review and publication workflow.
+5. Develop Studio into programme-linked practical work rather than a simple project list.
+6. Complete the book editorial workflow, immutable published versions and source-linked learning paths.
+
+**D. Institutional deployment / later phase**
+1. Real authentication and secure server-side role permissions.
+2. Classes/cohorts, assignment distribution, submissions, grading, feedback and audit history.
+3. Multi-device sync, privacy/security review and institutional data governance.
+4. Source-grounded AI assistance with professor approval; current offline assistant remains keyword retrieval, not generative AI.
+5. Stable release keystore/signing and formal release/handover.
+
+### Do not misclassify as completed
+- The 7 programme spaces are shells with common sections and cross-links, not seven complete verified curricula.
+- Imported course tables are currently available only for Film Directing and Acting.
+- Film and Theatre Analysis each have a nine-step framework, not a complete assessment/submission system.
+- Professor/student role switching is local/demo, not secure authentication.
+- The assistant is offline keyword retrieval, not a generative AI tutor.
+- Student-document backup is separate from the main app backup.
+- Browser automation is not physical Android acceptance.
+- A successful debug APK is not a stable signed institutional release.
+
+### Current next action
+Wait for CI run `50114594955` on `f35355023dda23b19df034656283f86824f2aa33`; then download and verify the APK if the workflow succeeds. Do not touch `main` or merge original PR #3.
