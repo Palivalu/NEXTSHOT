@@ -333,3 +333,27 @@ Known content status:
 - Current programme details and some interface copy still require complete sq/mk/en localization.
 
 **Next immediate action:** inspect `development`, verify the workflow for commit `76ae02aae8e5bba6248a2b01022238bc4b80e78c`, retrieve and verify the latest APK if successful, then continue WP02 and WP03 in the required execution order.
+
+## 8. Quick-fix execution log — 17 December 2026
+
+### Group A implementation
+- [x] Translate personal-note dialog into Albanian, English and Macedonian.
+- [x] Translate saved-items and personal-notes empty states.
+- [x] Translate Film Analysis and Theatre Analysis headings, explanations, analytical steps and guidance note.
+- [x] Translate student document workspace title, introduction, upload label, disclaimer, storage labels, empty state, download/delete actions and file validation messages.
+- [x] Translate checklist and category search placeholders.
+- [x] Refresh open Analysis and Student Documents screens when the interface language changes.
+- [x] JavaScript syntax check passed for `app.js` and `chatgpt-shell.js`.
+- [ ] Android build for the final quick-fix commit is not yet verified.
+- [ ] Runtime verification on an Android device is still required.
+
+Implementation commits:
+- `caafecaa2604747bc6f1d8c52aab826eb082f62c9` — refresh open student document view on language change.
+- `2205957b1636a9872a49eb42567ef936475d30d7` — translate analysis frameworks.
+- `31f9ecb38dd7e9592d4df2976aaa905cac8961b3` — app language refresh listener scope correction.
+- `b80af932d9d5bf2720f02fd5c69c9a29755693e2` — analysis/document translation foundation.
+- `caaf1def05ebd8855d0945d0e7e8263d75eee275` — personal notes and library localization.
+
+Latest code commit at this checkpoint: `cafecaa2604747bc6f1d8c52aab826eb082f62c9`.
+
+Next: verify the build includes the latest commit; then continue Group A runtime checks and Group B small navigation improvements.
