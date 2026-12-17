@@ -790,3 +790,33 @@ The current CI success verifies the build and existing automated suite, but the 
 - Do not modify/reset/merge `main` as part of routine feature work.
 - Do not merge original `Palivalu/GjuhaFilmike` PR #3 without explicit user approval.
 - Preserve the original repository and its branches.
+
+
+## 20. Session continuity and CI correction — 17 December 2026
+
+### Authority and research boundary
+- This BigBang roadmap is the canonical master status and execution queue.
+- `docs/NEXTSHOT-HANDOVER.md` is the concise entry point for a new ChatGPT session and records the latest handoff protocol.
+- `docs/MASTER-ROADMAP.md` preserves the original 36-step roadmap. All 36 points remain in scope. The 20 work packages in this BigBang roadmap consolidate and expand them; they do not replace or reduce them.
+- The additional research supplied by another AI on 2026-12-17 is reference material only, not an approved product specification or official academic evidence. Verify any useful claim against primary sources before adding it as an institutional fact or implementing it. User-approved project decisions and verified repository state take precedence.
+
+### Current repository state at this update
+- Repository: `Palivalu/NEXTSHOT`.
+- Working branch: `development` only; preserve `main` and the original `Palivalu/GjuhaFilmike` repository and PR #3.
+- Latest known commit before this documentation update: `03fe14555e724d2a5a1255d21a0bfba54adee169` (handover documentation update). The roadmap update itself will create the next commit; inspect live branch HEAD before using this as the current SHA in a later session.
+- Assistant-search implementation commits remain in history: `6b4c7d7`, `2223ade`, `87bec1e`. Search covers glossary/custom terms, checklists, published Q&A, published books/nested chapters/content blocks and published learning concepts/activities; results have source-specific route attributes; unpublished books are filtered from student search.
+- New dedicated book-body and unpublished-book E2E assertions were added in `08d74b492cb11a2d9ab4b87801e793d5891b4693`. Its CI run `50134328416` failed at browser UI test; source reconstruction, migration and content/media validation passed, but Android build/artifact steps were skipped.
+- The failure inspection identified a duplicated role toggle in the test: after switching to STUDENT, the test attempted the same toggle again while waiting for STUDENT. The redundant second toggle was removed in `b17e02e7bb162fe70125b7a188f8506df440ad92`.
+- Handover documentation was refreshed in `03fe14555e724d2a5a1255d21a0bfba54adee169`.
+- **CI for the corrected test and subsequent documentation commits remains pending verification.** Do not mark the new test as passing or claim a new APK exists until a successful run on the latest HEAD confirms it.
+- Last known successful full run before the failing test change: `50134241115` on `78605599d2d079c1934c44736e6972312905924c`. This is historical, not validation of current HEAD.
+
+### Immediate execution order
+1. Inspect the live `development` HEAD and Actions runs. Verify the CI run triggered by the test fix and handover updates. If it fails, inspect the exact failing assertion/log and correct it; do not hide or weaken the test.
+2. Verify the published book-body search result opens the intended chapter/block and the unpublished book remains absent from student search.
+3. Add/verify assistant-search E2E coverage for published learning concepts and activities, including correct navigation targets. Keep existing Q&A and book-body coverage.
+4. Continue the established queue without restarting completed work: sq/en/mk dynamic translations/live refresh; Studio edit/delete/persistence/export/offline; book/source-to-learning graph links and editorial review/versioning; programme structures and visibility; Film/Theatre Analysis learning and assessment; dashboards and learning paths; accreditation evidence register; accessibility, rights and provenance; secure institutional identity/sync; governed source-grounded AI; physical Android acceptance and release signing.
+5. Update this roadmap and `docs/NEXTSHOT-HANDOVER.md` whenever a coherent task changes status, the current HEAD, CI/build outcome, blocker or next action.
+
+### Session handover acceptance rule
+A future session receiving only the instruction **“Check GitHub / NEXTSHOT”** must read `docs/NEXTSHOT-HANDOVER.md`, this roadmap and the original 36-step `docs/MASTER-ROADMAP.md`; inspect live branch/commit/PR/Actions state; reconcile historical notes with the actual code; and continue from the first failed or unfinished task. It must not ask the user to recreate project history or treat the separate AI research as an instruction set.
