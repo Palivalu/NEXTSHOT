@@ -439,3 +439,23 @@ Commits:
 - `6b99249b1174c0b7b7833082f77901f1f8186081`, `e72ea52a3573aa2b0c5adb0ec529650118b4beec`, `f00549a89c61fa5bc4efa1bcff14ad2c59e8daf5` — Android Gradle version enforcement and script corrections.
 
 **Important upgrade rule:** future APKs must keep `mk.gjuha.filmike` and use a strictly increasing Android `versionCode`. For the next release the code is 2; future releases must use 3, 4, 5, etc. This preserves in-place update compatibility. The next APK still needs to be built and installed to verify upgrade behavior on a device.
+
+
+## 13. WP02 navigation and language interaction audit — 17 December 2026
+
+- [x] Audited the generated drawer, More menu, plus menu, navigation destinations and language-cycle control.
+- [x] Fixed generic drawer destinations (home, learning, reference, library, studio and profile) so they actually navigate instead of only closing the drawer.
+- [x] Made the drawer's New chat action return to Home and clear the local conversation history, matching the More-menu action.
+- [x] Corrected active drawer state and page-title mapping for dynamically rendered programme, analysis and student-document screens.
+- [x] Added translated page titles for programme catalogue and student documents.
+- [x] Refreshes an open programme catalogue, programme detail, Film Analysis or Theatre Analysis screen when the language changes.
+- [x] Verified JavaScript syntax for `app.js` and `chatgpt-shell.js`; verified drawer destinations against actual view IDs and confirmed all eight quick-action types have handlers.
+- [ ] Real-device tap-through and visual verification remain required; static checks do not replace Android runtime testing.
+
+Commits:
+- `6416b99f567e93df62defd4573c95648519b3113` — fix drawer navigation and active page state.
+- `a218c00bf06d683236352536a94dc6da7cab34c6` — complete drawer new-chat and page-title behavior.
+- `3a2d8c19c62fde8ac37a8bc90ab2351d276fb192` — refresh open programme and analysis pages on language change.
+
+Latest code checkpoint: `3a2d8c19c62fde8ac37a8bc90ab2351d276fb192`.
+Latest Android workflow run: `50056545174` (status to be verified after this roadmap update).
