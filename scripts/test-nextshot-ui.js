@@ -233,6 +233,9 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#nxPlusActions [data-plus-action="exercise"]').click();
     await page.waitForSelector('#learningView.view.active');
     assert.match(await page.locator('.learning-authoring').innerText(),/Aktivitete|Activities|Активности/,'professor exercise quick action opens learning authoring');
+    // The plus-menu handler intentionally opens the editor on a short deferred tick.
+    // Wait for that outcome rather than racing the already-active learning view.
+    await page.waitForSelector('#modalRoot .modal', {timeout:3000});
     assert.equal(await page.locator('#modalRoot .modal').count(),1,'exercise shortcut opens the activity editor');
     await page.locator('#modalRoot .modal-cancel').click();
     await page.locator('#nxAdd').click();
