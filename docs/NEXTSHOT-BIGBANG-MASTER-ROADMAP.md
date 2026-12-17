@@ -371,3 +371,30 @@ Latest earlier build: run 50052462691 completed successfully, but it predates th
 Current `development` branch HEAD at handover: `41a9fc72709f3e6002f1c8ec7caaf5738b75abe2` (roadmap-only commit after the build's code checkpoint).
 
 **Next execution batch — Group B (WP02):** inspect and fix the role-specific quick-action destinations, student saved-material navigation, consistency between drawer search and composer search, and active-page title updates across sq/mk/en. Verify the actual actions in code, commit the focused fixes to `development`, then build once.
+
+
+## 10. Group B navigation corrections — 17 December 2026
+
+### Implemented and committed on `development`
+- [x] Student plus-menu action “Search the reference” now opens the actual glossary view and focuses the glossary search field; it no longer merely focuses the AI prompt.
+- [x] Drawer search shortcut uses the same glossary-search destination for consistent behavior.
+- [x] Active page title now has Albanian, English and Macedonian labels and refreshes when the interface language changes.
+- [x] Professor plus-menu action label now accurately describes its destination (analysis/checklists); it no longer claims to manage exercises when it opens the analysis/checklist view.
+- [x] Saved-material action verified in code: opens Library and selects the Saved tab; the app's delegated `data-libtab` handler updates the tab and rerenders the library.
+- [x] JavaScript syntax check passed for each modified `chatgpt-shell.js` update.
+
+Commits:
+- `dd3473dcca499036643f13e7cfc6f7a9b9b5445e` — route reference-search shortcuts to glossary search.
+- `2d36d19c31130692bc9d5b9e4505797ab68941a7` — localize active navigation title.
+- `83514d04ba39348c6aa814329caa316b92e3be83` — align professor quick-action label with destination.
+
+Latest development HEAD at this checkpoint: `83514d04ba39348c6aa814329caa316b92e3be83`.
+Latest build triggered for this HEAD: run `50053708237` (queued at checkpoint); URL: https://github.com/Palivalu/NEXTSHOT/actions/runs/50053708237.
+
+### Still open
+- [ ] Android build for Group B HEAD must complete successfully.
+- [ ] Runtime verification on an Android device remains outstanding.
+- [ ] Confirm the full drawer and composer search interaction on-device.
+- [ ] Continue the remaining Group B role-action audit and proceed to the next smallest work package.
+
+**Next immediate action:** monitor run `50053708237`; after build success, retrieve the APK and move to WP03 without repeating completed Group B code changes.
