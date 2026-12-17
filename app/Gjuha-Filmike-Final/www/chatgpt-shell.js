@@ -100,7 +100,7 @@
   const home=$('#homeView');
   if(home&&!home.querySelector('.nx-home-welcome')){
    welcome=make('div','nx-home-welcome',`<h1>Çfarë dëshiron të mësosh për filmin?</h1><p>Kërko terma, eksploro konceptet, analizo një skenë ose vazhdo studimin tënd.</p><div class="nx-suggestions"><button class="nx-suggestion" data-query="Madhësitë e kuadrit"><b>Madhësitë e kuadrit</b><span>Kupto planet dhe përdorimin e tyre</span></button><button class="nx-suggestion" data-query="Si analizohet një skenë?"><b>Analizo një skenë</b><span>Hapat dhe lista praktike e kontrollit</span></button><button class="nx-suggestion" data-query="Kinematografia"><b>Kinematografia</b><span>Kamera, drita dhe kompozimi</span></button><button class="nx-suggestion" data-query="Montazhi"><b>Montazhi</b><span>Ritmi dhe ndërtimi i kohës filmike</span></button></div>`);
-   home.prepend(welcome);welcome=$('#homeView .nx-home-welcome');
+   home.prepend(welcome);welcome=$('#homeView .nx-home-welcome');if(welcome&&transcript.parentNode!==home)welcome.after(transcript);
   }
   home.addEventListener('click',e=>{const b=e.target.closest('.nx-suggestion');if(b)submitQuestion(b.dataset.query||b.textContent.trim());});
   const nxTranslationOriginals={text:new Map(),direct:new Map(),placeholders:new Map(),html:new Map()};
