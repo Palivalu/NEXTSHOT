@@ -693,3 +693,9 @@ Working branch: `development`. The following implementation work has been commit
 
 ### Current next action
 Wait for CI run `50114594955` on `f35355023dda23b19df034656283f86824f2aa33`; then download and verify the APK if the workflow succeeds. Do not touch `main` or merge original PR #3.
+
+### APK regression fix — drawer interaction
+- The browser suite exposed a test-only interaction error: the test tried to click the top menu button while the drawer overlay was still open. The overlay correctly intercepted the click.
+- Updated the test to close the drawer by clicking its scrim, matching the actual interface interaction. This does not alter app behavior.
+- Fix commit: `1f492cb2f6454a6ce59df38d55afe1a7c3ed7686`.
+- A new full import/browser-test/Android-build run is required on the latest branch head before delivering an APK.
