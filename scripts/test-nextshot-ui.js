@@ -80,6 +80,23 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
     const openDrawer=async()=>{await page.locator('#nxMenu').click();};
     const goDrawer=async(view)=>{await openDrawer();await page.locator('.nx-drawer [data-view="'+view+'"]').click();await sleep(100);};
+
+    // Conversation archive: persist, filter, reopen and survive reload.
+    await page.locator('#nxPrompt').fill('NEXTSHOT conversation archive alpha');
+    await page.locator('#nxComposer').evaluate(el=>el.requestSubmit());
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]').some(x=>(x.title||'').includes('NEXTSHOT conversation archive alpha')));
+    await goDrawer('home');
+    await page.locator('#nxHistorySearch').fill('conversation archive alpha');
+    assert.equal(await page.locator('#nxRecentChats [data-chat-id]').count(),1,'conversation search filters saved history');
+    await page.locator('#nxRecentChats [data-chat-id]').click();
+    assert.match(await page.locator('#nxTranscript').innerText(),/NEXTSHOT conversation archive alpha/,'saved conversation reopens with its transcript');
+    await page.reload({waitUntil:'networkidle'});
+    await page.waitForSelector('#nxRecentChats');
+    await page.locator('#nxMenu').click();
+    await page.locator('#nxHistorySearch').fill('conversation archive alpha');
+    assert.equal(await page.locator('#nxRecentChats [data-chat-id]').count(),1,'conversation archive persists after reload');
+    await page.locator('.nx-drawer-scrim').click();
+
     await goDrawer('glossary');
     assert.match(await page.locator('#glossaryView').getAttribute('class'),/active/,'glossary drawer navigation');
     await page.locator('#glossarySearch').fill('kamera');
