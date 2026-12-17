@@ -2697,3 +2697,39 @@ Run focused functional tests of the existing local book editor/reader and its ba
 - Make verifiable commits and builds; distinguish implemented, partially implemented, planned, and unverified.
 - Do not ask the user to repeat known decisions or to say “continue” after every small step.
 - Do not claim background work continues after the conversation ends.
+
+## 14. User-approved Cinema Feed and conversation minimize behavior — 18 December 2026
+
+The user approved the visual-learning front-page direction for NEXTSHOT. Treat this as the product direction for the redesigned opening experience, while preserving the existing book/reference/learning content and offline-first architecture.
+
+### Cinema Feed direction
+- Full-bleed, edge-to-edge vertical visual learning feed; no top category/filter pills or white gutters.
+- One film concept per card, using existing locally packaged stills/videos wherever rights and provenance permit.
+- Vertical scroll snapping; load/preload media selectively and play only the active card to protect memory, battery and smoothness.
+- Floating translucent dark header controls, subtle readability gradients and Android safe-area handling.
+- Right-side educational actions only: **Pajisjet**, **Mësova**, **Analizo**, **Kuiz**. No likes, follower controls, vanity counters or social engagement metrics.
+- Lower-left topic/title/short explanation with a “Më shumë” expansion, leaving a safe margin for the action column.
+- Bottom floating question composer with plus and send controls; rotate Albanian placeholder prompts on app open/refresh.
+- Keep the film subject and meaningful visual information clear of overlays; support per-card text-safe positioning where useful.
+- The feed is the discovery/learning space. The contextual question-and-answer interface is a layer within that space, not a replacement for the feed.
+
+### Explicitly approved conversation minimize behavior
+The user clarified that **Minimizo does not create a floating bubble, dock, or persistent minimized-conversation icon**.
+
+When the user taps **Minimizo** while a conversation panel is open over a feed card:
+1. Close/remove the conversation panel completely.
+2. Persist the current conversation in **Historiku**, including its messages and associated lesson/card context where available.
+3. Return to the clean Cinema Feed.
+4. Restore the bottom question composer and choose a fresh Albanian placeholder phrase.
+5. Do not show any floating conversation indicator or collapsed chat window.
+6. To reopen a previous conversation, the user opens **Menu → Historiku**, selects the saved conversation and resumes it.
+
+Minimizing is not deletion. The conversation remains in history until the user explicitly deletes an individual message or the whole conversation. Deleting a message must remove it from the persisted conversation as well. The history list should support searching and opening prior conversations.
+
+Approved Albanian labels: **Historiku**, **Minimizo**, **Zgjero**, **Fshi mesazhin**, **Fshi bisedën**, **Pastro historikun**.
+
+### Implementation boundary and acceptance criteria
+- Implement this behavior as part of the Cinema Feed + contextual conversation overlay, not by hiding the existing full-page ChatGPT-style conversation screen and pretending the feed overlay exists.
+- The current source has a persistent conversation archive and history search/delete controls, but the Cinema Feed and its overlaid conversation-panel state are not yet implemented. Do not mark the minimize interaction complete until it is wired to the actual overlay.
+- Acceptance test: open a feed card; open its contextual conversation; send a question and receive an answer; tap **Minimizo**; verify the panel disappears, the feed and bottom composer return, no floating icon remains, and the conversation appears in **Historiku**; reopen it from history and verify its messages and context are restored.
+- Preserve local/offline persistence. Do not require a network connection for history, minimize, reopen or deletion.
