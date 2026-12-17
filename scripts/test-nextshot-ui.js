@@ -27,7 +27,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
   const browser=await chromium.launch({headless:true});
   try {
-    const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});
+    const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true,locale:'sq-MK'});
     page.on('pageerror',e=>errors.push(e.stack||String(e)));
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     await page.waitForSelector('#nxLanguageToggle');
@@ -44,6 +44,20 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'sq','language cycle returns to Albanian');
     assert.match(await page.locator('#homeView .nextshot-hero h1').innerText(),/Njohuri/);
+
+    // Explicit learner preference must survive a full app reload and override device locale.
+    await page.locator('#nxLanguageToggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'en','change preference to English');
+    await page.reload({waitUntil:'networkidle'});
+    await page.waitForSelector('#nxLanguageToggle');
+    assert.equal(await page.locator('html').getAttribute('lang'),'en','remember English after reload');
+    await page.locator('#nxLanguageToggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'mk','change preference to Macedonian');
+    await page.reload({waitUntil:'networkidle'});
+    await page.waitForSelector('#nxLanguageToggle');
+    assert.equal(await page.locator('html').getAttribute('lang'),'mk','remember Macedonian after reload');
+    await page.locator('#nxLanguageToggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'sq','restore Albanian for remaining tests');
 
     const openDrawer=async()=>{await page.locator('#nxMenu').click();};
     const goDrawer=async(view)=>{await openDrawer();await page.locator('.nx-drawer [data-view="'+view+'"]').click();await sleep(100);};
