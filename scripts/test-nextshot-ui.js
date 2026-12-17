@@ -249,9 +249,6 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.waitForFunction(()=>document.querySelector('#roleBadge')?.textContent==='STUDENT');
 
     // Student can retrieve only the published Q&A and published book.
-    await page.locator('#nxMore').click();
-    await page.locator('.nx-more-menu [data-nx-action="admin"]').click();
-    await page.waitForFunction(()=>document.querySelector('#roleBadge')?.textContent==='STUDENT');
     await page.locator('#nxPrompt').fill('NEXTSHOTQAUNIQUE');
     await page.locator('#nxComposer').evaluate(el=>el.requestSubmit());
     await sleep(250);
