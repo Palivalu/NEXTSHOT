@@ -699,3 +699,35 @@ Wait for CI run `50114594955` on `f35355023dda23b19df034656283f86824f2aa33`; the
 - Updated the test to close the drawer by clicking its scrim, matching the actual interface interaction. This does not alter app behavior.
 - Fix commit: `1f492cb2f6454a6ce59df38d55afe1a7c3ed7686`.
 - A new full import/browser-test/Android-build run is required on the latest branch head before delivering an APK.
+
+
+## 18. NEXTSHOT 1.2.2 APK gate — 17 December 2026
+
+### Verified on latest development HEAD
+- [x] Latest development HEAD: db5097683b3ec031f723cf2bdd327498c39296d2.
+- [x] GitHub Actions run 50117051191 completed successfully on that exact HEAD.
+- [x] Browser UI regression passed, including language cycle, drawer routes, glossary/categories, Film/Theatre Analysis, programme details, student/professor quick actions, Q&A source gate/publication, book authoring/publishing/reader, Studio, student notes and document upload/delete.
+- [x] Backup-safety tests passed, including schema validation, preflight, storage-before-state replacement, failure preservation, and Studio/Q&A round-trip fields.
+- [x] Android build succeeded.
+- [x] APK package and version verified: mk.gjuha.filmike, versionCode 4, versionName 1.2.2.
+- [x] CI verified that the APK contains the exact tested web assets.
+- [x] APK SHA-256: c506e7cc081a789be9735b0022799e65489b8823d74570b084d5b3aa38f5cb47.
+
+### Still outstanding before institutional release
+- [ ] Physical Android acceptance: install, first launch, close/reopen, language selection persistence, all seven programme routes, drawer/plus actions, Film/Theatre Analysis, file picker, offline access, document backup/restore, and upgrade behavior.
+- [ ] Stable private release keystore and signed release APK/AAB; current CI artifact is debug-signed.
+- [ ] Verify Android update/migration behavior against an existing installation; back up local data before uninstalling/replacing a differently signed test build.
+- [ ] Complete remaining dynamic sq/en/mk translations and live-screen language refresh audit.
+- [ ] Complete global search coverage across glossary, books, chapters, Q&A and learning resources.
+- [ ] Improve Studio persistence/edit/delete/export and verify offline/restart.
+- [ ] Complete book-to-learning-graph links and editorial review/publication/version workflow.
+- [ ] Complete consistent programme subsection/role-visibility architecture; do not invent curriculum content.
+- [ ] Obtain approved curricula for five programmes without current course tables; resolve Production/Acting discrepancy from official sources and verify accreditation decisions/evidence.
+- [ ] Expand Film/Theatre Analysis into teaching and assessment workflows: examples, exercises, assignments, rubrics, submissions and lecturer feedback.
+- [ ] Complete professor/student dashboards, progress/history, learning paths and review/publication workflow.
+- [ ] Develop Studio into programme-linked practical production workflows.
+- [ ] Plan secure institutional accounts/roles, classes/cohorts, assignment workflows, synchronization, audit trail, privacy and data governance.
+- [ ] Define source-grounded, professor-governed AI assistance; current assistant remains offline keyword retrieval, not generative AI.
+
+### Release boundary
+The 1.2.2 APK is ready for user testing, not yet an institutionally released product. Browser tests and CI build are verified; physical Android acceptance and stable release signing are not. Seven programme spaces remain structured shells, not seven fully sourced curricula. Local professor/student mode is not secure authentication. Student documents use a separate backup from the main app backup.
