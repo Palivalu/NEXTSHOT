@@ -42,7 +42,7 @@
   document.querySelectorAll('.nx-suggestion').forEach(b=>b.addEventListener('click',()=>submitQuestion(b.dataset.query||b.textContent.trim())));
   if(historyItems.length){welcome?.classList.add('nx-welcome-hidden');renderHistory();}
 
-  document.querySelectorAll('.nx-suggestion').forEach(b=>b.addEventListener('click',()=>{$('#nxPrompt').value=b.dataset.query||b.textContent.trim();$('#nxComposer').requestSubmit();}));
+
   const titles={home:'',learning:'· Mësimi',glossary:'· Referenca',checks:'· Analiza',library:'· Biblioteka',studio:'· Studio',account:'· Profili',admin:'· Administrimi',categories:'· Kategoritë'};
   const update=()=>{const active=document.querySelector('.view.active');const name=(active?.id||'homeView').replace('View','');$('#nxViewTitle').textContent=titles[name]||'';drawer.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));};
   const original=window.showView;
