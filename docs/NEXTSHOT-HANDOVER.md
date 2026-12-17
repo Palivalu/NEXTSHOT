@@ -2763,3 +2763,13 @@ Implementation batch reference: Cinema Feed source, styles, app entry point and 
 - The feed reads teacher-added concepts from the canonical `gjuha-filmike-v1` state key (the same state used by the app), alongside the indexed source glossary.
 - On the home screen, the legacy welcome/transcript container is hidden behind the feed; the feed is the sole home content. The standard bottom navigation is hidden only while the Cinema Feed home view is active.
 - The source-media browser test waits for at least one original offline illustration to render. The Android build must still pass before an APK is declared ready.
+
+
+### 16.1 Final feed interaction details
+
+- Mësova restores its amber saved state after an app restart.
+- Kuiz uses the selected glossary entry's source definition as its correct answer, rather than a generic unrelated question.
+- Pajisjet provides a direct handoff to a local reference search for related equipment; results remain limited to indexed material.
+- Each conversation stores the current feed concept. Reopening a conversation from History restores its associated concept card.
+- The source illustration resolver uses the original page image when present and a small set of already-packaged film-book illustrations as visual fallbacks.
+- The automated drawer-scrim test taps the visible area outside the 84%-width drawer; this is a test-coordinate correction, not a change to drawer behavior.
