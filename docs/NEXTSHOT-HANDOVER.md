@@ -2733,3 +2733,22 @@ Approved Albanian labels: **Historiku**, **Minimizo**, **Zgjero**, **Fshi mesazh
 - The current source has a persistent conversation archive and history search/delete controls, but the Cinema Feed and its overlaid conversation-panel state are not yet implemented. Do not mark the minimize interaction complete until it is wired to the actual overlay.
 - Acceptance test: open a feed card; open its contextual conversation; send a question and receive an answer; tap **Minimizo**; verify the panel disappears, the feed and bottom composer return, no floating icon remains, and the conversation appears in **Historiku**; reopen it from history and verify its messages and context are restored.
 - Preserve local/offline persistence. Do not require a network connection for history, minimize, reopen or deletion.
+
+
+## 15. Cinema Feed implementation checkpoint — 18 December 2026
+
+Initial Cinema Feed implementation has been added to the app source on `development`:
+- New `www/cinema-feed.js` builds a full-bleed vertical snap feed from locally indexed Gjuha Filmike terms and the local custom-entry store.
+- The feed has a floating NEXTSHOT header-safe zone, per-card topic/title/summary, four learning actions, randomized Albanian prompt copy, and a frosted bottom composer.
+- Contextual chat transcript is moved over the feed when the composer is focused; **Minimizo** closes the panel completely, returns the transcript to the feed DOM, and rotates the prompt. There is no minimized floating chat icon.
+- `Pajisjet` displays source text without inventing camera specifications; `Mësova` stores local learned IDs; `Analizo` opens the contextual question panel; `Kuiz` presents an initial micro-question interaction.
+- Existing archive/history search and deletion remain the persistence/reopen mechanism.
+
+### Important implementation limitations — do not overstate completion
+- Current feed cards use restrained CSS-generated cinematic abstract backgrounds, not yet the actual embedded book photographs or video assets. The next media pass must map licensed/local book assets to cards and use IndexedDB asset records where appropriate.
+- The current question/answer engine remains local source retrieval, not a generative AI service.
+- Conversation history currently stores messages and title. The selected feed-card ID/context is not yet attached to each conversation; add that before claiming full contextual restoration.
+- The initial quiz is a functional UI interaction but is not yet an authored, source-linked assessment bank.
+- Verify the new feed and minimize flow in Playwright and Android APK before calling the feature production-complete.
+
+Acceptance checks added to `scripts/test-nextshot-ui.js` for feed rendering, chat overlay opening, and minimize behavior. Build status must be checked from the actual GitHub Actions run; do not distribute an APK until a successful build artifact is available.
