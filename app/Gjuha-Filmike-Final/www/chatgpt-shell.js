@@ -20,7 +20,7 @@
   document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu'))menu.classList.remove('open');});
   menu.addEventListener('click',e=>{const b=e.target.closest('[data-nx-action]');if(!b)return;menu.classList.remove('open');if(b.dataset.nxAction==='account')document.querySelector('#accountBtn')?.click();if(b.dataset.nxAction==='backup')document.querySelector('#exportData')?.click();if(b.dataset.nxAction==='admin')document.querySelector('#adminAccess')?.click();});
   $('#nxAdd').addEventListener('click',()=>{document.body.classList.add('nx-drawer-open');});
-  const transcript=make('section','nx-transcript');transcript.id='nxTranscript';const welcome=$('#homeView .nx-home-welcome');if(welcome)welcome.after(transcript);
+  const transcript=make('section','nx-transcript');transcript.id='nxTranscript';let welcome=$('#homeView .nx-home-welcome');if(welcome)welcome.after(transcript);
   const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clean=v=>String(v||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
   const loadHistory=()=>{try{return JSON.parse(localStorage.getItem('nextshot-conversation-v1')||'[]').slice(-30)}catch{return []}};
@@ -51,7 +51,7 @@
   const home=$('#homeView');
   if(home&&!home.querySelector('.nx-home-welcome')){
    const welcome=make('div','nx-home-welcome',`<h1>Çfarë dëshiron të mësosh për filmin?</h1><p>Kërko terma, eksploro konceptet, analizo një skenë ose vazhdo studimin tënd.</p><div class="nx-suggestions"><button class="nx-suggestion" data-query="Madhësitë e kuadrit"><b>Madhësitë e kuadrit</b><span>Kupto planet dhe përdorimin e tyre</span></button><button class="nx-suggestion" data-query="Si analizohet një skenë?"><b>Analizo një skenë</b><span>Hapat dhe lista praktike e kontrollit</span></button><button class="nx-suggestion" data-query="Kinematografia"><b>Kinematografia</b><span>Kamera, drita dhe kompozimi</span></button><button class="nx-suggestion" data-query="Montazhi"><b>Montazhi</b><span>Ritmi dhe ndërtimi i kohës filmike</span></button></div>`);
-   home.prepend(welcome);
+   home.prepend(welcome);welcome=$('#homeView .nx-home-welcome');
   }
   update();
  }
