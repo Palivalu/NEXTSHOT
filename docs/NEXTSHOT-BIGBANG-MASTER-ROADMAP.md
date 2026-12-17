@@ -1,0 +1,335 @@
+# NEXTSHOT — BIGBANG MASTER ROADMAP & SESSION HANDOVER
+
+**Canonical project continuity document**  
+Repository: `Palivalu/NEXTSHOT`  
+Working branch: `development`  
+Original repository: `Palivalu/GjuhaFilmike` (preserve; do not overwrite)  
+Product identity: **NEXTSHOT — Film Knowledge. For Life.**
+
+> This file is the durable source of truth for future development sessions. Read it before making changes, update it whenever work is completed, and hand it to any new session. Do not rely on chat history alone.
+
+## 1. Product mission
+
+NEXTSHOT is one integrated, offline-first film-education platform, lifelong pocket reference and practical studio companion. *Gjuha Filmike* is its first book/collection, not the limit of the product.
+
+The platform connects:
+- Seven academic programmes.
+- Books and a searchable knowledge library.
+- A learning graph connecting concepts, books, prerequisites and practice.
+- Separate Film Analysis and Theatre Analysis areas.
+- Professor/administrator and student workspaces.
+- Practical filmmaking studio tools.
+- Offline media, documents, backup and restore.
+- Accreditation evidence and, when implemented, secure institutional accounts.
+
+Books remain canonical sources. The learning graph organizes and connects knowledge; it does not replace the books.
+
+## 2. Non-negotiable project rules
+
+1. One integrated platform, not seven separate applications.
+2. Preserve the original `GjuhaFilmike` repository and its history.
+3. Work in `Palivalu/NEXTSHOT` on `development`; do not modify either repository's `main` branch unless the owner explicitly authorizes it.
+4. Do not invent official curricula, course titles, ECTS, accreditation status, academic outcomes or institutional decisions.
+5. When source material is missing, create the page/section and mark it clearly as awaiting verified material.
+6. Preserve original Albanian source material. Support Albanian, Macedonian and English without replacing the source.
+7. Offline-first is a core requirement.
+8. Professors control official academic content and publication.
+9. Distinguish student-facing content from internal faculty, administrative and accreditation material.
+10. A screen or button existing does not mean the feature is complete. Verify its action, persistence and Android behaviour.
+11. Do not claim secure institutional authentication while roles are only local/demo.
+12. Avoid unnecessary repeated tests and narration. Execute, verify proportionately, commit, build and report concrete results.
+13. Keep this roadmap updated with completed items, current commit, build status, blockers and next action.
+
+## 3. Master work packages and checklist
+
+### WP01 — Repository, history and baseline
+- [x] Establish NEXTSHOT as the wider product identity.
+- [x] Preserve the original GjuhaFilmike repository.
+- [x] Establish development branch workflow; keep main untouched.
+- [ ] Audit all branches, commits, open changes and workflow definitions.
+- [ ] Record a verified baseline commit and current build status.
+- [ ] Ensure the handover documents and project state are committed to development.
+
+### WP02 — Core application and navigation
+- [x] ChatGPT-style responsive interface foundation.
+- [x] Home, sidebar and primary navigation foundation.
+- [x] Programme catalogue, library, studio, documents and profile areas.
+- [x] Separate Film Analysis and Theatre Analysis navigation.
+- [x] Role-specific professor/admin and student quick-action menus.
+- [x] Albanian, English and Macedonian language framework.
+- [x] Student document empty-state fix.
+- [x] Image upload picker aligned with supported image formats.
+- [ ] Complete translation of every screen, title, label, description, status and programme detail.
+- [ ] Ensure language changes refresh the currently open screen.
+- [ ] Verify all navigation and quick actions on Android.
+
+### WP03 — Seven academic programmes
+All seven programme spaces must exist in the same application:
+1. Film Directing
+2. Theatre Directing
+3. Film Editing
+4. Screenwriting and Dramaturgy
+5. Acting
+6. Cinematography
+7. Production
+
+- [x] Create programme entries and dedicated page foundations.
+- [x] Establish common sections: purpose, professional role, outcomes, curriculum, courses, methods, assessment, practice, analysis and resources.
+- [ ] Complete consistent subsection architecture for all seven.
+- [ ] Make each programme ready to receive its own verified academic materials.
+- [ ] Translate all programme structure into sq/mk/en.
+- [ ] Connect each programme to relevant books, concepts, exercises and analysis.
+- [ ] Clearly distinguish public/student material from internal faculty material.
+
+### WP04 — Curriculum and accreditation
+- [x] Extract 2025 Film Directing elaborat.
+- [x] Extract 2025 Acting elaborat.
+- [x] Preserve course titles and semester placement.
+- [x] Validate eight semester tables per programme.
+- [x] Validate 56 course rows per programme.
+- [x] Validate 40 required/capstone rows and 16 elective placeholders per programme.
+- [x] Validate 240 ECTS per programme.
+- [x] Keep 32 Table 25 elective options separate from mandatory course counts.
+- [x] Create `platform-data/accreditation/2025-course-catalogue-v1.csv`.
+- [x] Create `scripts/build-2025-course-catalogue.js` and `scripts/test-2025-course-catalogue.js`.
+- [x] Generate `app/Gjuha-Filmike-Final/www/2025-course-catalogue-v1.json`.
+- [x] Integrate expandable semester lists for Film Directing and Acting.
+- [x] Mark extraction internal / not approved for publication.
+- [ ] Verify source documents against final official versions.
+- [ ] Add descriptions, outcomes, methods and assessment only from verified sources.
+- [ ] Add current verified materials for the other five programmes.
+- [ ] Review older 2018/2020 documents before any use.
+- [ ] Resolve Production/Acting bilingual title discrepancy from source evidence.
+- [ ] Build accreditation evidence register with source, date, version and approval status.
+- [ ] Build faculty accreditation overview.
+
+### WP05 — Books and knowledge library
+- [x] Preserve *Gjuha Filmike* as the first collection.
+- [x] Retain existing glossary/reference material.
+- [x] Establish book editor and reader foundation.
+- [x] Add audio, captions, alt text, credits and rights metadata foundations.
+- [x] Improve book backup/migration safety.
+- [ ] Connect book chapters and passages to learning graph concepts.
+- [ ] Connect books to exercises, examples and practical tasks.
+- [ ] Add search across books, concepts, terminology and resources.
+- [ ] Add editorial review and approval.
+- [ ] Ensure immutable published versions and draft/published separation.
+- [ ] Prepare additional books and collections, including future Book II.
+
+### WP06 — Learning graph and learning paths
+- [x] Establish knowledge graph data structure and validation.
+- [x] Create offline learning prototype (shot size → framing).
+- [x] Add local evidence/recommendation and teacher override foundations.
+- [x] Add curriculum authoring foundations: concepts, activities, glossary links and prerequisites.
+- [x] Add draft and JSON import/export foundations.
+- [ ] Connect all seven programmes to the graph.
+- [ ] Connect concepts to book chapters/source passages.
+- [ ] Connect concepts to exercises and practical work.
+- [ ] Implement prerequisite tracking and complete learning map.
+- [ ] Implement explainable next-step recommendations.
+- [ ] Provide alternative learning routes and activities.
+- [ ] Record learning history and progress.
+- [ ] Preserve teacher review/override and curriculum publication approval.
+
+### WP07 — Film Analysis and Theatre Analysis
+- [x] Separate Film Analysis area.
+- [x] Separate Theatre Analysis area.
+- [x] Establish analytical frameworks, marked as guidance rather than official syllabi.
+- [ ] Expand structured learning material, categories, terminology and methods.
+- [ ] Connect analysis to relevant programmes, books and verified sources.
+- [ ] Add examples, student exercises and professor assignments.
+- [ ] Add assessment resources while preserving the disciplines' distinct identities.
+
+### WP08 — Professor/administrator workspace
+- [x] Professor/admin role-specific quick actions.
+- [x] New idea/project action.
+- [x] New book action.
+- [x] New term/Q&A action.
+- [x] Manage exercises action.
+- [ ] Complete professor dashboard.
+- [ ] Create/edit programme material, concepts and learning activities.
+- [ ] Create/manage books and collections.
+- [ ] Create/manage Q&A and exercises.
+- [ ] Review student work.
+- [ ] Approve/reject proposed material and manage publication versions.
+- [ ] Manage classes and student groups.
+- [ ] Provide curriculum/accreditation overview.
+- [ ] Enforce student/internal-faculty visibility boundaries.
+
+### WP09 — Student workspace
+- [x] Student quick actions: personal note, saved materials, continue learning, search reference.
+- [x] Local document storage foundation.
+- [x] Document download/delete.
+- [x] PDF, DOC, DOCX, PPT, PPTX, TXT, JPG, JPEG and PNG support.
+- [x] Per-file and total storage safeguards.
+- [ ] Complete student dashboard.
+- [ ] Add progress/history, bookmarks and highlights.
+- [ ] Connect notes to books, concepts and lessons.
+- [ ] Add personal learning path.
+- [ ] Add assignment/exercise access, submissions and feedback.
+- [ ] Distinguish personal notes from shared academic material.
+- [ ] Verify data persistence after app restart and offline.
+
+### WP10 — Studio and practical filmmaking
+- [x] Studio/project area foundation.
+- [x] Local studio project foundations.
+- [x] Existing practical checklists and reference material.
+- [ ] Complete project creation and management.
+- [ ] Connect projects to learning activities.
+- [ ] Connect shot planning and terminology.
+- [ ] Add production workflow resources and programme-specific exercises.
+- [ ] Add project documentation/export.
+- [ ] Verify offline studio operation.
+
+### WP11 — Media, offline, backup and restore
+- [x] Offline media/precache foundation.
+- [x] Existing content audit reported 426 glossary entries, 35 checklists, 27 category nodes, 136 placements, 998 local media assets and 1,494 precache entries (re-verify if relying on these counts).
+- [x] Audio, captions, alt text, credits and rights metadata foundations.
+- [x] Migration and backup test foundations.
+- [ ] Verify essential content opens without internet.
+- [ ] Verify media playback offline and missing-media recovery.
+- [ ] Verify real Android storage use.
+- [ ] Complete backup/restore round-trip tests.
+- [ ] Ensure failed restore cannot damage existing user data.
+- [ ] Verify upgrades from previous app versions.
+- [ ] Review media rights and permissions.
+
+### WP12 — Accounts, permissions and institutional access
+- [x] Local/demo role foundations only.
+- [ ] Implement real authentication.
+- [ ] Implement secure professor/admin/student permissions.
+- [ ] Add faculty/class structures.
+- [ ] Add assignment distribution and submission.
+- [ ] Add publication approval permissions.
+- [ ] Add multi-device synchronization.
+- [ ] Add audit history for academic changes.
+- [ ] Protect student documents and personal data.
+- [ ] Test separate accounts and device access.
+**Release caution:** local/demo roles are not secure institutional authentication.
+
+### WP13 — AI and future curriculum assistance
+- [ ] Define student/professor AI assistance boundaries.
+- [ ] Make recommendations explainable and source-linked.
+- [ ] Require professor approval for official academic material.
+- [ ] Prevent generated content silently becoming official.
+- [ ] Connect assistance to books, verified sources and learning graph.
+- [ ] Evaluate future collections and AI-supported curriculum development.
+
+### WP14 — QA, Android build and release
+- [x] Development build workflow foundation.
+- [x] Workflow trigger/source archive preparation repairs.
+- [x] Curriculum import tests.
+- [x] Migration test foundations.
+- [x] Earlier APK built and verified.
+- [ ] Verify latest development commit builds successfully.
+- [ ] Download latest APK artifact and verify file/checksum.
+- [ ] Install and test on real Android device.
+- [ ] Test navigation, role actions and all three languages.
+- [ ] Test offline operation, persistence and media.
+- [ ] Test book editing, backup/restore and student documents.
+- [ ] Test all programme and analysis sections.
+- [ ] Fix remaining defects and rerun only relevant tests.
+- [ ] Produce release APK and source archive.
+- [ ] Deliver verified artifacts and changelog.
+
+### WP15 — Final product and institutional handover
+- [ ] Finalize NEXTSHOT identity and presentation.
+- [ ] Complete seven programme spaces.
+- [ ] Complete professor and student workspaces.
+- [ ] Complete books/learning graph/studio integration.
+- [ ] Complete accreditation evidence structure.
+- [ ] Complete offline-first and Android verification.
+- [ ] Complete secure institutional access before institutional deployment.
+- [ ] Prepare professor/student documentation.
+- [ ] Prepare source, build instructions, release artifacts and final handover.
+
+## 4. Required execution order
+
+Work in this order; do not jump between unrelated areas without a reason:
+
+1. Repository and build audit; establish verified baseline.
+2. Complete interface, navigation and language behaviour.
+3. Complete the architecture of all seven programme spaces.
+4. Integrate verified curricula and accreditation evidence.
+5. Complete books and searchable knowledge library.
+6. Connect and complete the learning graph.
+7. Expand Film Analysis and Theatre Analysis.
+8. Complete professor workspace.
+9. Complete student workspace.
+10. Complete practical studio.
+11. Verify offline/media/storage/backup/restore.
+12. Implement secure accounts and institutional permissions.
+13. Add controlled AI assistance.
+14. Full QA and Android verification.
+15. Release and institutional handover.
+
+## 5. Release blockers vs later expansion
+
+### Core release blockers
+- Latest build verified.
+- Navigation and language switching work consistently.
+- Seven programme spaces are usable and clearly identify missing source content.
+- Professor and student actions actually work.
+- Books, learning graph and studio are connected.
+- Offline storage and backup are reliable.
+- Android device verification is complete.
+
+### Required before institutional deployment
+- Verified curriculum/accreditation evidence.
+- Secure authentication and role permissions.
+- Classes, assignments, synchronization and audit history.
+- Privacy/security review.
+
+### Expansion after core platform
+- Advanced AI curriculum assistance.
+- Additional book collections.
+- Advanced recommendations.
+- Expanded studio/production workflows.
+
+## 6. Handover protocol for every new session
+
+At the start of a new session:
+
+1. Read this file first: `docs/NEXTSHOT-BIGBANG-MASTER-ROADMAP.md`.
+2. Inspect the actual GitHub repository and `development` branch. Do not assume this file's checkboxes reflect the latest code.
+3. Check latest commit, uncommitted changes if accessible, workflow runs, artifacts and current build.
+4. Compare actual code with this roadmap. Verify any claimed completion before relying on it.
+5. Identify the highest-priority unfinished item in the execution order.
+6. Execute the work; do not merely describe a plan or ask the owner to repeat the history.
+7. Run focused tests/builds, fix failures, commit to `development`, and verify the resulting commit/build.
+8. Update this file in the same branch with:
+   - completed checklist items;
+   - work still open;
+   - exact current commit SHA;
+   - latest workflow run URL/ID and result;
+   - APK artifact name and checksum if available;
+   - known defects/blockers;
+   - one precise next action.
+9. If handing over again, tell the next session to read this file and independently verify repository state before continuing.
+
+## 7. Current project state snapshot (historical; re-check before acting)
+
+Last recorded development commits:
+- `76ae02aae8e5bba6248a2b01022238bc4b80e78c` — fix student document empty state and image upload picker.
+- `8a1698d11b439b30307bdcc262a84c364ceae0f9` — localize professor/admin role menu labels.
+- `6e7bdcad3e8bba38866f9e1090556a8be5312815` — localize role-specific quick actions and primary navigation.
+
+Last recorded workflow runs:
+- `50046586378` — latest recorded run for commit `76ae02aa`, queued at the time of the prior handover; **status must be checked**.
+- `50046466318` — earlier run for `6e7bdcad`, in progress at the time of the prior handover.
+- `50046486266` — superseded/cancelled run.
+- Earlier successful run `50040009223` built an older APK; it does not contain the newest menu/document fixes.
+
+Earlier verified APK (not the latest build):
+- `NEXTSHOT-Gjuha-Filmike-1.1.0.apk`
+- SHA256: `7f6178696095a5140a4988afb824a147c52edc98e437da1fe6bf2e625658e988`
+- This is historical evidence only, not proof of the current release.
+
+Known content status:
+- 2025 Film Directing and Acting course catalogues have been extracted and integrated as internal, unapproved-for-publication material.
+- Other five programme pages are not yet backed by verified current curriculum sources.
+- Film/ Theatre Analysis frameworks are guidance, not official syllabi.
+- Roles are local/demo, not secure backend authentication.
+- Current programme details and some interface copy still require complete sq/mk/en localization.
+
+**Next immediate action:** inspect `development`, verify the workflow for commit `76ae02aae8e5bba6248a2b01022238bc4b80e78c`, retrieve and verify the latest APK if successful, then continue WP02 and WP03 in the required execution order.
