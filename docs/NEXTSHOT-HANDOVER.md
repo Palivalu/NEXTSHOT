@@ -173,3 +173,25 @@ The separate research handoff supplied on 2026-12-17 is **reference material onl
 
 ### Required behavior for every future ChatGPT session
 When the user says **“Check GitHub / NEXTSHOT”**, do not ask for a handover prompt or rely on chat history. Read this file and `docs/NEXTSHOT-BIGBANG-MASTER-ROADMAP.md`, inspect the live `development` HEAD, recent commits, open PRs and latest Actions runs, then continue from the first unfinished/failed item. Reconcile stale status notes against live code and CI. Update these records as work progresses. Report only verified outcomes.
+
+
+
+## 12. Repository cleanup completed — 17 December 2026
+
+The following confirmed obsolete workflows were deleted from development:
+- .github/workflows/build-apk.yml — stale Gjuha Filmike archive-based build, targeted old branches and an archive path not present in the current repository; superseded by the NEXTSHOT import/build workflow.
+- .github/workflows/compare-archive-versions.yml — one-off comparison workflow tied to removed transfer-staging/ chunks.
+- .github/workflows/inspect-source-archives.yml — one-off archive inspection workflow tied to removed transfer-staging/ chunks.
+- app/Gjuha-Filmike-Final/.github/workflows/build-apk.yml — nested workflow definition; GitHub Actions does not discover workflows nested inside the application folder.
+
+The sole remaining active workflow is .github/workflows/import-source-archive.yml, which contains the current NEXTSHOT migration, validation, browser tests and Android build pipeline. The original source archive under source-archives/, original app content/media under app/Gjuha-Filmike-Final/www/legacy/, migration scripts, schemas, fixtures, audits, roadmaps and source/rights records were deliberately preserved. They are not disposable leftovers: the legacy content is still part of the educational corpus and offline app, and the other files support reproducible builds, migration, verification and handover.
+
+No node_modules, generated APK output, Gradle cache, transfer-staging chunks or duplicate full source archives were found in the tracked tree at this cleanup pass. Remaining application inventory is 1,575 tracked files after four deletions. Further deletion should be based on code/content/media reference checks rather than filenames such as legacy or old.
+
+Cleanup commits (all on development):
+- 1e0681cacaf1aedc4a256f52eddb0d13c539594c
+- 3ba798a06ddf1370544b9bec20f999a88571aa65
+- b68435b9121065101c4ef2208c6db27dfa4e1be6
+- 3ddd52097835252970631e8e421364448546db6a
+
+Next: verify the workflow triggered by this cleanup on the live branch. Do not remove educational legacy assets or historical source records unless a complete reference audit proves they are unused and a recovery path exists.
