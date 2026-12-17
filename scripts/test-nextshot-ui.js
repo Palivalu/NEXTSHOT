@@ -150,6 +150,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
     await goDrawer('learning');
     assert.match(await page.locator('#learningView').getAttribute('class'),/active/,'learning view opens');
+    await page.locator('#nxLanguageToggle').click();
+    assert.match(await page.locator('#learningContent [data-learning-nav="glossary"]').innerText(),/Film reference|Referenca filmike|Филмска референца/,'learning navigation refreshes in selected language');
     assert.notEqual(await page.locator('#learningContent').innerHTML(),'','learning prototype renders');
     assert.equal(await page.locator('#learningContent [data-learning-nav]').count(),4,'learning space exposes four cross-navigation links');
     await page.locator('#learningContent [data-learning-nav="glossary"]').click();
@@ -197,6 +199,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#pin2').fill('nextshot-test-pin-2026');
     await page.locator('#createPin').click();
     await page.waitForFunction(()=>document.querySelector('#roleBadge')?.textContent==='ADMIN');
+    assert.match(await page.locator('#nxAdd').getAttribute('aria-label'),/professor actions|veprimet e profesorit|професорски дејства/i,'professor plus button has a role-specific accessible label');
     await page.locator('#nxAdd').click();
     await page.locator('#nxPlusActions [data-plus-action="idea"]').click();
     await page.waitForSelector('#studioTitle');
