@@ -2752,3 +2752,6 @@ Initial Cinema Feed implementation has been added to the app source on `developm
 - Verify the new feed and minimize flow in Playwright and Android APK before calling the feature production-complete.
 
 Acceptance checks added to `scripts/test-nextshot-ui.js` for feed rendering, chat overlay opening, and minimize behavior. Build status must be checked from the actual GitHub Actions run; do not distribute an APK until a successful build artifact is available.
+
+
+Implementation batch reference: Cinema Feed source, styles, app entry point and Playwright coverage are committed on `development`; verify the latest Actions run against the branch HEAD before APK delivery.
