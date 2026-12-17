@@ -125,7 +125,7 @@ function validateAppBackup(x){
  for(const [i,b] of (x.books||[]).entries())if(!isObject(b)||!Array.isArray(b.chapters))throw new Error('Struktura e librit '+(i+1)+' është e pavlefshme.');
  for(const [i,e] of (x.customEntries||[]).entries())if(!isObject(e)||typeof e.id!=='string')throw new Error('Termi i personalizuar '+(i+1)+' është i pavlefshëm.');
  for(const [i,p] of (x.studioProjects||[]).entries())if(!isObject(p)||typeof p.id!=='string')throw new Error('Projekti '+(i+1)+' është i pavlefshëm.');
- for(const [i,q] of (x.qaEntries||[]).entries())if(!isObject(q)||typeof q.id!=='string'||typeof q.question!=='string'||typeof q.answer!=='string')throw new Error('Pyetja dhe përgjigjja '+(i+1)+' është e pavlefshme.');
+ for(const [i,q] of (x.qaEntries||[]).entries())if(!isObject(q)||typeof q.id!=='string'||typeof q.question!=='string'||typeof q.answer!=='string'||(q.status==='published'&&!(typeof q.source==='string'&&q.source.trim())))throw new Error('Pyetja dhe përgjigjja '+(i+1)+' është e pavlefshme ose i mungon burimi i publikuar.');
  if(x.learning!==undefined&&!isObject(x.learning))throw new Error('Të dhënat e mësimit janë të pavlefshme.');
  return x;
 }
