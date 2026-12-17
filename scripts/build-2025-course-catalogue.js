@@ -6,8 +6,9 @@ const input = process.argv[2] || 'platform-data/accreditation/2025-course-catalo
 const output = process.argv[3] || 'app/Gjuha-Filmike-Final/www/2025-course-catalogue-v1.json';
 const raw = fs.readFileSync(input, 'utf8').replace(/^\uFEFF/, '');
 const lines = raw.split(/\r?\n/);
-const start = lines.findIndex(line => line.startsWith('index,programmeId,'));
+const start = lines.findIndex(line => line.includes('index,programmeId,'));
 if (start < 0) throw new Error('Catalogue header not found.');
+const headerLine = lines[start].slice(lines[start].indexOf('index,programmeId,'));
 const parse = line => {
   const out=[]; let value='', quoted=false;
   for(let i=0;i<line.length;i++){
@@ -19,7 +20,7 @@ const parse = line => {
   }
   out.push(value); return out;
 };
-const header=parse(lines[start]);
+const header=parse(headerLine);
 const records=lines.slice(start+1).filter(x=>x.trim()).map(line=>{
   const cells=parse(line); const row=Object.fromEntries(header.map((key,i)=>[key,cells[i]??'']));
   return {
