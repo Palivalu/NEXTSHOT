@@ -167,3 +167,9 @@ html,body,.app-shell{background:#f7f7f8!important}
 .nx-course-row b{display:block;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .nx-course-row small{display:block;color:#777;font-size:11px;line-height:1.5;margin-top:4px}
 .nx-course-row strong{white-space:nowrap;font-size:12px;padding-top:2px}
+
+/* Programme cross-links to existing learning and reference resources */
+.nx-programme-resources{margin-top:14px}
+.nx-programme-resource-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.nx-programme-resource-actions button{min-height:42px;padding:9px 13px;border:1px solid #e5e5e5;border-radius:12px;background:#fff;color:#222;font-size:13px;font-weight:600;text-align:left}
+.nx-programme-resource-actions button:active{background:#f1f1f2}
