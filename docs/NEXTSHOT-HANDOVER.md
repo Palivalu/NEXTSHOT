@@ -143,3 +143,33 @@ The planned twelve-book catalogue is a curriculum map, not authored content. Unf
 - Do not ask the user to repeat decisions already documented.
 - Do not require the user to say “continue” after each small step.
 - Report what was actually changed and tested; never imply background work continues after the conversation ends.
+
+
+## 11. Current session continuity — 2026-12-17
+
+**This section supersedes the dated execution snapshot in Sections 5 and 9 where they conflict.** Historical decisions and evidence above remain preserved.
+
+- Canonical current-status document: `docs/NEXTSHOT-BIGBANG-MASTER-ROADMAP.md`.
+- Original 36-step roadmap: `docs/MASTER-ROADMAP.md`; all 36 steps remain in scope and must not be dropped. The 20 master work packages in the BigBang roadmap expand and connect that scope; they do not replace it.
+- Detailed historical checkpoint: `docs/WORK-CONTINUATION-CHECKPOINT.md`. Treat its older repository/branch snapshot as historical where superseded by this document and the live GitHub branch.
+- Working repository: `Palivalu/NEXTSHOT`; work only on `development`. Never modify or merge `main` without explicit approval. Preserve `Palivalu/GjuhaFilmike` and its PR #3.
+- Current implementation stack remains HTML/CSS/JavaScript + Capacitor. Preserve offline-first architecture and existing content.
+
+### Research supplied by another AI
+The separate research handoff supplied on 2026-12-17 is **reference material only**. It is not an approved specification, official faculty source, or instruction to change product scope. Extract potentially useful references into the appropriate research/source register only after checking provenance, date, licence and official status. Do not implement claims about curricula, ECTS, accreditation, laws or institutional decisions until verified against primary/official documents. The user’s existing product decisions and this repository’s verified implementation remain controlling.
+
+### Latest verified execution state
+- Before the most recent test correction, development HEAD was `08d74b492cb11a2d9ab4b87801e793d5891b4693`.
+- Its CI run `50134328416` failed in the browser UI test step; the source archive reconstruction, migration scripts, content/media validation and Chromium setup succeeded. Android build and artifact steps were skipped because the UI test failed.
+- Inspection found a duplicate professor/student role-toggle sequence in `scripts/test-nextshot-ui.js`: the test switched to STUDENT and then toggled the same role action a second time while still waiting for STUDENT. Removed the redundant second toggle in commit `b17e02e7bb162fe70125b7a188f8506df440ad92`.
+- **The correction is committed but its CI result is not yet verified.** First action in the next session: inspect the latest development HEAD and its Actions run. Do not claim the fix passes until the run completes successfully.
+- Last verified successful full run before this new test was `50134241115`, on commit `78605599d2d079c1934c44736e6972312905924c`; this is not the current HEAD.
+
+### Next execution queue
+1. Verify CI on the current development HEAD; inspect and fix any remaining UI test failure, then rerun.
+2. Once green, continue dedicated assistant-search coverage for published learning concepts/activities and verify each result opens its correct source; keep published Q&A and book-body tests.
+3. Continue the implementation queue in `docs/NEXTSHOT-BIGBANG-MASTER-ROADMAP.md` without restarting completed work: dynamic sq/en/mk translation and live refresh; Studio edit/delete/persistence/export/offline; book-to-learning graph links and editorial review/version/publication; programme subsection and role visibility; Film/Theatre Analysis teaching and assessment; dashboards and learning paths; accreditation evidence register; accessibility/provenance/rights; secure institutional identity and sync; source-grounded AI; physical Android acceptance and release signing.
+4. After each coherent implementation, update the roadmap's current status and next action, commit to `development`, and verify proportionately.
+
+### Required behavior for every future ChatGPT session
+When the user says **“Check GitHub / NEXTSHOT”**, do not ask for a handover prompt or rely on chat history. Read this file and `docs/NEXTSHOT-BIGBANG-MASTER-ROADMAP.md`, inspect the live `development` HEAD, recent commits, open PRs and latest Actions runs, then continue from the first unfinished/failed item. Reconcile stale status notes against live code and CI. Update these records as work progresses. Report only verified outcomes.
