@@ -731,3 +731,62 @@ Wait for CI run `50114594955` on `f35355023dda23b19df034656283f86824f2aa33`; the
 
 ### Release boundary
 The 1.2.2 APK is ready for user testing, not yet an institutionally released product. Browser tests and CI build are verified; physical Android acceptance and stable release signing are not. Seven programme spaces remain structured shells, not seven fully sourced curricula. Local professor/student mode is not secure authentication. Student documents use a separate backup from the main app backup.
+
+
+## 19. Master roadmap reconciliation and assistant-search verification — 17 December 2026
+
+### Current verified repository state
+- [x] Working branch is `development`.
+- [x] Current HEAD: `87bec1ebf68c4610731458374c38218bb290e18b`.
+- [x] GitHub Actions run `50120215253` completed with conclusion `success` on this exact HEAD.
+- [x] The run was triggered by push to `development`; no changes were made to `main`.
+- [x] Assistant search now covers glossary/custom terms, checklists, published Q&A, published books and nested chapters/content blocks, and published learning concepts/activities.
+- [x] Search results route to their corresponding source destinations.
+- [x] Unpublished books are excluded from student assistant search.
+- [ ] Add dedicated automated end-to-end assertions for assistant search across published book body content, learning concepts/activities and published Q&A; verify each result destination and unpublished-content exclusion. Existing UI tests cover Q&A/book authoring and publication, but do not yet prove all assistant-search paths.
+- [ ] Reconcile the older status snapshots in Sections 17–18 with current HEAD and subsequent commits when updating each area; historical entries should remain as dated history, not be mistaken for current state.
+
+### Newly consolidated master scope — additions to the existing roadmap
+The following work packages are now explicitly part of the NEXTSHOT master scope. They supplement, rather than replace, the original 36-point roadmap and Sections 1–18.
+
+1. **Academic outcomes and assessment:** course/lesson learning outcomes, competencies, transparent criteria, rubrics, exercises, assignments, student submissions, lecturer feedback, assessment history, reassessment and appeals.
+2. **Accreditation and quality assurance:** criterion-to-evidence register, evidence ownership and dates, programme/course review, action plans, student feedback, progression/completion indicators, staff development, research/artistic activity and exportable reports. Evidence must be traceable to approved official sources.
+3. **Institutional identity and data protection:** individual accounts, server-side role permissions, classes/cohorts/enrolment, protected grades/submissions, audit logs, retention/deletion rules, privacy notices, secure backups and documented data-processing responsibilities. Local PIN roles remain demonstration-only.
+4. **Accessibility:** WCAG 2.2-informed review, scalable text, contrast, screen-reader semantics, keyboard/accessibility navigation, captions, transcripts and meaningful image descriptions.
+5. **Content provenance and academic integrity:** author/source, licence/rights, publication/revision dates, editorial reviewer, approval status, version history, withdrawal and source-linked citations for books, media, screenplays and learning resources.
+6. **Institutional reporting:** student progress, participation, assignment completion, assessment outcomes, course/programme review, student feedback and evidence exports.
+7. **Production release:** verify target SDK against the applicable distribution requirements, stable private signing key, signed release APK/AAB as appropriate, migration/backup tests, security/privacy review, physical Android acceptance and user/technical handover.
+8. **Lifelong professional reference:** preserve graduate/professional access to the Pocket/reference knowledge independently from institutional student records and enrolment.
+
+### Academic and product boundaries
+- NEXTSHOT remains three connected but distinct products: lifelong film knowledge/reference; teaching and learning workflows; and accreditation/quality-assurance evidence support.
+- Keep all seven programme spaces: Film Directing, Theatre Directing, Film Editing, Screenwriting/Dramaturgy, Acting, Cinematography and Production.
+- Keep Film Analysis and Theatre Analysis separate.
+- Shared programme structures may be implemented now, but official curricula, course mappings, accreditation status and faculty decisions must only be populated from approved source material.
+- Student-facing and professor-only knowledge must remain distinct.
+- Current assistant is offline retrieval/search, not a generative AI tutor. Any future AI must be source-grounded, privacy-reviewed and professor-governed.
+- Current student/professor role separation is local and is not institutional authentication.
+- Essential offline content must be locally packaged only where rights permit.
+- Keep the existing HTML/CSS/JavaScript + Capacitor architecture unless a measured technical reason justifies a change.
+
+### Next execution queue — do not restart completed work
+1. Add dedicated assistant-search end-to-end tests for published Q&A, book/chapter/body blocks, learning concepts/activities, correct navigation and unpublished-content exclusion; run CI.
+2. Complete remaining dynamic sq/en/mk interface translations and live-screen language refresh across every major workspace.
+3. Complete Studio editing, deletion, persistence, export and offline/restart tests.
+4. Complete verified book/chapter/source-passage links to learning concepts, activities and programme pages; strengthen editorial review, versioning and publication/rollback.
+5. Complete common programme subsections and professor/student visibility, then expand Film and Theatre Analysis into assignments, rubrics, submissions and lecturer feedback.
+6. Implement professor/student dashboards, learning paths, progress and class/assignment workflows.
+7. Add the accreditation evidence register and institutional reporting structures; populate only from approved faculty/university sources.
+8. Complete accessibility, rights/provenance and source-citation workflows.
+9. Design and implement secure institutional accounts, roles, cohorts, synchronization, audit trail and data governance before real student records are handled.
+10. Design secure source-grounded AI assistance; preserve offline search when no connection is available.
+11. Complete physical Android acceptance, stable release signing, release build and handover.
+
+### Immediate test gap
+The current CI success verifies the build and existing automated suite, but the suite does not yet contain dedicated chat-assistant search assertions for all the new indexed source types. Do not overstate this as fully covered until the dedicated tests above pass.
+
+### Protected repository rules
+- Work only on `development`.
+- Do not modify/reset/merge `main` as part of routine feature work.
+- Do not merge original `Palivalu/GjuhaFilmike` PR #3 without explicit user approval.
+- Preserve the original repository and its branches.
