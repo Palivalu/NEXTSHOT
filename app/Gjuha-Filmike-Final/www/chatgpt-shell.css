@@ -154,3 +154,16 @@ html,body,.app-shell{background:#f7f7f8!important}
 .nx-doc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ececec}
 .nx-doc-row>div:first-child{min-width:0;overflow-wrap:anywhere}
 .nx-doc-actions button{white-space:nowrap}
+
+/* Structured 2025 course catalogue */
+.nx-course-catalogue{margin-top:20px}
+.nx-course-semester{background:#fff;border:1px solid #e8e8e8;border-radius:14px;margin:9px 0;overflow:hidden}
+.nx-course-semester>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;cursor:pointer;list-style:none}
+.nx-course-semester>summary::-webkit-details-marker{display:none}
+.nx-course-semester>summary span{font-size:12px;color:#777}
+.nx-course-list{padding:0 14px 8px}
+.nx-course-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid #eee}
+.nx-course-row>div{min-width:0}
+.nx-course-row b{display:block;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.nx-course-row small{display:block;color:#777;font-size:11px;line-height:1.5;margin-top:4px}
+.nx-course-row strong{white-space:nowrap;font-size:12px;padding-top:2px}
