@@ -4,9 +4,9 @@
  const make=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;};
  function init(){
   if(document.querySelector('.nx-topbar'))return;
-  const top=make('header','nx-topbar',`<div class="nx-top-left"><button class="nx-icon" id="nxMenu" aria-label="Hap menynë">☰</button><div><span class="nx-top-title">NEXTSHOT</span><span class="nx-top-sub" id="nxViewTitle"></span></div></div><div class="nx-top-right"><button class="nx-icon" id="nxSearch" aria-label="Kërko">⌕</button><button class="nx-icon" id="nxMore" aria-label="Më shumë">⋮</button></div>`);
+  const top=make('header','nx-topbar',`<div class="nx-top-left"><button class="nx-icon" id="nxMenu" aria-label="Hap menynë">☰</button><span class="nx-top-title">NEXTSHOT</span></div><div class="nx-top-right"><div class="nx-language"><button type="button" data-lang="sq" title="Shqip">🇦🇱</button><button type="button" data-lang="mk" title="Македонски">🇲🇰</button><button type="button" data-lang="en" title="English">🇬🇧</button></div><button class="nx-icon" id="nxMore" aria-label="Më shumë">⋮</button></div>`);
   const scrim=make('div','nx-drawer-scrim');
-  const drawer=make('aside','nx-drawer',`<div class="nx-drawer-brand"><span>NEXTSHOT</span><small>Film knowledge · for life</small></div><div class="nx-drawer-search"><span>⌕</span><button id="nxDrawerSearch">Kërko në NEXTSHOT</button></div><div class="nx-drawer-section">HAPËSIRAT</div><button class="nx-drawer-item" data-view="home"><span class="nx-symbol">✎</span> Bisedë e re</button><button class="nx-drawer-item" data-view="learning"><span class="nx-symbol">◫</span> Mësimi dhe kurset</button><button class="nx-drawer-item" data-view="glossary"><span class="nx-symbol">▤</span> Referenca filmike</button><button class="nx-drawer-item" data-view="checks"><span class="nx-symbol">☷</span> Analiza</button><button class="nx-drawer-item" data-view="library"><span class="nx-symbol">▣</span> Biblioteka</button><button class="nx-drawer-item" data-view="studio"><span class="nx-symbol">✳</span> Studio e projekteve</button><div class="nx-drawer-section">TË TJERA</div><button class="nx-drawer-item" data-view="account"><span class="nx-symbol">◎</span> Profili dhe cilësimet</button><div class="nx-drawer-spacer"></div><div class="nx-profile"><div class="nx-avatar">NX</div><div><b>NEXTSHOT</b><small>Film Knowledge for Life</small></div></div>`);
+  const drawer=make('aside','nx-drawer',`<div class="nx-drawer-brand"><span>NEXTSHOT</span></div><div class="nx-drawer-search"><span>⌕</span><button id="nxDrawerSearch">Kërko në NEXTSHOT</button></div><div class="nx-drawer-section">HAPËSIRAT</div><button class="nx-drawer-item" data-view="home"><span class="nx-symbol">✎</span> Bisedë e re</button><button class="nx-drawer-item" data-view="learning"><span class="nx-symbol">◫</span> Mësimi dhe kurset</button><button class="nx-drawer-item" data-view="glossary"><span class="nx-symbol">▤</span> Referenca filmike</button><button class="nx-drawer-item" data-view="checks"><span class="nx-symbol">☷</span> Analiza</button><button class="nx-drawer-item" data-view="library"><span class="nx-symbol">▣</span> Biblioteka</button><button class="nx-drawer-item" data-view="studio"><span class="nx-symbol">✳</span> Studio e projekteve</button><div class="nx-drawer-section">TË TJERA</div><button class="nx-drawer-item" data-view="account"><span class="nx-symbol">◎</span> Profili dhe cilësimet</button><div class="nx-drawer-spacer"></div><div class="nx-profile"><div class="nx-avatar">NX</div><div><b>NEXTSHOT</b><small>Film Knowledge for Life</small></div></div>`);
   const menu=make('div','nx-more-menu',`<button data-nx-action="newchat">Bisedë e re</button><button data-nx-action="account">Profili dhe cilësimet</button><button data-nx-action="backup">Eksporto kopjen rezervë</button><button data-nx-action="admin" id="nxRoleAction">Hyr si admin</button>`);
   const plusMenu=make('div','nx-plus-menu',`<div class="nx-plus-heading" id="nxPlusHeading">Veprime të shpejta</div><div id="nxPlusActions"></div>`);
   const plusScrim=make('div','nx-plus-scrim');
@@ -16,7 +16,7 @@
   $('#nxMenu').addEventListener('click',()=>document.body.classList.toggle('nx-drawer-open'));
   scrim.addEventListener('click',close);
   drawer.addEventListener('click',e=>{if(e.target.closest('[data-view]'))close();});
-  $('#nxSearch').addEventListener('click',()=>{const p=$('#nxPrompt');p.focus();p.placeholder='Kërko në NEXTSHOT…';});
+
   $('#nxDrawerSearch').addEventListener('click',()=>{close();$('#nxPrompt').focus();});
   $('#nxMore').addEventListener('click',()=>menu.classList.toggle('open'));
   document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu'))menu.classList.remove('open');});
@@ -75,6 +75,12 @@
    home.prepend(welcome);welcome=$('#homeView .nx-home-welcome');
   }
   home.addEventListener('click',e=>{const b=e.target.closest('.nx-suggestion');if(b)submitQuestion(b.dataset.query||b.textContent.trim());});
+  const ui={sq:['Pyet për filmin ose kërko një term…','Çfarë dëshiron të mësosh për filmin?','Kërko terma, eksploro konceptet, analizo një skenë ose vazhdo studimin tënd.'],
+    mk:['Прашај за филм или пребарај поим…','Што сакаш да научиш за филмот?','Пребарувај поими, истражувај концепти, анализирај сцена или продолжи со учењето.'],
+    en:['Ask about film or search a term…','What would you like to learn about film?','Search terms, explore concepts, analyse a scene or continue learning.']};
+  const applyLang=k=>{const v=ui[k]||ui.sq;try{localStorage.setItem('nextshot-interface-language',k)}catch(e){};document.documentElement.lang=k;$('#nxPrompt').placeholder=v[0];const h=$('#homeView .nx-home-welcome h1'),p=$('#homeView .nx-home-welcome p');if(h)h.textContent=v[1];if(p)p.textContent=v[2];document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===k));};
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+  applyLang(localStorage.getItem('nextshot-interface-language')||'sq');
   update();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
