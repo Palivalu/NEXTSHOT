@@ -203,7 +203,7 @@
     if(!rows.length){host.innerHTML='<h2>'+L.heading+'</h2><p class="nx-doc-note">'+L.empty+'</p>';return;}
     host.innerHTML='<h2>'+L.heading+'</h2><p class="nx-doc-note">'+L.warning+'</p>'+Array.from({length:8},(_,i)=>{
      const n=i+1,items=rows.filter(x=>x.semesterNumber===n);
-     return '<details class="nx-course-semester" '+(n===1?'open':'')+'><summary><b>'+L.semester+' '+n+'</b><span>'+items.length+' '+L.courses</span></summary><div class="nx-course-list">'+items.map(x=>'<article class="nx-course-row"><div><b>'+safe(x.titleSource)+'</b><small>'+(x.courseCode?L.code+': '+safe(x.courseCode)+' · ':'')+(x.courseType==='elective-placeholder'?L.elective:L.required)+'</small><small>'+L.lecture+': '+(x.weeklyLectureHours??'—')+' · '+L.exercise+': '+(x.weeklyExerciseHours??'—')+'</small></div><strong>'+x.ects+' '+L.ects+'</strong></article>').join('')+'</div></details>';
+     return '<details class="nx-course-semester" '+(n===1?'open':'')+'><summary><b>'+L.semester+' '+n+'</b><span>'+items.length+' '+L.courses+'</span></summary><div class="nx-course-list">'+items.map(x=>'<article class="nx-course-row"><div><b>'+safe(x.titleSource)+'</b><small>'+(x.courseCode?L.code+': '+safe(x.courseCode)+' · ':'')+(x.courseType==='elective-placeholder'?L.elective:L.required)+'</small><small>'+L.lecture+': '+(x.weeklyLectureHours??'—')+' · '+L.exercise+': '+(x.weeklyExerciseHours??'—')+'</small></div><strong>'+x.ects+' '+L.ects+'</strong></article>').join('')+'</div></details>';
     }).join('');
    }).catch(()=>{host.innerHTML='<h2>'+L.heading+'</h2><p class="nx-doc-note">'+L.unavailable+'</p>';});
   };
