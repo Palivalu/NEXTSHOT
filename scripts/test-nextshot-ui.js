@@ -34,7 +34,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await sleep(250);
     assert.equal(await page.locator('html').getAttribute('lang'),'sq','initial Albanian language');
     assert.equal(await page.locator('#nxLanguageToggle').getAttribute('aria-label'),'Gjuha: Shqip','Albanian language control label');
-    assert.equal(await page.locator('.nx-drawer-brand span').innerText(),'PLANI TJETER','Albanian in-app drawer name');
+    assert.equal(await page.locator('.nx-drawer-brand span').innerText(),'PLANI TJETËR','Albanian in-app drawer name');
     await page.locator('#nxMenu').click();
     assert.equal(await page.locator('#nxDrawerBrandName').innerText(),'PLANI TJETËR','Albanian in-app drawer name');
     assert.equal(await page.locator('.nx-top-title').innerText(),'NEXTSHOT','fixed app name remains unchanged');
