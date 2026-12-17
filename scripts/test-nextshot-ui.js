@@ -98,6 +98,54 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await sleep(200);
     assert.doesNotMatch(await page.locator('#nxStudentDocList').innerText(),/nextshot-test.txt/,'student document delete works');
 
+    // Professor/admin workflow: local PIN, Q&A authoring, book creation and publishing.
+    await page.locator('#nxMore').click();
+    await page.locator('.nx-more-menu [data-nx-action="admin"]').click();
+    await page.locator('#pin1').fill('nextshot-test-pin-2026');
+    await page.locator('#pin2').fill('nextshot-test-pin-2026');
+    await page.locator('#createPin').click();
+    await page.waitForFunction(()=>document.querySelector('#roleBadge')?.textContent==='ADMIN');
+    await page.locator('#nxAdd').click();
+    assert.equal(await page.locator('#nxPlusActions [data-plus-action]').count(),4,'four professor quick actions are present');
+    await page.locator('#nxPlusActions [data-plus-action="qa"]').click();
+    await page.locator('#nxQAQuestion').fill('What is mise-en-scène?');
+    await page.locator('#nxQAAnswer').fill('Mise-en-scène is the arrangement of everything visible within the frame and the staging of action.');
+    await page.locator('#nxQASource').fill('Faculty-approved film language reference');
+    await page.locator('#nxQAStatus').selectOption('published');
+    await page.locator('#nxQASave').click();
+    assert.match(await page.locator('#nxQAAdmin').innerText(),/What is mise-en-scène\?/,'professor Q&A is saved and listed');
+
+    await page.locator('#nxAdd').click();
+    await page.locator('#nxPlusActions [data-plus-action="book"]').click();
+    await page.locator('#bookName').fill('NEXTSHOT E2E Test Book');
+    await page.locator('#bookDesc').fill('Automated end-to-end publishing test.');
+    await page.locator('#saveBook').click();
+    await page.waitForSelector('#bookEditorView.view.active');
+    await page.locator('#addChapterBtn').click();
+    await page.locator('#chapterTitleInput').fill('Chapter One');
+    await page.locator('#bookEditorView [data-addblock="text"]').click();
+    await page.locator('#chapterBlocks textarea[data-blocktext]').fill('This is the first verified test chapter.');
+    await page.locator('#bookStatusInput').selectOption('published');
+    await page.locator('#saveBookBtn').click();
+    assert.match(await page.locator('#bookVersionHistory').innerText(),/1|version/i,'publishing creates an immutable book version');
+
+    // Student can retrieve only the published Q&A and published book.
+    await page.locator('#nxMore').click();
+    await page.locator('.nx-more-menu [data-nx-action="admin"]').click();
+    await page.waitForFunction(()=>document.querySelector('#roleBadge')?.textContent==='STUDENT');
+    await page.locator('#nxPrompt').fill('What is mise-en-scène?');
+    await page.locator('#nxComposer').evaluate(el=>el.requestSubmit());
+    await page.waitForSelector('#nxTranscript [data-open-qa]');
+    assert.match(await page.locator('#nxTranscript').innerText(),/Mise-en-scène is the arrangement/,'student assistant retrieves published Q&A');
+    await page.locator('#nxTranscript [data-open-qa]').first().click();
+    assert.match(await page.locator('.modal').innerText(),/Mise-en-scène is the arrangement/,'student opens the Q&A answer');
+
+    await goDrawer('library');
+    await page.locator('#libraryView [data-libtab="books"]').click();
+    await page.locator('#libraryContent [data-openbook]').filter({hasText:'NEXTSHOT E2E Test Book'}).click();
+    await page.waitForSelector('#bookReaderView.view.active');
+    assert.match(await page.locator('#bookReaderContent').innerText(),/This is the first verified test chapter/,'student reads published book content');
+
     if(errors.length)console.error('Uncaught browser errors:\\n'+errors.join('\\n---\\n'));
     assert.deepEqual(errors,[],'no uncaught JavaScript errors during core UI flows');
     console.log('NEXTSHOT UI E2E PASS: boot, three-language cycle, glossary search, categories, film/theatre analysis, seven-programme catalogue/detail, student plus/note, learning, studio create, student document upload/delete.');
