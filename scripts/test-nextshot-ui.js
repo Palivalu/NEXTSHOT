@@ -149,6 +149,11 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
     await page.locator('#nxAdd').click();
     assert.match(await page.locator('.nx-plus-menu').getAttribute('class'),/open/,'student plus menu opens');
+    assert.equal(await page.locator('#nxAdd').getAttribute('aria-expanded'),'true','plus menu exposes expanded state');
+    await page.keyboard.press('Escape');
+    assert.doesNotMatch(await page.locator('.nx-plus-menu').getAttribute('class'),/open/,'Escape closes the plus menu');
+    assert.equal(await page.locator('#nxAdd').getAttribute('aria-expanded'),'false','plus menu exposes collapsed state');
+    await page.locator('#nxAdd').click();
     assert.equal(await page.locator('.nx-plus-menu [data-plus-action]').count(),4,'four student quick actions are present');
     assert.match(await page.locator('#nxAdd').getAttribute('aria-label'),/study tools|mjetet e studimit|алатки за учење/i,'student plus button has a role-specific accessible label');
     await page.locator('.nx-plus-menu [data-plus-action="note"]').click();
