@@ -592,3 +592,33 @@ Latest successful workflow: 50107239133.
 5. Continue student/professor workflow completion, offline backup/restore reliability and Studio programme integration.
 6. Implement secure institutional accounts, roles, classes, synchronization and privacy controls.
 7. Complete physical Android acceptance, stable signing and institutional release/handover.
+
+## 9. Current finishing batch — 17 December 2026
+
+Working branch: `development`. The following implementation work has been committed; the final CI run for this batch is pending and must pass before calling the batch verified.
+
+### Implemented in this batch
+- [x] Remove the duplicate drawer-brand variable declaration that blocked JavaScript parsing and the Android workflow.
+- [x] Preserve the native app label `NEXTSHOT`; keep the in-app drawer name language-aware: `PLANI TJETËR`, `NEXT SHOT`, `СЛЕДЕН КАДАР`.
+- [x] Add programme resource navigation on all seven programme pages to the existing glossary/reference, books, learning space and relevant Film/Theatre Analysis area. These are links to existing resources, not claims that each programme's curriculum has been authored.
+- [x] Keep the ten common programme sections ready for verified material; preserve explicit source/accreditation caveats.
+- [x] Add learning-space cross-navigation to reference, books, analysis and Studio, with language-aware labels and rerender on language change.
+- [x] Add Studio project search across title, logline, notes, type and stage, plus a phase filter and localized controls.
+- [x] Add a separate offline student-document backup export/restore workflow. It validates format, file types, sizes and total storage before writing; restore uses a single IndexedDB transaction and merges by document ID rather than clearing the existing store.
+- [x] Localize the student document backup controls in sq/en/mk.
+- [x] Give the student/professor plus button role-specific accessible labels and titles in sq/en/mk.
+- [x] Extend automated browser coverage for programme cross-links, all seven programme shells, learning navigation, Studio search/filter and student-document backup round-trip.
+
+### Verification still required
+- [ ] Latest GitHub Actions workflow must complete successfully, including browser regression tests and Android APK build.
+- [ ] Download and inspect the resulting APK artifact; verify its checksum and packaged app identity.
+- [ ] Install on a physical Android device and test language switching, menus, programme routes, offline documents and backup/restore.
+- [ ] Review any newly exposed untranslated dynamic learning content; course/source material itself must not be silently machine-translated or invented.
+- [ ] Recheck the seven programme pages against approved faculty source documents as those become available.
+
+### Boundaries that remain
+- The seven programme spaces are structured and cross-linked, but only Film Directing and Acting have the currently imported 2025 course tables. Other five programmes still need approved curriculum sources.
+- Programme resource links are navigation to current NEXTSHOT material; they are not a completed discipline-specific curriculum or verified concept map.
+- Student document backup is a separate JSON backup from the main application backup because the documents live in a separate IndexedDB store.
+- Local professor/student mode remains a device-local demonstration, not secure institutional authentication.
+- The assistant remains offline keyword retrieval, not a generative AI tutor.
