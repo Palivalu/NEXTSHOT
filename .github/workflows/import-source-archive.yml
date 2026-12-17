@@ -211,6 +211,14 @@ jobs:
           cp ../../android-res-overrides/values/ic_launcher_background.xml android/app/src/main/res/values/
           cp ../../android-res-overrides/values/strings.xml android/app/src/main/res/values/strings.xml
 
+      - name: Install Chromium for browser regression tests
+        working-directory: app/Gjuha-Filmike-Final
+        run: npx playwright install --with-deps chromium
+
+      - name: Run NEXTSHOT browser interaction tests
+        working-directory: app/Gjuha-Filmike-Final
+        run: npm run test:ui
+
       - name: Test non-destructive book backup migration
         run: node scripts/test-book-backup-migration.js
 
