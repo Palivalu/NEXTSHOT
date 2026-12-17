@@ -70,7 +70,13 @@
       "sha256": "b8c6d18388add4231b0478e100d7e529694e01324d94fd349c7c78dd57fe73b1",
       "sourceStatus": "undated working source; no current approval evidence",
       "publicContentStatus": "historical/internal review only",
-      "personalDataPresent": true
+      "personalDataPresent": true,
+      "courseTableAudit": {
+        "tableRows": 144,
+        "parsedCourseRows": 143,
+        "rawEctsSumIncludingAllListedElectives": 399,
+        "ectsInterpretation": "Do not use as programme total: the source lists elective alternatives and is not a verified current curriculum."
+      }
     },
     {
       "programmeId": "screenwriting-dramaturgy",
@@ -85,7 +91,13 @@
       "sha256": "61a03ff0c54ebf1db29adc7111d36902a181d324cc98a523ef9fe95aeb33edff",
       "sourceStatus": "undated working source; no current approval evidence",
       "publicContentStatus": "historical/internal review only",
-      "personalDataPresent": true
+      "personalDataPresent": true,
+      "courseTableAudit": {
+        "tableRows": 144,
+        "parsedCourseRows": 143,
+        "rawEctsSumIncludingAllListedElectives": 400,
+        "ectsInterpretation": "Do not use as programme total: the source lists elective alternatives and is not a verified current curriculum."
+      }
     },
     {
       "programmeId": "film-editing",
@@ -100,7 +112,13 @@
       "sha256": "c9683af73b8cb96e1a6d03190bfa80e229ef65cdac7f9e8eea033ffc34d85540",
       "sourceStatus": "undated working source; no current approval evidence",
       "publicContentStatus": "historical/internal review only",
-      "personalDataPresent": true
+      "personalDataPresent": true,
+      "courseTableAudit": {
+        "tableRows": 144,
+        "parsedCourseRows": 143,
+        "rawEctsSumIncludingAllListedElectives": 400,
+        "ectsInterpretation": "Do not use as programme total: the source lists elective alternatives and is not a verified current curriculum."
+      }
     },
     {
       "programmeId": "cinematography",
@@ -115,7 +133,13 @@
       "sha256": "a297126bccce4ab2ad07ac4e200e7790484ef34a6e16567e1a5a5d3ce06d8803",
       "sourceStatus": "undated working source; no current approval evidence",
       "publicContentStatus": "historical/internal review only",
-      "personalDataPresent": true
+      "personalDataPresent": true,
+      "courseTableAudit": {
+        "tableRows": 144,
+        "parsedCourseRows": 143,
+        "rawEctsSumIncludingAllListedElectives": 400,
+        "ectsInterpretation": "Do not use as programme total: the source lists elective alternatives and is not a verified current curriculum."
+      }
     },
     {
       "programmeId": "production",
@@ -133,7 +157,13 @@
       "personalDataPresent": true,
       "integrityFlags": [
         "Albanian module heading says Production; Macedonian module heading says Acting. Resolve against an authoritative current source before use."
-      ]
+      ],
+      "courseTableAudit": {
+        "tableRows": 144,
+        "parsedCourseRows": 143,
+        "rawEctsSumIncludingAllListedElectives": 400,
+        "ectsInterpretation": "Do not use as programme total: the source lists elective alternatives and is not a verified current curriculum."
+      }
     }
   ],
   "referenceSources": [
@@ -163,5 +193,10 @@
     "Verify current consolidated laws, bylaws and university statutes with authorised university legal staff.",
     "Keep personal data and staff records out of student-facing material.",
     "Publish only content with documented legal basis, rights clearance and authorised academic approval."
+  ],
+  "findings": [
+    "The 2025 Film Directing and Acting elaborates each contain four semester tables, 56 course rows and 240 ECTS in the listed eight-semester structure.",
+    "The five older working tables each have 144 table rows including headers and 143 parsed course rows. Raw ECTS sums across all listed rows are 399 or 400; these totals include elective alternatives and must not be represented as a student's required ECTS total.",
+    "The Production document has conflicting Albanian and Macedonian programme headings and remains quarantined."
   ]
 }
