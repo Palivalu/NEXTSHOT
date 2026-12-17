@@ -398,3 +398,18 @@ Latest build triggered for this HEAD: run `50053708237` (queued at checkpoint); 
 - [ ] Continue the remaining Group B role-action audit and proceed to the next smallest work package.
 
 **Next immediate action:** monitor run `50053708237`; after build success, retrieve the APK and move to WP03 without repeating completed Group B code changes.
+
+
+## 11. WP03 shared programme interface foundation — 17 December 2026
+
+- [x] Localized the shared academic-programme catalogue introduction in sq/en/mk.
+- [x] Localized the common programme-detail section labels and placeholder explanations in sq/en/mk.
+- [x] Localized programme navigation labels (open/back) and the common-fields heading.
+- [x] Preserved the explicit rule that official descriptions, outcomes, curriculum and course content must come from approved source documents.
+- [x] JavaScript syntax check passed after the change.
+
+Commit: `4c345bd4c84c658f1c6889d9dd76cf678a61259c` — localize shared academic programme page structure.
+
+Still open in WP03: translate each programme's individual descriptions, status notes and field/area labels; complete common subsection architecture and source links; connect books, concepts, exercises and programme-specific analysis; verify all seven programme pages on Android.
+
+Latest Group B/WP03 code head at checkpoint: `4c345bd4c84c658f1c6889d9dd76cf678a61259c`. A fresh Android build for this code checkpoint must be checked after the current queued/running workflow jobs complete.
