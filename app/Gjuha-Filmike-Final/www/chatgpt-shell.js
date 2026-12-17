@@ -15,7 +15,7 @@
   const close=()=>document.body.classList.remove('nx-drawer-open');
   $('#nxMenu').addEventListener('click',()=>document.body.classList.toggle('nx-drawer-open'));
   scrim.addEventListener('click',close);
-  drawer.addEventListener('click',e=>{const item=e.target.closest('[data-view]');if(!item)return;const view=item.dataset.view;close();if(view==='programmes'||view==='checks')return;if(typeof showView==='function')showView(view);});
+  drawer.addEventListener('click',e=>{const item=e.target.closest('[data-view]');if(!item)return;const view=item.dataset.view;close();if(view==='programmes'||view==='checks')return;if(view==='home'){if(typeof showView==='function')showView('home');historyItems=[];try{localStorage.removeItem('nextshot-conversation-v1')}catch{}welcome?.classList.remove('nx-welcome-hidden');renderHistory();$('#nxPrompt').focus();return;}if(typeof showView==='function')showView(view);});
 
   $('#nxDrawerSearch').addEventListener('click',()=>{close();openReferenceSearch();});
   $('#nxMore').addEventListener('click',()=>menu.classList.toggle('open'));
@@ -70,7 +70,7 @@
   if(historyItems.length){welcome?.classList.add('nx-welcome-hidden');renderHistory();}
 
 
-  const titles={sq:{home:'',learning:'· Mësimi',glossary:'· Referenca',checks:'· Analiza',library:'· Biblioteka',studio:'· Studio',account:'· Profili',admin:'· Administrimi',categories:'· Kategoritë'},en:{home:'',learning:'· Learning',glossary:'· Reference',checks:'· Analysis',library:'· Library',studio:'· Studio',account:'· Profile',admin:'· Administration',categories:'· Categories'},mk:{home:'',learning:'· Учење',glossary:'· Референца',checks:'· Анализа',library:'· Библиотека',studio:'· Студио',account:'· Профил',admin:'· Администрација',categories:'· Категории'}};
+  const titles={sq:{home:'',programmes:'· Programet akademike',learning:'· Mësimi',glossary:'· Referenca',checks:'· Analiza',library:'· Biblioteka',studio:'· Studio',account:'· Profili',documents:'· Dokumentet e mia',admin:'· Administrimi',categories:'· Kategoritë'},en:{home:'',programmes:'· Academic programmes',learning:'· Learning',glossary:'· Reference',checks:'· Analysis',library:'· Library',studio:'· Studio',account:'· Profile',documents:'· My documents',admin:'· Administration',categories:'· Categories'},mk:{home:'',programmes:'· Студиски програми',learning:'· Учење',glossary:'· Референца',checks:'· Анализа',library:'· Библиотека',studio:'· Студио',account:'· Профил',documents:'· Мои документи',admin:'· Администрација',categories:'· Категории'}};
   const update=()=>{const active=document.querySelector('.view.active');let name=(active?.id||'homeView').replace(/View$/,'').replace(/^nx/,'');name=name?name[0].toLowerCase()+name.slice(1):'home';if(name==='analysis')name='checks';if(name==='programmeDetail')name='programmes';if(name==='studentDocuments')name='documents';const lang=localStorage.getItem('nextshot-interface-language')||'sq';$('#nxViewTitle').textContent=(titles[lang]||titles.sq)[name]||'';drawer.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));const docs=$('#nxStudentDocuments');if(docs)docs.classList.toggle('active',name==='documents');};
   window.addEventListener('nextshot:languagechange',update);
   const original=window.showView;
