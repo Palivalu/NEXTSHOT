@@ -187,3 +187,14 @@ html,body,.app-shell{background:#f7f7f8!important}
 /* Student document backup controls */
 .nx-doc-backup-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
 .nx-doc-backup-actions button{min-height:40px;padding:8px 12px;border:1px solid #e5e5e5;border-radius:11px;background:#fff;color:#333;font-size:12px;font-weight:600}
+
+/* Searchable recent conversation history */
+.nx-history-search{width:100%;height:40px;border:1px solid #e7e7e7;border-radius:11px;background:#fafafa;padding:0 11px;margin:0 0 8px;color:#222;font:inherit;font-size:13px;outline:none}
+.nx-history-search:focus{border-color:#aaa;background:#fff}
+.nx-recent-chats{display:flex;flex-direction:column;gap:3px;max-height:min(34vh,280px);overflow:auto;overscroll-behavior:contain}
+.nx-recent-chat{display:flex;align-items:center;gap:9px;min-height:38px;width:100%;padding:7px 9px;border:0;border-radius:9px;background:transparent;text-align:left;color:#333;font-size:12px}
+.nx-recent-chat span{color:#888;font-size:15px;flex:none}
+.nx-recent-chat b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-recent-chat[aria-current="page"],.nx-recent-chat:active{background:#f0f0f0}
+.nx-history-empty{margin:4px 8px 10px;color:#888;font-size:11px;line-height:1.45}
+.nx-drawer .nx-recent-heading{padding-top:15px}
