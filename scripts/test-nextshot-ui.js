@@ -33,13 +33,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.waitForSelector('#nxLanguageToggle');
     await sleep(250);
     assert.equal(await page.locator('html').getAttribute('lang'),'sq','initial Albanian language');
+    assert.equal(await page.locator('#nxLanguageToggle').getAttribute('aria-label'),'Gjuha: Shqip','Albanian language control label');
     assert.equal(await page.locator('#nxViewTitle').count(),1,'active page title target exists');
 
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'en','language cycle to English');
+    assert.equal(await page.locator('#nxLanguageToggle').getAttribute('aria-label'),'Language: English','English language control label');
     assert.match(await page.locator('#homeView .nextshot-hero h1').innerText(),/Knowledge/);
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'mk','language cycle to Macedonian');
+    assert.equal(await page.locator('#nxLanguageToggle').getAttribute('aria-label'),'Јазик: Македонски','Macedonian language control label');
     assert.match(await page.locator('#homeView .nextshot-hero h1').innerText(),/Знаење/);
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'sq','language cycle returns to Albanian');
