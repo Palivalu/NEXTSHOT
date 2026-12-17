@@ -177,10 +177,18 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#nxStudentFiles').setInputFiles({name:'nextshot-test.txt',mimeType:'text/plain',buffer:Buffer.from('NEXTSHOT document test')});
     await sleep(350);
     assert.match(await page.locator('#nxStudentDocList').innerText(),/nextshot-test.txt/,'student document uploads to local storage');
+    const backupDownloadPromise=page.waitForEvent('download');
+    await page.locator('#nxExportStudentDocs').click();
+    const backupDownload=await backupDownloadPromise;
+    const backupPath=await backupDownload.path();
+    assert.ok(backupPath,'student document backup downloads a file');
     const deleteButton=page.locator('#nxStudentDocList [data-doc-delete]').first();
     await deleteButton.click();
     await sleep(200);
     assert.doesNotMatch(await page.locator('#nxStudentDocList').innerText(),/nextshot-test.txt/,'student document delete works');
+    await page.locator('#nxStudentDocsBackupFile').setInputFiles(backupPath);
+    await page.waitForFunction(()=>document.querySelector('#nxStudentDocList')?.innerText.includes('nextshot-test.txt'),{timeout:5000});
+    assert.match(await page.locator('#nxStudentDocList').innerText(),/nextshot-test.txt/,'student document backup restores deleted file');
 
     // Professor/admin workflow: local PIN, Q&A authoring, book creation and publishing.
     await page.locator('#nxMore').click();
