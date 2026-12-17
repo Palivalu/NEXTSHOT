@@ -82,6 +82,7 @@
    home.prepend(welcome);welcome=$('#homeView .nx-home-welcome');
   }
   home.addEventListener('click',e=>{const b=e.target.closest('.nx-suggestion');if(b)submitQuestion(b.dataset.query||b.textContent.trim());});
+  const nxTranslationOriginals={text:new Map(),direct:new Map(),placeholders:new Map(),html:new Map()};
   const translateStaticUI=lang=>{
    const copy={
     en:{
@@ -129,16 +130,17 @@
      placeholders:{'#homeSearch':'Пребарај поим, концепт, техника или анализа…','#glossarySearch':'Пребарај поими…','#checkSearch':'Пребарај контролни листи…','#categorySearch':'Пребарај во категориите…'}
     }
    };
-   if(lang==='sq')return;
+   const set=(selector,value)=>document.querySelectorAll(selector).forEach(el=>{if(!nxTranslationOriginals.text.has(el))nxTranslationOriginals.text.set(el,el.textContent);el.textContent=value;});
+   const direct=(selector,value)=>document.querySelectorAll(selector).forEach(el=>{let node=[...el.childNodes].find(n=>n.nodeType===3);if(!nxTranslationOriginals.direct.has(el))nxTranslationOriginals.direct.set(el,{node,value:node?.nodeValue??null});if(node)node.nodeValue=value;else el.insertBefore(document.createTextNode(value),el.firstChild);});
+   const placeholders=(selector,value)=>{document.querySelectorAll(selector).forEach(el=>{if(!nxTranslationOriginals.placeholders.has(el))nxTranslationOriginals.placeholders.set(el,el.placeholder);el.placeholder=value;});};
+   if(lang==='sq'){for(const [el,value] of nxTranslationOriginals.text)el.textContent=value;for(const [el,item] of nxTranslationOriginals.direct){if(item.node&&item.node.parentNode===el)item.node.nodeValue=item.value;else if(item.value!==null)el.insertBefore(document.createTextNode(item.value),el.firstChild);}for(const [el,value] of nxTranslationOriginals.placeholders)el.placeholder=value;for(const [el,value] of nxTranslationOriginals.html)el.innerHTML=value;return;}
    const c=copy[lang];if(!c)return;
-   const set=(selector,value)=>document.querySelectorAll(selector).forEach(el=>{el.textContent=value;});
-   const direct=(selector,value)=>document.querySelectorAll(selector).forEach(el=>{const node=[...el.childNodes].find(n=>n.nodeType===3);if(node)node.nodeValue=value;else el.insertBefore(document.createTextNode(value),el.firstChild);});
    for(const [selector,value] of Object.entries(c.text))set(selector,value);
    for(const [selector,value] of Object.entries(c.direct))direct(selector,value);
-   for(const [selector,value] of Object.entries(c.placeholders)){const el=$(selector);if(el)el.placeholder=value;}
-   const hero=$('#homeView .nextshot-hero h1');if(hero)hero.innerHTML=lang==='en'?'Knowledge to<br><i>understand and make</i><br>films.':'Знаење за<br><i>разбирање и создавање</i><br>филмови.';
+   for(const [selector,value] of Object.entries(c.placeholders))placeholders(selector,value);
+   const hero=$('#homeView .nextshot-hero h1');if(hero){if(!nxTranslationOriginals.html.has(hero))nxTranslationOriginals.html.set(hero,hero.innerHTML);hero.innerHTML=lang==='en'?'Knowledge to<br><i>understand and make</i><br>films.':'Знаење за<br><i>разбирање и создавање</i><br>филмови.';}
    const counts={en:['426 terms','35 tools','27 categories','136 source placements'],mk:['426 поими','35 алатки','27 категории','136 изворни поставувања']};
-   const vals=counts[lang];if(vals){const a=$('#termCount'),b=$('#checkCount');if(a)a.textContent=vals[0];if(b)b.textContent=vals[1];const c1=$('#categoryCount');if(c1)c1.textContent=vals[2]+' · '+vals[3];}
+   const vals=counts[lang];if(vals){set('#termCount',vals[0]);set('#checkCount',vals[1]);set('#categoryCount',vals[2]+' · '+vals[3]);}
   };
   const nxUi={sq:['Pyet për filmin ose kërko një term…','Çfarë dëshiron të mësosh për filmin?','Kërko terma, eksploro konceptet, analizo një skenë ose vazhdo studimin tënd.'],
     mk:['Прашај за филм или пребарај поим…','Што сакаш да научиш за филмот?','Пребарувај поими, истражувај концепти, анализирај сцена или продолжи со учењето.'],
