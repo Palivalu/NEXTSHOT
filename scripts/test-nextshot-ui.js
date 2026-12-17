@@ -112,6 +112,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
       assert.equal(await page.locator('#nxProgrammeDetail .nx-programme-section').count()>=12,true,programmeId+' has the shared academic section structure');
       await page.locator('#nxProgrammeBack').click();
     }
+    await page.locator('#nxProgrammesView [data-programme="film-directing"]').click();
     assert.equal(await page.locator('#nxProgrammeDetail [data-programme-resource]').count(),4,'programme page exposes four cross-resource routes');
     await page.locator('#nxProgrammeDetail [data-programme-resource="reference"]').click();
     assert.match(await page.locator('#glossaryView').getAttribute('class'),/active/,'programme reference link opens glossary');
