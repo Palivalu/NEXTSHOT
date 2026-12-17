@@ -244,6 +244,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.waitForSelector('#modalRoot .modal');
     assert.match(await page.locator('#modalRoot .modal h2').innerText(),/koncept|concept|концепт/i,'professor lesson shortcut opens concept authoring');
     await page.locator('#modalRoot .modal-cancel').click();
+    await page.locator('#nxAdd').click();
     await page.locator('#nxPlusActions [data-plus-action="qa"]').click();
     await page.locator('#nxQAQuestion').fill('What is NEXTSHOTQAUNIQUE?');
     await page.locator('#nxQAAnswer').fill('NEXTSHOTQAUNIQUE is the test-only explanation for a published Q&A item.');
