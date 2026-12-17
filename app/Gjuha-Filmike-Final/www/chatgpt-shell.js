@@ -79,7 +79,7 @@
     if(!tokens.length)return [];
     const terms=typeof allTerms==='function'?allTerms():[];
     const checks=typeof DB!=='undefined'?(DB.checks||[]):[];
-    const books=typeof saved!=='undefined'?(saved.books||[]):[];
+    const books=typeof visibleBooks==='function'?visibleBooks():(typeof saved!=='undefined'?(saved.books||[]).filter(x=>x.status==='published'):[]);
     const qa=(saved.qaEntries||[]).filter(x=>x.status==='published'&&x.source).map(x=>({...x,title:x.question,text:x.answer,_kind:'Pyetje dhe përgjigje'}));
     const candidates=[];
     const add=(x,kind,extra={})=>{
