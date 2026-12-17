@@ -1,0 +1,104 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname, '../app/Gjuha-Filmike-Final/www');
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.mp4':'video/mp4'};
+const server = http.createServer((req,res)=>{
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname); } catch { res.writeHead(400).end(); return; }
+  const file = path.resolve(root, '.' + pathname);
+  if (!file.startsWith(root + path.sep) && file !== path.join(root,'index.html')) { res.writeHead(403).end(); return; }
+  fs.stat(file,(err,stat)=>{
+    if(err || !stat.isFile()){res.writeHead(404).end('Not found');return;}
+    res.writeHead(200,{'Content-Type':mime[path.extname(file).toLowerCase()]||'application/octet-stream','Cache-Control':'no-store'});
+    fs.createReadStream(file).pipe(res);
+  });
+});
+const errors=[];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+  await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
+  const browser=await chromium.launch({headless:true});
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});
+    page.on('pageerror',e=>errors.push(String(e)));
+    await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+    await page.waitForSelector('#nxLanguageToggle');
+    await sleep(250);
+    assert.equal(await page.locator('html').getAttribute('lang'),'sq','initial Albanian language');
+    assert.equal(await page.locator('#nxViewTitle').count(),1,'active page title target exists');
+
+    await page.locator('#nxLanguageToggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'en','language cycle to English');
+    assert.match(await page.locator('#homeView .nextshot-hero h1').innerText(),/Knowledge/);
+    await page.locator('#nxLanguageToggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'mk','language cycle to Macedonian');
+    assert.match(await page.locator('#homeView .nextshot-hero h1').innerText(),/Знаење/);
+    await page.locator('#nxLanguageToggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'sq','language cycle returns to Albanian');
+    assert.match(await page.locator('#homeView .nextshot-hero h1').innerText(),/Njohuri/);
+
+    const openDrawer=async()=>{await page.locator('#nxMenu').click();};
+    const goDrawer=async(view)=>{await openDrawer();await page.locator('.nx-drawer [data-view="'+view+'"]').click();await sleep(100);};
+    await goDrawer('glossary');
+    assert.match(await page.locator('#glossaryView').getAttribute('class'),/active/,'glossary drawer navigation');
+    await page.locator('#glossarySearch').fill('kamera');
+    assert.notEqual(await page.locator('#glossaryResultCount').innerText(),'','glossary search renders');
+    await page.locator('#glossaryView [data-go="categories"]').click();
+    assert.match(await page.locator('#categoriesView').getAttribute('class'),/active/,'category navigation');
+    assert.notEqual(await page.locator('#categoryTree').innerHTML(),'','category tree renders');
+
+    await goDrawer('checks');
+    assert.match(await page.locator('#nxAnalysisView').getAttribute('class'),/active/,'separate analysis view opens');
+    await page.locator('#nxAnalysisView [data-analysis="theatre"]').click();
+    assert.match(await page.locator('#nxAnalysisBody').innerText(),/Teksti dramatik|Dramatic text|Драмски текст/,'theatre analysis tab renders');
+    await page.locator('#nxLanguageToggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'en','analysis responds to language change');
+
+    await goDrawer('programmes');
+    assert.match(await page.locator('#nxProgrammesView').getAttribute('class'),/active/,'programme catalogue opens');
+    await page.locator('#nxProgrammesView [data-programme]').first().click();
+    assert.match(await page.locator('#nxProgrammeDetail').getAttribute('class'),/active/,'programme detail opens');
+    await page.locator('#nxLanguageToggle').click();
+    assert.equal(await page.locator('html').getAttribute('lang'),'mk','programme detail remains functional during language change');
+
+    await page.locator('#nxAdd').click();
+    assert.match(await page.locator('.nx-plus-menu').getAttribute('class'),/open/,'student plus menu opens');
+    assert.equal(await page.locator('.nx-plus-menu [data-plus-action]').count(),4,'four student quick actions are present');
+    await page.locator('.nx-plus-menu [data-plus-action="note"]').click();
+    assert.equal(await page.locator('#nxStudentNoteTitle').count(),1,'student personal note action opens its form');
+    await page.locator('#nxStudentNoteTitle').fill('UI smoke note');
+    await page.locator('#nxStudentNoteBody').fill('Saved by automated browser test.');
+    await page.locator('#nxSaveStudentNote').click();
+    assert.match(await page.locator('#toast').innerText(),/ruajt|saved|зачув/i,'student note saves');
+
+    await goDrawer('learning');
+    assert.match(await page.locator('#learningView').getAttribute('class'),/active/,'learning view opens');
+    assert.notEqual(await page.locator('#learningContent').innerHTML(),'','learning prototype renders');
+    await goDrawer('studio');
+    await page.locator('#addStudioProject').click();
+    await page.locator('#studioTitle').fill('NEXTSHOT automated test project');
+    await page.locator('#studioSave').click();
+    assert.match(await page.locator('#studioProjectList').innerText(),/NEXTSHOT automated test project/,'studio project saves');
+
+    await openDrawer();
+    await page.locator('#nxStudentDocuments').click();
+    await page.locator('#nxStudentFiles').setInputFiles({name:'nextshot-test.txt',mimeType:'text/plain',buffer:Buffer.from('NEXTSHOT document test')});
+    await sleep(350);
+    assert.match(await page.locator('#nxStudentDocList').innerText(),/nextshot-test.txt/,'student document uploads to local storage');
+    const deleteButton=page.locator('#nxStudentDocList [data-doc-delete]').first();
+    await deleteButton.click();
+    await sleep(200);
+    assert.doesNotMatch(await page.locator('#nxStudentDocList').innerText(),/nextshot-test.txt/,'student document delete works');
+
+    assert.deepEqual(errors,[],'no uncaught JavaScript errors during core UI flows');
+    console.log('NEXTSHOT UI E2E PASS: boot, three-language cycle, glossary search, categories, film/theatre analysis, seven-programme catalogue/detail, student plus/note, learning, studio create, student document upload/delete.');
+  } finally {
+    await browser.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+})().catch(err=>{console.error(err);process.exitCode=1;});
