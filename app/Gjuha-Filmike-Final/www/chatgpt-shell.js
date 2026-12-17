@@ -7,9 +7,11 @@
   const top=make('header','nx-topbar',`<div class="nx-top-left"><button class="nx-icon" id="nxMenu" aria-label="Hap menynë">☰</button><div><span class="nx-top-title">NEXTSHOT</span><span class="nx-top-sub" id="nxViewTitle"></span></div></div><div class="nx-top-right"><button class="nx-icon" id="nxSearch" aria-label="Kërko">⌕</button><button class="nx-icon" id="nxMore" aria-label="Më shumë">⋮</button></div>`);
   const scrim=make('div','nx-drawer-scrim');
   const drawer=make('aside','nx-drawer',`<div class="nx-drawer-brand"><span>NEXTSHOT</span><small>Film knowledge · for life</small></div><div class="nx-drawer-search"><span>⌕</span><button id="nxDrawerSearch">Kërko në NEXTSHOT</button></div><div class="nx-drawer-section">HAPËSIRAT</div><button class="nx-drawer-item" data-view="home"><span class="nx-symbol">✎</span> Bisedë e re</button><button class="nx-drawer-item" data-view="learning"><span class="nx-symbol">◫</span> Mësimi dhe kurset</button><button class="nx-drawer-item" data-view="glossary"><span class="nx-symbol">▤</span> Referenca filmike</button><button class="nx-drawer-item" data-view="checks"><span class="nx-symbol">☷</span> Analiza</button><button class="nx-drawer-item" data-view="library"><span class="nx-symbol">▣</span> Biblioteka</button><button class="nx-drawer-item" data-view="studio"><span class="nx-symbol">✳</span> Studio e projekteve</button><div class="nx-drawer-section">TË TJERA</div><button class="nx-drawer-item" data-view="account"><span class="nx-symbol">◎</span> Profili dhe cilësimet</button><div class="nx-drawer-spacer"></div><div class="nx-profile"><div class="nx-avatar">NX</div><div><b>NEXTSHOT</b><small>Film Knowledge for Life</small></div></div>`);
-  const menu=make('div','nx-more-menu',`<button data-nx-action="account">Profili dhe cilësimet</button><button data-nx-action="backup">Eksporto kopjen rezervë</button><button data-nx-action="admin">Administrimi</button>`);
+  const menu=make('div','nx-more-menu',`<button data-nx-action="newchat">Bisedë e re</button><button data-nx-action="account">Profili dhe cilësimet</button><button data-nx-action="backup">Eksporto kopjen rezervë</button><button data-nx-action="admin" id="nxRoleAction">Hyr si admin</button>`);
+  const plusMenu=make('div','nx-plus-menu',`<div class="nx-plus-heading" id="nxPlusHeading">Veprime të shpejta</div><div id="nxPlusActions"></div>`);
+  const plusScrim=make('div','nx-plus-scrim');
   const composer=make('div','nx-composer-wrap',`<form class="nx-composer" id="nxComposer"><button type="button" class="nx-add" id="nxAdd" aria-label="Hap hapësirat">＋</button><input id="nxPrompt" autocomplete="off" placeholder="Pyet për filmin ose kërko një term…"><button class="nx-send" type="submit" aria-label="Kërko">↑</button></form>`);
-  document.body.append(top,scrim,drawer,menu,composer);
+  document.body.append(top,scrim,drawer,menu,plusScrim,plusMenu,composer);
   const close=()=>document.body.classList.remove('nx-drawer-open');
   $('#nxMenu').addEventListener('click',()=>document.body.classList.toggle('nx-drawer-open'));
   scrim.addEventListener('click',close);
@@ -18,8 +20,27 @@
   $('#nxDrawerSearch').addEventListener('click',()=>{close();$('#nxPrompt').focus();});
   $('#nxMore').addEventListener('click',()=>menu.classList.toggle('open'));
   document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu'))menu.classList.remove('open');});
-  menu.addEventListener('click',e=>{const b=e.target.closest('[data-nx-action]');if(!b)return;menu.classList.remove('open');if(b.dataset.nxAction==='account')document.querySelector('#accountBtn')?.click();if(b.dataset.nxAction==='backup')document.querySelector('#exportData')?.click();if(b.dataset.nxAction==='admin')document.querySelector('#adminAccess')?.click();});
-  $('#nxAdd').addEventListener('click',()=>{document.body.classList.add('nx-drawer-open');});
+  const isAdmin=()=>document.querySelector('#roleBadge')?.textContent.trim()==='ADMIN';
+  const closePlus=()=>{plusMenu.classList.remove('open');plusScrim.classList.remove('open');};
+  const openPlus=()=>{const admin=isAdmin();$('#nxPlusHeading').textContent=admin?'Krijo dhe menaxho':'Mjetet e mia të studimit';$('#nxPlusActions').innerHTML=admin
+   ?'<button data-plus-action="idea"><span>✳</span><b>Ide / projekt i ri</b><small>Hap një projekt në Studio</small></button><button data-plus-action="book"><span>▤</span><b>Shto libër të ri</b><small>Krijo koleksion dhe kapituj</small></button><button data-plus-action="term"><span>＋</span><b>Term / pyetje–përgjigje e re</b><small>Shto përmbajtje në referencë</small></button><button data-plus-action="exercise"><span>☷</span><b>Menaxho ushtrimet</b><small>Hap mjetet e analizës</small></button>'
+   :'<button data-plus-action="note"><span>✎</span><b>Shënim personal</b><small>Ruaj një ide gjatë studimit</small></button><button data-plus-action="saved"><span>☆</span><b>Materialet e ruajtura</b><small>Hap bibliotekën tënde</small></button><button data-plus-action="learning"><span>◫</span><b>Vazhdo mësimin</b><small>Kthehu te aktivitetet</small></button><button data-plus-action="question"><span>⌕</span><b>Kërko në referencë</b><small>Gjej një term ose koncept</small></button>';
+   plusMenu.classList.add('open');plusScrim.classList.add('open');};
+  $('#nxAdd').addEventListener('click',openPlus);plusScrim.addEventListener('click',closePlus);
+  plusMenu.addEventListener('click',e=>{const b=e.target.closest('[data-plus-action]');if(!b)return;const action=b.dataset.plusAction;closePlus();
+   if(action==='idea'){if(typeof showView==='function')showView('studio');setTimeout(()=>document.querySelector('#addStudioProject')?.click(),80);}
+   if(action==='book')document.querySelector('#addBookBtn')?.click();
+   if(action==='term')document.querySelector('#addTermBtn')?.click();
+   if(action==='exercise')document.querySelector('[data-view="checks"]')?.click();
+   if(action==='note')createStudentNote();
+   if(action==='saved'){if(typeof showView==='function')showView('library');document.querySelector('[data-libtab="saved"]')?.click();}
+   if(action==='learning')document.querySelector('[data-view="learning"]')?.click();
+   if(action==='question'){$('#nxPrompt').focus();$('#nxPrompt').placeholder='Çfarë dëshiron të kërkosh?';}
+  });
+  const refreshRoleActions=()=>{const b=$('#nxRoleAction');if(b)b.textContent=isAdmin()?'Dil nga administrimi':'Hyr si admin';};
+  const roleObserver=new MutationObserver(refreshRoleActions);const roleBadge=$('#roleBadge');if(roleBadge)roleObserver.observe(roleBadge,{childList:true,characterData:true,subtree:true});refreshRoleActions();
+  menu.addEventListener('click',e=>{const b=e.target.closest('[data-nx-action]');if(!b)return;menu.classList.remove('open');if(b.dataset.nxAction==='account')document.querySelector('#accountBtn')?.click();if(b.dataset.nxAction==='backup')document.querySelector('#exportData')?.click();if(b.dataset.nxAction==='admin'){if(isAdmin())window.logout?.();else document.querySelector('#adminAccess')?.click();}if(b.dataset.nxAction==='newchat'){historyItems=[];try{localStorage.removeItem('nextshot-conversation-v1')}catch{}welcome?.classList.remove('nx-welcome-hidden');renderHistory();$('#nxPrompt').focus();}});
+  function createStudentNote(){if(typeof modal!=='function')return;modal('Shënim personal','<p>Shënimi ruhet lokalisht në bibliotekën tënde. Nuk ndryshon materialet zyrtare të NEXTSHOT.</p><div class="field"><label>TITULLI</label><input id="nxStudentNoteTitle" maxlength="100" placeholder="Titulli i shënimit"></div><div class="field"><label>SHËNIMI</label><textarea id="nxStudentNoteBody" rows="5" placeholder="Shkruaj idenë, pyetjen ose vërejtjen…"></textarea></div>','<button class="modal-cancel" onclick="closeModal()">Anulo</button><button class="modal-save" id="nxSaveStudentNote">Ruaj shënimin</button>');document.querySelector('#nxSaveStudentNote').onclick=()=>{const title=document.querySelector('#nxStudentNoteTitle').value.trim(),body=document.querySelector('#nxStudentNoteBody').value.trim();if(!title||!body){toast('Plotëso titullin dhe shënimin.');return;}saved.notes=saved.notes||{};saved.notes['note-'+(crypto.randomUUID?crypto.randomUUID():Date.now())]='['+title+'] '+body;persist();closeModal();toast('Shënimi u ruajt në bibliotekën tënde.');};}
   const transcript=make('section','nx-transcript');transcript.id='nxTranscript';let welcome=$('#homeView .nx-home-welcome');if(welcome)welcome.after(transcript);
   const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clean=v=>String(v||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
