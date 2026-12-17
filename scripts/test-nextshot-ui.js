@@ -191,6 +191,23 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.waitForSelector('#bookReaderView.view.active');
     assert.match(await page.locator('#bookReaderContent').innerText(),/This is the first verified test chapter/,'student reads published book content');
 
+    // Fresh installations must follow the learner device locale before any manual choice.
+    const mkDevicePage=await browser.newPage({viewport:{width:390,height:844},locale:'mk-MK'});
+    await mkDevicePage.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+    await mkDevicePage.waitForSelector('#nxLanguageToggle');
+    assert.equal(await mkDevicePage.locator('html').getAttribute('lang'),'mk','first launch detects Macedonian device locale');
+    await mkDevicePage.locator('#nxLanguageToggle').click();
+    assert.equal(await mkDevicePage.locator('html').getAttribute('lang'),'sq','Macedonian learner can choose Albanian');
+    await mkDevicePage.reload({waitUntil:'networkidle'});
+    assert.equal(await mkDevicePage.locator('html').getAttribute('lang'),'sq','manual choice overrides Macedonian device locale after reload');
+    await mkDevicePage.close();
+
+    const enDevicePage=await browser.newPage({viewport:{width:390,height:844},locale:'en-US'});
+    await enDevicePage.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+    await enDevicePage.waitForSelector('#nxLanguageToggle');
+    assert.equal(await enDevicePage.locator('html').getAttribute('lang'),'en','first launch detects English device locale');
+    await enDevicePage.close();
+
     if(errors.length)console.error('Uncaught browser errors:\\n'+errors.join('\\n---\\n'));
     assert.deepEqual(errors,[],'no uncaught JavaScript errors during core UI flows');
     console.log('NEXTSHOT UI E2E PASS: language cycle, drawer routes, glossary/categories, film/theatre analysis, programme details, all student/professor quick actions, Q&A source gate and publication, book authoring/publishing/reader, studio, student notes and document upload/delete.');
