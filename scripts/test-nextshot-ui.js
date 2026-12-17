@@ -162,6 +162,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     assert.match(await page.locator('#nxTranscript').innerText(),/NEXTSHOTQAUNIQUE is the test-only explanation/,'student assistant retrieves published Q&A');
     await page.locator('#nxTranscript [data-open-qa]').first().click();
     assert.match(await page.locator('.modal').innerText(),/NEXTSHOTQAUNIQUE is the test-only explanation/,'student opens the Q&A answer');
+    await page.locator('.modal .modal-save').click();
 
     await goDrawer('library');
     await page.locator('#libraryView [data-libtab="books"]').click();
