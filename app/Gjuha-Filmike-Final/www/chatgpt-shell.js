@@ -25,7 +25,7 @@
   const clean=v=>String(v||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
   const loadHistory=()=>{try{return JSON.parse(localStorage.getItem('nextshot-conversation-v1')||'[]').slice(-30)}catch{return []}};
   let historyItems=loadHistory();
-  const renderHistory=()=>{transcript.innerHTML=historyItems.map(m=>m.role==='user'?'<div class="nx-message nx-user-message"><div>'+safe(m.text)+'</div></div>':'<article class="nx-message nx-assistant-message"><div class="nx-answer-label"><span class="nx-avatar-small">NX</span><b>NEXTSHOT · REFERENCË OFFLINE</b></div><div class="nx-answer-copy">'+safe(m.text)+'</div>'+(m.results?.length?'<div class="nx-answer-results">'+m.results.map(x=>'<button class="nx-answer-result" data-open="'+safe(x.id)+'"><b>'+safe(x.title)+'</b><span>'+safe(x.kind)+'</span><small>'+safe(x.snippet)+'</small></button>').join('')+'</div>':'<div class="nx-no-match">Nuk u gjet material i drejtpërdrejtë në koleksionin lokal. Provo një term më të shkurtër ose hap Referencën Filmike.</div>')+'</article>').join('');transcript.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  const renderHistory=()=>{transcript.innerHTML=historyItems.map(m=>m.role==='user'?'<div class="nx-message nx-user-message"><div>'+safe(m.text)+'</div></div>':'<article class="nx-message nx-assistant-message"><div class="nx-answer-label"><span class="nx-avatar-small">NX</span><b>NEXTSHOT · REFERENCË OFFLINE</b></div><div class="nx-answer-copy">'+safe(m.text)+'</div>'+(m.results?.length?'<div class="nx-answer-results">'+m.results.map(x=>'<button class="nx-answer-result" '+(x.kind==='Kapitull libri'?'data-search-chapter="'+safe(x.id)+'" data-search-book="'+safe(x.bookId)+'"':'data-open="'+safe(x.id)+'"')+'><b>'+safe(x.title)+'</b><span>'+safe(x.kind)+'</span><small>'+safe(x.snippet)+'</small></button>').join('')+'</div>':'<div class="nx-no-match">Nuk u gjet material i drejtpërdrejtë në koleksionin lokal. Provo një term më të shkurtër ose hap Referencën Filmike.</div>')+'</article>').join('');transcript.scrollIntoView({block:'nearest',behavior:'smooth'});};
   const answerQuery=q=>{
    const tokens=q.toLocaleLowerCase().split(/[^\\p{L}\\p{N}]+/u).filter(x=>x.length>2);
    const terms=typeof allTerms==='function'?allTerms():[];
@@ -39,7 +39,7 @@
   };
   const submitQuestion=q=>{const question=q.trim();if(!question)return;historyItems.push({role:'user',text:question});const results=answerQuery(question);const response=results.length?'Gjeta materiale të lidhura në bibliotekën lokale të NEXTSHOT. Këto janë burimet që mund të hapësh dhe të studiosh. Përgjigjja bazohet te përmbajtja e indeksuar, jo te hamendësime.':'Nuk gjeta një burim të drejtpërdrejtë për këtë pyetje në koleksionin aktual. Mund ta kërkosh me një term tjetër ose të eksplorosh kategoritë e referencës.';historyItems.push({role:'assistant',text:response,results});historyItems=historyItems.slice(-30);try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}welcome?.classList.toggle('nx-welcome-hidden',historyItems.length>0);renderHistory();$('#nxPrompt').value='';};
   $('#nxComposer').addEventListener('submit',e=>{e.preventDefault();submitQuestion($('#nxPrompt').value);});
-  document.querySelectorAll('.nx-suggestion').forEach(b=>b.addEventListener('click',()=>submitQuestion(b.dataset.query||b.textContent.trim())));
+  
   if(historyItems.length){welcome?.classList.add('nx-welcome-hidden');renderHistory();}
 
 
@@ -53,6 +53,7 @@
    const welcome=make('div','nx-home-welcome',`<h1>Çfarë dëshiron të mësosh për filmin?</h1><p>Kërko terma, eksploro konceptet, analizo një skenë ose vazhdo studimin tënd.</p><div class="nx-suggestions"><button class="nx-suggestion" data-query="Madhësitë e kuadrit"><b>Madhësitë e kuadrit</b><span>Kupto planet dhe përdorimin e tyre</span></button><button class="nx-suggestion" data-query="Si analizohet një skenë?"><b>Analizo një skenë</b><span>Hapat dhe lista praktike e kontrollit</span></button><button class="nx-suggestion" data-query="Kinematografia"><b>Kinematografia</b><span>Kamera, drita dhe kompozimi</span></button><button class="nx-suggestion" data-query="Montazhi"><b>Montazhi</b><span>Ritmi dhe ndërtimi i kohës filmike</span></button></div>`);
    home.prepend(welcome);welcome=$('#homeView .nx-home-welcome');
   }
+  home.addEventListener('click',e=>{const b=e.target.closest('.nx-suggestion');if(b)submitQuestion(b.dataset.query||b.textContent.trim());});
   update();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
