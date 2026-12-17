@@ -100,3 +100,24 @@ body.nx-drawer-open .nx-drawer-scrim{opacity:1;visibility:visible}
 .nx-plus-menu button>small{grid-column:2;color:#888;font-size:11px;margin-top:2px}
 @keyframes nxPlusIn{to{transform:translateY(0)}}
 @media(max-width:520px){.nx-topbar{padding-left:12px;padding-right:12px}.nx-top-title{font-size:17px}}
+
+/* Soft neutral conversation canvas; white navigation surfaces */
+:root{--nx-bg:#f7f7f8;--nx-panel:#fff;--nx-text:#171717;--nx-muted:#777;--nx-line:#e8e8e8;--nx-accent:#2678e8;color-scheme:light}
+html,body,.app-shell{background:#f7f7f8!important}
+.nx-topbar{background:rgba(247,247,248,.96)!important}
+.nx-top-title{font-size:18px!important;font-weight:650!important;letter-spacing:-.55px!important}
+.nx-top-sub{display:none!important}
+.nx-drawer,.nx-more-menu,.nx-plus-menu{background:#fff!important}
+.nx-drawer{border-right:1px solid #e9e9e9}
+.nx-composer-wrap{background:linear-gradient(transparent,#f7f7f8 22%)!important}
+.nx-composer{background:#fff!important;border-color:#e7e7e7!important;box-shadow:0 1px 3px rgba(0,0,0,.05)!important}
+.nx-user-message{background:#e9e9eb!important}
+.nx-language{display:flex;align-items:center;gap:2px;padding:4px 5px;background:#fff;border:1px solid #e8e8e8;border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.nx-language button{width:32px;height:32px;border:0;border-radius:50%;background:transparent;font-size:18px;display:grid;place-items:center;padding:0;opacity:.62}
+.nx-language button.active{opacity:1;background:#f0f0f0;box-shadow:inset 0 0 0 1px #dedede}
+.nx-doc-upload{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:#fff;border:1px solid #e5e5e5;border-radius:14px;font-size:14px;font-weight:600;cursor:pointer}
+.nx-doc-list{display:grid;gap:9px;margin:18px 0}
+.nx-doc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:#fff;border:1px solid #e8e8e8;border-radius:14px}
+.nx-doc-row small{color:#777}
+.nx-doc-note{padding:14px;background:#fff;border:1px solid #e8e8e8;border-radius:14px;color:#777;font-size:12px;line-height:1.6}
+@media(max-width:520px){.nx-language button{width:29px;height:29px;font-size:16px}.nx-topbar{padding-left:12px;padding-right:12px}}
