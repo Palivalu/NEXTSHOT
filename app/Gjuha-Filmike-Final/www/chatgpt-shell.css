@@ -149,3 +149,8 @@ html,body,.app-shell{background:#f7f7f8!important}
 .nx-analysis-steps li small{display:block;color:#777;font-size:12px;line-height:1.45;margin-top:4px}
 .nx-doc-row button{border:0;background:#f1f1f1;border-radius:9px;padding:8px 11px;color:#444;font-size:12px}
 .nx-doc-upload{cursor:pointer}
+
+.nx-doc-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.nx-doc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ececec}
+.nx-doc-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.nx-doc-actions button{white-space:nowrap}
