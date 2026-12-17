@@ -507,3 +507,40 @@ GitHub Actions run `50064413462` completed successfully on the checkpoint above.
 8. **Release/device QA:** no physical Android-device acceptance test and no stable release keystore yet.
 
 The successful build is not equivalent to completion of these institutional/product requirements. Continue from the gaps above; do not recreate the already implemented features.
+
+
+## 15. First-launch language preference and branch/session reconciliation — 17 December 2026
+
+### Language behaviour change
+- [x] First launch detects the device language when supported (sq, mk, en); unsupported device languages fall back to English.
+- [x] A saved nextshot-interface-language preference takes priority over device language on later launches.
+- [x] The existing language switcher remains available; every explicit switch updates the saved preference.
+- [x] Implementation commit: 2a180a4afd140220fcbca6b138b9568841884ebe.
+- [x] Playwright test updated to emulate sq-MK and assert English and Macedonian choices survive full page reload: 11ed17aa471a1f23fc3fa9509a6e36c268bc3be2.
+- [ ] Corrected test has not yet been run in CI. Workflow 50104726161 failed because its older assertion hard-coded Albanian while the runner's device locale was English ('en' !== 'sq'). The workflow skipped APK build and artifact upload. This was a test expectation mismatch, not evidence that persistence failed.
+- [ ] Re-run browser suite against latest HEAD 11ed17aa, then build and verify APK.
+- [ ] Verify first launch on actual sq/mk/en Android device locales and saved preference after force-close/reopen.
+
+### Repository/branch reconciliation
+- [x] Current NEXTSHOT branches inspected: development at 11ed17aa471a1f23fc3fa9509a6e36c268bc3be2; main remains separate at cfc7912532833673206c74264e1f539cc88da118.
+- [x] Original Palivalu/GjuhaFilmike branches inspected: main, platform-redesign, nextshot-platform, platform-foundation, visual-redesign, new-gjuha-filmike, and backup/main-before-platform-foundation-2026-12-16 remain present.
+- [x] Original repository PR #3 remains open and unmerged; no merge performed.
+- [x] The 16 December WORK-CONTINUATION-CHECKPOINT.md is a historical handover from the original repository and contains older branch/task descriptions. This NEXTSHOT BigBang roadmap and current GitHub branch state supersede its old immediate-next-task instructions. Preserve it as historical context; do not mistake it for the current active checklist.
+
+### Current next execution order
+1. Re-run corrected language persistence/browser regression on latest development HEAD; get a successful Android build and artifact.
+2. Complete remaining sq/mk/en translations and Android navigation/language verification.
+3. Finish common programme page architecture and programme-to-book/concept/exercise/analysis links.
+4. Obtain/verify official curriculum and accreditation sources for the five programmes without current course data; resolve Production/Acting title discrepancy from approved sources.
+5. Connect books and source passages to the learning graph, exercises and searchable library; improve editorial review/publication.
+6. Complete Film and Theatre Analysis teaching resources, assignments, rubrics, submissions and feedback.
+7. Complete professor and student dashboards, progress and assignment workflows.
+8. Expand Studio into programme-linked practical production workflows.
+9. Finish offline media, document backup, transactional restore and Android upgrade tests.
+10. Plan and implement secure authentication, roles, classes, synchronization, audit trail and privacy controls before institutional deployment.
+11. Define source-linked, professor-governed AI assistance; do not describe current offline keyword search as generative AI.
+12. Complete physical Android acceptance, stable signing, release and faculty/student handover.
+
+**Current HEAD:** 11ed17aa471a1f23fc3fa9509a6e36c268bc3be2.
+**Latest workflow result:** run 50104726161 on preceding commit 2a180a4 failed at the old initial-language assertion; APK build was skipped. No successful build yet includes device-language detection and preference persistence.
+**Next precise action:** run corrected Playwright suite on 11ed17aa; only after it passes, proceed to APK build and artifact verification.
