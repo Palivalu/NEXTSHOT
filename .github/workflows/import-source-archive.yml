@@ -132,6 +132,7 @@ jobs:
           node scripts/test-learning-graph.js
           node scripts/validate-learning-graph.js platform-data/fixtures/learning-graph-v1.valid.json
           node scripts/test-learning-ui.js
+          node scripts/validate-accreditation-register.js
 
       - name: Verify educational content and offline media
         shell: bash
