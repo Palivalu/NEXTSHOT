@@ -36,3 +36,10 @@
 6. Exclude personal data, staff birth dates and nonessential contact details from student-facing content.
 7. Confirm rights and academic approval before publication.
 8. Keep source documents and student-ready derivatives in separate layers with provenance.
+
+## Quantitative course-table checks
+
+The 2025 Film Directing and Acting elaborates each contain four semester/year tables. Each table set has 56 course rows and totals 240 ECTS across eight semesters.
+
+The five older working course-table files each contain 144 rows including headers and 143 parsed course rows. Summing every listed ECTS value produces 399 or 400, but these tables include elective alternatives. Those raw sums are **not** valid programme ECTS totals and must not be shown as student requirements. A current approved programme structure is required before those lists can be used.
+
