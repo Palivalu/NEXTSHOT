@@ -20,7 +20,28 @@
   document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu'))menu.classList.remove('open');});
   menu.addEventListener('click',e=>{const b=e.target.closest('[data-nx-action]');if(!b)return;menu.classList.remove('open');if(b.dataset.nxAction==='account')document.querySelector('#accountBtn')?.click();if(b.dataset.nxAction==='backup')document.querySelector('#exportData')?.click();if(b.dataset.nxAction==='admin')document.querySelector('#adminAccess')?.click();});
   $('#nxAdd').addEventListener('click',()=>{document.body.classList.add('nx-drawer-open');});
-  $('#nxComposer').addEventListener('submit',e=>{e.preventDefault();const q=$('#nxPrompt').value.trim();if(!q)return;const h=$('#homeSearch');if(h){h.value=q;h.dispatchEvent(new Event('input',{bubbles:true}));}const glossary=$('#glossarySearch');if(glossary){glossary.value=q;glossary.dispatchEvent(new Event('input',{bubbles:true}));}if(!document.querySelector('#homeView.active'))document.querySelector('[data-view="glossary"]')?.click();else{const results=$('#homeSearchResults');const first=results?.querySelector('button');if(first)first.click();else{document.querySelector('[data-view="glossary"]')?.click();}}$('#nxPrompt').value='';});
+  const transcript=make('section','nx-transcript');transcript.id='nxTranscript';const welcome=$('#homeView .nx-home-welcome');if(welcome)welcome.after(transcript);
+  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clean=v=>String(v||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+  const loadHistory=()=>{try{return JSON.parse(localStorage.getItem('nextshot-conversation-v1')||'[]').slice(-30)}catch{return []}};
+  let historyItems=loadHistory();
+  const renderHistory=()=>{transcript.innerHTML=historyItems.map(m=>m.role==='user'?'<div class="nx-message nx-user-message"><div>'+safe(m.text)+'</div></div>':'<article class="nx-message nx-assistant-message"><div class="nx-answer-label"><span class="nx-avatar-small">NX</span><b>NEXTSHOT · REFERENCË OFFLINE</b></div><div class="nx-answer-copy">'+safe(m.text)+'</div>'+(m.results?.length?'<div class="nx-answer-results">'+m.results.map(x=>'<button class="nx-answer-result" data-open="'+safe(x.id)+'"><b>'+safe(x.title)+'</b><span>'+safe(x.kind)+'</span><small>'+safe(x.snippet)+'</small></button>').join('')+'</div>':'<div class="nx-no-match">Nuk u gjet material i drejtpërdrejtë në koleksionin lokal. Provo një term më të shkurtër ose hap Referencën Filmike.</div>')+'</article>').join('');transcript.scrollIntoView({block:'nearest',behavior:'smooth'});};
+  const answerQuery=q=>{
+   const tokens=q.toLocaleLowerCase().split(/[^\\p{L}\\p{N}]+/u).filter(x=>x.length>2);
+   const terms=typeof allTerms==='function'?allTerms():[];
+   const checks=typeof DB!=='undefined'?(DB.checks||[]):[];
+   const books=typeof saved!=='undefined'?(saved.books||[]):[];
+   const pool=[...terms.map(x=>({...x,_kind:'Fjalor'})),...checks.map(x=>({...x,_kind:'Listë analize'}))];
+   const score=x=>{const title=clean(x.title).toLocaleLowerCase(),body=clean(x.text||x.search||'').toLocaleLowerCase();return tokens.reduce((n,t)=>n+(title.includes(t)?5:0)+(body.includes(t)?1:0),0)};
+   const results=pool.map(x=>({x,score:score(x)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(({x})=>({id:x.id,title:x.title,kind:x._kind,snippet:clean(x.text||x.search).slice(0,230)}));
+   if(!results.length){for(const book of books){const walk=nodes=>(nodes||[]).forEach(c=>{const text=[c.title,...(c.blocks||[]).map(b=>b.content||b.caption||'')].join(' ');const sc=tokens.reduce((n,t)=>n+(text.toLowerCase().includes(t)?1:0),0);if(sc)results.push({id:c.id,title:c.title,kind:'Kapitull libri',snippet:clean(text).slice(0,230),score:sc,bookId:book.id});walk(c.children);});walk(book.chapters);}results.sort((a,b)=>b.score-a.score);results.splice(6);}
+   return results;
+  };
+  const submitQuestion=q=>{const question=q.trim();if(!question)return;historyItems.push({role:'user',text:question});const results=answerQuery(question);const response=results.length?'Gjeta materiale të lidhura në bibliotekën lokale të NEXTSHOT. Këto janë burimet që mund të hapësh dhe të studiosh. Përgjigjja bazohet te përmbajtja e indeksuar, jo te hamendësime.':'Nuk gjeta një burim të drejtpërdrejtë për këtë pyetje në koleksionin aktual. Mund ta kërkosh me një term tjetër ose të eksplorosh kategoritë e referencës.';historyItems.push({role:'assistant',text:response,results});historyItems=historyItems.slice(-30);try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}welcome?.classList.toggle('nx-welcome-hidden',historyItems.length>0);renderHistory();$('#nxPrompt').value='';};
+  $('#nxComposer').addEventListener('submit',e=>{e.preventDefault();submitQuestion($('#nxPrompt').value);});
+  document.querySelectorAll('.nx-suggestion').forEach(b=>b.addEventListener('click',()=>submitQuestion(b.dataset.query||b.textContent.trim())));
+  if(historyItems.length){welcome?.classList.add('nx-welcome-hidden');renderHistory();}
+
   document.querySelectorAll('.nx-suggestion').forEach(b=>b.addEventListener('click',()=>{$('#nxPrompt').value=b.dataset.query||b.textContent.trim();$('#nxComposer').requestSubmit();}));
   const titles={home:'',learning:'· Mësimi',glossary:'· Referenca',checks:'· Analiza',library:'· Biblioteka',studio:'· Studio',account:'· Profili',admin:'· Administrimi',categories:'· Kategoritë'};
   const update=()=>{const active=document.querySelector('.view.active');const name=(active?.id||'homeView').replace('View','');$('#nxViewTitle').textContent=titles[name]||'';drawer.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));};
