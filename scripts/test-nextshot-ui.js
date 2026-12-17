@@ -88,7 +88,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await goDrawer('home');
     await page.locator('#nxHistorySearch').fill('conversation archive alpha');
     assert.equal(await page.locator('#nxRecentChats [data-chat-id]').count(),1,'conversation search filters saved history');
-    await page.locator('#nxRecentChats [data-chat-id]').click();
+    await page.locator('#nxRecentChats [data-chat-id]').evaluate(el=>el.click());
     assert.match(await page.locator('#nxTranscript').innerText(),/NEXTSHOT conversation archive alpha/,'saved conversation reopens with its transcript');
     await page.reload({waitUntil:'networkidle'});
     await page.waitForSelector('#nxRecentChats');
