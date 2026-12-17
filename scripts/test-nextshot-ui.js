@@ -58,6 +58,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#nxMenu').click();
     assert.equal(await page.locator('#nxDrawerBrandName').innerText(),'NEXT SHOT','English in-app drawer name');
     await page.locator('.nx-drawer-scrim').click();
+    await page.locator('#nxLanguageToggle').click();
     assert.match(await page.locator('#homeView .nextshot-hero h1').innerText(),/Знаење/);
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'sq','language cycle returns to Albanian');
