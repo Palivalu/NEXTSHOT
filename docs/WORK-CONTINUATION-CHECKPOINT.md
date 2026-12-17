@@ -1,3 +1,5 @@
+> **Continuity notice (17 December 2026):** This checkpoint preserves historical work and decisions from 16 December. Its old repository/branch/build snapshot is not the live status. For current work, read `docs/NEXTSHOT-HANDOVER.md` first, then `docs/NEXTSHOT-BIGBANG-MASTER-ROADMAP.md` and the original 36-step `docs/MASTER-ROADMAP.md`. The live source of truth is `Palivalu/NEXTSHOT` on `development`. A new session should inspect GitHub Actions and the latest commit before continuing. The separate AI research supplied on 17 December is reference material only, not an approved specification.
+
 # GJUHA FILMIKE — Work Continuation Checkpoint
 
 Updated: 2026-12-16
