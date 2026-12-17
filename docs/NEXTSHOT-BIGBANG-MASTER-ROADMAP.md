@@ -413,3 +413,29 @@ Commit: `4c345bd4c84c658f1c6889d9dd76cf678a61259c` — localize shared academic 
 Still open in WP03: translate each programme's individual descriptions, status notes and field/area labels; complete common subsection architecture and source links; connect books, concepts, exercises and programme-specific analysis; verify all seven programme pages on Android.
 
 Latest Group B/WP03 code head at checkpoint: `4c345bd4c84c658f1c6889d9dd76cf678a61259c`. A fresh Android build for this code checkpoint must be checked after the current queued/running workflow jobs complete.
+
+
+## 12. Language switcher and Android in-place upgrade — 17 December 2026
+
+### Language control
+- [x] Replaced three separate language buttons with one flag button.
+- [x] Each tap cycles in the requested order: Albanian (🇦🇱) → English (🇬🇧) → Macedonian (🇲🇰) → Albanian.
+- [x] Albanian remains the first/default language when no saved preference exists.
+- [x] The flag, accessible label and tooltip update to show the current language and next language.
+- [x] JavaScript syntax checked; CSS updated for a single touch target.
+
+### Android upgrade compatibility
+- [x] Preserved the existing Android application ID `mk.gjuha.filmike`; this is the identity Android uses to recognize an update to an installed app.
+- [x] Set the product/app display name to NEXTSHOT.
+- [x] Set app package version to `1.2.0`.
+- [x] Updated the Android build workflow to enforce `applicationId mk.gjuha.filmike`, `versionCode 2`, and `versionName 1.2.0` for the next APK. The workflow fails rather than silently producing an incompatible package if the application ID changes or Gradle version fields cannot be found.
+- [x] Validated the inline Node script syntax.
+
+Commits:
+- `d39925c0b15d37fc8026f90f4457fa940b447a95` — single tap-to-cycle language button.
+- `0095e615a858dcbd3f3bf9ed17bb246dec1142a1` — single-button flag styling.
+- `f772dc316732687b3809a536df77cac526e25d31` — package version 1.2.0.
+- `5b8d40ea20b2b861415b747645d885020973fe30` — stable app identity and NEXTSHOT display name.
+- `6b99249b1174c0b7b7833082f77901f1f8186081`, `e72ea52a3573aa2b0c5adb0ec529650118b4beec`, `f00549a89c61fa5bc4efa1bcff14ad2c59e8daf5` — Android Gradle version enforcement and script corrections.
+
+**Important upgrade rule:** future APKs must keep `mk.gjuha.filmike` and use a strictly increasing Android `versionCode`. For the next release the code is 2; future releases must use 3, 4, 5, etc. This preserves in-place update compatibility. The next APK still needs to be built and installed to verify upgrade behavior on a device.
