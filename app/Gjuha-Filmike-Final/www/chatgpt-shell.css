@@ -134,3 +134,18 @@ html,body,.app-shell{background:#f7f7f8!important}
 .nx-programme-section h2,.nx-programme-section h3{margin:0 0 9px;font-size:16px}
 .nx-programme-section p,.nx-programme-section li{font-size:13px;line-height:1.6;color:#666}
 .nx-programme-section ul{padding-left:20px}
+
+/* First complete academic workspace preview */
+.nx-analysis-tabs{display:flex;gap:8px;padding:5px;background:#ededee;border-radius:14px;margin:20px 0}
+.nx-analysis-tabs button{flex:1;min-height:42px;border:0;border-radius:10px;background:transparent;color:#555;font-size:13px;font-weight:600}
+.nx-analysis-tabs button.active{background:#fff;color:#171717;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.nx-analysis-intro{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:18px;margin:14px 0}
+.nx-analysis-intro h2{font-size:19px;margin:0 0 7px}
+.nx-analysis-intro p{font-size:14px;line-height:1.6;color:#666;margin:0}
+.nx-analysis-steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:9px}
+.nx-analysis-steps li{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid #e8e8e8;border-radius:14px;padding:14px}
+.nx-analysis-steps li>span{font-size:12px;font-weight:700;color:#888;padding-top:2px}
+.nx-analysis-steps li b{display:block;font-size:14px}
+.nx-analysis-steps li small{display:block;color:#777;font-size:12px;line-height:1.45;margin-top:4px}
+.nx-doc-row button{border:0;background:#f1f1f1;border-radius:9px;padding:8px 11px;color:#444;font-size:12px}
+.nx-doc-upload{cursor:pointer}
