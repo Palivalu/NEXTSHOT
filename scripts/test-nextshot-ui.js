@@ -278,7 +278,9 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#nxPrompt').fill('NEXTSHOTDRAFTONLY');
     await page.locator('#nxComposer').evaluate(el=>el.requestSubmit());
     await sleep(250);
-    assert.equal(await page.locator('#nxTranscript [data-openbook], #nxTranscript [data-search-chapter], #nxTranscript [data-search-block]').count(),0,'unpublished book and its content are excluded from student assistant search');
+    const latestAssistant=page.locator('#nxTranscript .nx-assistant-message').last();
+    assert.equal(await latestAssistant.locator('[data-openbook], [data-search-chapter], [data-search-block]').count(),0,'unpublished book and its content are excluded from the latest student assistant search');
+    assert.match(await latestAssistant.innerText(),/Nuk gjeta një burim|No direct source|Не е пронајден директен извор/i,'draft-only query returns no direct source');
 
     // Fresh installations must follow the learner device locale before any manual choice.
     const mkDevicePage=await browser.newPage({viewport:{width:390,height:844},locale:'mk-MK'});
