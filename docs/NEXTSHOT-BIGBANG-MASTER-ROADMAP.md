@@ -544,3 +544,51 @@ The successful build is not equivalent to completion of these institutional/prod
 **Current HEAD:** 11ed17aa471a1f23fc3fa9509a6e36c268bc3be2.
 **Latest workflow result:** run 50104726161 on preceding commit 2a180a4 failed at the old initial-language assertion; APK build was skipped. No successful build yet includes device-language detection and preference persistence.
 **Next precise action:** run corrected Playwright suite on 11ed17aa; only after it passes, proceed to APK build and artifact verification.
+
+
+## 16. Language fairness, programme-catalogue localization and Android verification — 17 December 2026
+
+### Learner language preference — verified in CI
+- [x] On a fresh installation, the app detects supported device languages: Albanian (sq), Macedonian (mk) and English (en).
+- [x] Unsupported device languages fall back to English.
+- [x] A manually selected language is saved and takes priority over the device locale on subsequent launches.
+- [x] Automated browser coverage now checks first launch on sq-MK, mk-MK and en-US browser locales.
+- [x] Automated coverage checks that English and Macedonian manual choices survive reloads, and that a Macedonian-device learner can choose Albanian and retain that choice.
+- [x] Language switcher accessible labels and tooltips are localized in Albanian, English and Macedonian.
+- [x] The language switcher remains available for later changes.
+
+### Academic programme catalogue localization
+- [x] Localized course-catalogue loading, empty and offline-error messages in all three languages.
+- [x] Localized semester headings, course counts and course-code labels.
+- [x] Added automated Macedonian programme-catalogue assertions.
+- [x] Preserved original bilingual course titles and the 2025 elaborat/accreditation caveats; no missing course data or accreditation facts were invented.
+
+Commits on development:
+- 118543e937143fab7ae90708c12fbd6ec621abe9 — localize course catalogue interface.
+- 10034b05c5c0576823cb1e6fa1bf989c71186940 — complete localized catalogue fallback messages.
+- 043987333601d8e223fd2e1ed0aa121ed6d67148 — localize language-switcher accessibility labels.
+- 3fe11f0509d5418f92aa51341fc7093e1aa71090 — test localized labels and catalogue language.
+- d3df85a12aa60b6308bd69d66c020f89add945dd — correct programme catalogue rendering syntax.
+- b87eed358c48680d65a42e9b9a8df30bbd21a4b6 — test first-launch Macedonian and English device locales.
+
+### Latest CI and APK
+- [x] Browser interaction suite passed on latest code, including locale detection, saved preferences, localized programme catalogue, student/professor workflows and Q&A/book flows.
+- [x] Non-destructive book-backup migration checks passed.
+- [x] Android APK build passed.
+- [x] APK package identity, version and embedded web assets verified by CI.
+- [x] Artifact: NEXTSHOT-1.2.1-APK, artifact ID 17141513180.
+- [x] Downloaded APK integrity checked locally; SHA-256: abe3a4cdd582a64224a7a864042523655dd489fc33f1155c172369c674b4138c.
+- [ ] Physical Android-device installation, locale testing and close/reopen testing remain outstanding.
+- [ ] Stable release signing is still not configured; the CI build uses an ephemeral debug signing key. Back up local data before replacing an existing install if Android reports a signature mismatch.
+
+Latest tested source HEAD: b87eed358c48680d65a42e9b9a8df30bbd21a4b6.
+Latest successful workflow: 50107239133.
+
+### Next execution order
+1. Complete remaining dynamic UI translations and test language refresh in every major workspace.
+2. Finish programme-to-reference/book/analysis connections without inventing curriculum mappings.
+3. Attach approved faculty source documents and complete verified programme curricula; resolve the Production/Acting source discrepancy.
+4. Complete analysis assignments, rubrics, submissions and lecturer feedback.
+5. Continue student/professor workflow completion, offline backup/restore reliability and Studio programme integration.
+6. Implement secure institutional accounts, roles, classes, synchronization and privacy controls.
+7. Complete physical Android acceptance, stable signing and institutional release/handover.
