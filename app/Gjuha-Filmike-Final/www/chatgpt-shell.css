@@ -183,3 +183,7 @@ html,body,.app-shell{background:#f7f7f8!important}
 .learning-explore{margin-bottom:14px}
 .learning-explore-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .learning-explore-actions button{min-height:42px;padding:9px 13px;border:1px solid #e5e5e5;border-radius:12px;background:#fff;color:#222;font-size:13px;font-weight:600}
+
+/* Student document backup controls */
+.nx-doc-backup-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.nx-doc-backup-actions button{min-height:40px;padding:8px 12px;border:1px solid #e5e5e5;border-radius:11px;background:#fff;color:#333;font-size:12px;font-weight:600}
