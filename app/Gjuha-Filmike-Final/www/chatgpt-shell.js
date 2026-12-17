@@ -75,15 +75,41 @@
   let historyItems=loadHistory();
   const renderHistory=()=>{transcript.innerHTML=historyItems.map(m=>m.role==='user'?'<div class="nx-message nx-user-message"><div>'+safe(m.text)+'</div></div>':'<article class="nx-message nx-assistant-message"><div class="nx-answer-label"><span class="nx-avatar-small">NX</span><b>NEXTSHOT · REFERENCË OFFLINE</b></div><div class="nx-answer-copy">'+safe(m.text)+'</div>'+(m.results?.length?'<div class="nx-answer-results">'+m.results.map(x=>'<button class="nx-answer-result" '+(x.kind==='Pyetje dhe përgjigje'?'data-open-qa="'+safe(x.id)+'"':x.kind==='Kapitull libri'?'data-search-chapter="'+safe(x.id)+'" data-search-book="'+safe(x.bookId)+'"':'data-open="'+safe(x.id)+'"')+'><b>'+safe(x.title)+'</b><span>'+safe(x.kind)+'</span><small>'+safe(x.snippet)+'</small></button>').join('')+'</div>':'<div class="nx-no-match">Nuk u gjet material i drejtpërdrejtë në koleksionin lokal. Provo një term më të shkurtër ose hap Referencën Filmike.</div>')+'</article>').join('');transcript.scrollIntoView({block:'nearest',behavior:'smooth'});};
   const answerQuery=q=>{
-   const tokens=q.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>2);
-   const terms=typeof allTerms==='function'?allTerms():[];
-   const checks=typeof DB!=='undefined'?(DB.checks||[]):[];
-   const books=typeof saved!=='undefined'?(saved.books||[]):[];
-   const qa=(saved.qaEntries||[]).filter(x=>x.status==='published').map(x=>({...x,title:x.question,text:x.answer,_kind:'Pyetje dhe përgjigje'}));const pool=[...terms.map(x=>({...x,_kind:'Fjalor'})),...checks.map(x=>({...x,_kind:'Listë analize'})),...qa];
-   const score=x=>{const title=clean(x.title).toLocaleLowerCase(),body=clean(x.text||x.search||'').toLocaleLowerCase();return tokens.reduce((n,t)=>n+(title.includes(t)?5:0)+(body.includes(t)?1:0),0)};
-   const results=pool.map(x=>({x,score:score(x)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,6).map(({x})=>({id:x.id,title:x.title,kind:x._kind,snippet:clean(x.text||x.search).slice(0,230)}));
-   if(!results.length){for(const book of books){const walk=nodes=>(nodes||[]).forEach(c=>{const text=[c.title,...(c.blocks||[]).map(b=>b.content||b.caption||'')].join(' ');const sc=tokens.reduce((n,t)=>n+(text.toLowerCase().includes(t)?1:0),0);if(sc)results.push({id:c.id,title:c.title,kind:'Kapitull libri',snippet:clean(text).slice(0,230),score:sc,bookId:book.id});walk(c.children);});walk(book.chapters);}results.sort((a,b)=>b.score-a.score);results.splice(6);}
-   return results;
+    const tokens=[...new Set(q.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>2))];
+    if(!tokens.length)return [];
+    const terms=typeof allTerms==='function'?allTerms():[];
+    const checks=typeof DB!=='undefined'?(DB.checks||[]):[];
+    const books=typeof saved!=='undefined'?(saved.books||[]):[];
+    const qa=(saved.qaEntries||[]).filter(x=>x.status==='published'&&x.source).map(x=>({...x,title:x.question,text:x.answer,_kind:'Pyetje dhe përgjigje'}));
+    const candidates=[];
+    const add=(x,kind,extra={})=>{
+      const title=clean(x.title||x.name||'Material pa titull'),body=clean([x.text,x.search,x.summary,x.instructions,x.description,x.content,x.caption,x.altText,x.fileName].filter(Boolean).join(' '));
+      const hay=(title+' '+body).toLocaleLowerCase();
+      const score=tokens.reduce((n,t)=>n+(title.toLocaleLowerCase().includes(t)?6:0)+(hay.includes(t)?1:0),0);
+      if(score)candidates.push({id:x.id,title,kind,snippet:(body||title).slice(0,230),score,...extra});
+    };
+    terms.forEach(x=>add(x,x.custom?'Material i shtuar':'Fjalor'));
+    checks.forEach(x=>add(x,'Listë analize'));
+    qa.forEach(x=>add(x,'Pyetje dhe përgjigje'));
+    const walk=(book,nodes,path=[])=>{
+      for(const chapter of nodes||[]){
+        const chapterPath=[...path,chapter.title||'Kapitull pa titull'];
+        add({id:chapter.id,title:chapter.title,text:chapterPath.join(' ')+' '+(book.name||'')},'Kapitull libri',{bookId:book.id});
+        for(const block of chapter.blocks||[]){
+          const content=clean([block.content,block.caption,block.altText,block.fileName].filter(Boolean).join(' '));
+          add({id:block.id,title:block.caption||block.fileName||(block.type==='text'?'Përmbajtja e kapitullit':'Material kapitulli'),text:content},'Përmbajtje libri',{bookId:book.id,chapterId:chapter.id});
+        }
+        walk(book,chapter.children||[],chapterPath);
+      }
+    };
+    books.forEach(book=>{add({id:book.id,title:book.name,text:book.description+' '+book.author},'Libër');walk(book,book.chapters||[]);});
+    const learning=typeof learningState==='function'?learningState():{};
+    const versions=learning.publishedVersions||[];
+    const graph=versions.length?versions[versions.length-1].graph:(typeof LEARNING_DEMO!=='undefined'?LEARNING_DEMO:{concepts:[],activities:[]});
+    for(const item of [...(graph.concepts||[]),...(graph.activities||[])])add({id:item.id,title:item.title,text:[item.summary,item.instructions].filter(Boolean).join(' ')},'Mësim');
+    const unique=new Map();
+    for(const item of candidates.sort((a,b)=>b.score-a.score)){const key=item.kind+'|'+item.id;if(!unique.has(key))unique.set(key,item);}
+    return [...unique.values()].slice(0,8);
   };
   const submitQuestion=q=>{const question=q.trim();if(!question)return;if(typeof showView==='function')showView('home');historyItems.push({role:'user',text:question});const results=answerQuery(question);const response=results.length?'Gjeta materiale të lidhura në bibliotekën lokale të NEXTSHOT. Këto janë burimet që mund të hapësh dhe të studiosh. Përgjigjja bazohet te përmbajtja e indeksuar, jo te hamendësime.':'Nuk gjeta një burim të drejtpërdrejtë për këtë pyetje në koleksionin aktual. Mund ta kërkosh me një term tjetër ose të eksplorosh kategoritë e referencës.';historyItems.push({role:'assistant',text:response,results});historyItems=historyItems.slice(-30);try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}welcome?.classList.toggle('nx-welcome-hidden',historyItems.length>0);renderHistory();$('#nxPrompt').value='';};
   $('#nxComposer').addEventListener('submit',e=>{e.preventDefault();submitQuestion($('#nxPrompt').value);});
