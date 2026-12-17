@@ -195,3 +195,54 @@ Cleanup commits (all on development):
 - 3ddd52097835252970631e8e421364448546db6a
 
 Next: verify the workflow triggered by this cleanup on the live branch. Do not remove educational legacy assets or historical source records unless a complete reference audit proves they are unused and a recovery path exists.
+
+
+## 13. User-confirmed simplification and cleanup target — 17 December 2026
+
+The user has explicitly narrowed the deliverables to exactly two:
+
+1. **The NEXTSHOT product:** every feature, content collection, programme, analysis workspace, studio workflow, learning tool, offline capability, Android packaging and necessary technical infrastructure that genuinely belongs to NEXTSHOT.
+2. **One master handover:** a single authoritative document explaining the project, decisions, preserved work, verified implementation, known limitations, remaining work and the precise next action. A new session should only need to say “Check GitHub / NEXTSHOT”; it must read this file and inspect live GitHub before continuing.
+
+Do not create parallel roadmaps, repeated status reports or multiple competing continuity documents. Consolidate the original 36-step roadmap, BigBang scope, checkpoint and technical findings into this handover. Keep only supporting files that are actual product data, schemas, source archives, migration inputs, reproducible tests or evidence required to maintain NEXTSHOT. Remove redundant narrative documents after their unique information has been incorporated here. Do not delete product data, source evidence, media or reproducibility tools merely to reduce file count.
+
+### Repository cleanup already completed
+
+On `development`, these four obsolete workflows were removed because they were superseded or depended on absent staging files / were nested where GitHub Actions would not discover them:
+- `.github/workflows/build-apk.yml` (old Gjuha Filmike archive workflow)
+- `.github/workflows/compare-archive-versions.yml` (one-off comparison requiring absent transfer-staging chunks)
+- `.github/workflows/inspect-source-archives.yml` (one-off inspection requiring absent transfer-staging chunks)
+- `app/Gjuha-Filmike-Final/.github/workflows/build-apk.yml` (nested, inert workflow)
+
+The only remaining workflow is `.github/workflows/import-source-archive.yml`, the active NEXTSHOT validation and Android build pipeline. Tree audit after cleanup: 1,575 tracked files; no tracked `transfer-staging/`, `node_modules`, Gradle cache or generated APK output.
+
+### Static duplicate review
+
+Git tree blob-SHA grouping found exact duplicate files, but none of the repeated legacy images can yet be safely deleted: many are stored under separate Check/MCheck/Lex folders and legacy HTML uses relative paths. The duplicate category-index and learning-graph files are separate source/runtime copies; the workflow deliberately copies platform data into the packaged app. Do not remove these copies until references, generation rules and offline precache are updated and validated together. No additional media deletion is approved by the current audit.
+
+### Browser-test diagnosis and correction
+
+- Run `50137169176` on HEAD `f8a49179811d2f485493ba944cb2828e15f2517c` failed at `scripts/test-nextshot-ui.js:281` with actual result count 3 instead of 0.
+- Investigation showed the test counted matching buttons across the entire persistent assistant transcript. The transcript intentionally retains prior turns; the three matches were earlier results from the published-book search, not proof that the unpublished draft was exposed.
+- The production search already uses `visibleBooks()`, which filters non-admin results to `status === 'published'`.
+- Corrected the test to inspect only the latest assistant response and assert that the draft-only query returns no direct source. Commit: `a2967d61ac8dd58b0490927bd0c26e7fee34fd80`.
+- New CI run: `50137838802`. Its result must be checked before claiming the correction passes. If it fails, inspect the full job log and fix the actual failure; do not weaken the acceptance test.
+
+### Immediate next actions
+
+1. Verify run `50137838802` through its full job result and logs. Confirm whether browser tests, Android APK build, APK identity verification and both artifacts complete.
+2. Consolidate the original 36-step roadmap and BigBang master scope into this file without losing any step or requirement. Include the seven academic programmes, separate Film/Theatre Analysis, all twelve planned books, student/professor roles, accreditation, Studio, content/rights/offline requirements and the six implementation phases.
+3. Consolidate unique findings from the content/media inventory, German-to-Albanian category map, source audits, book-system audit, content model, learning model, platform architecture/redesign and accreditation source audit. Preserve exact quantitative facts and distinguish historical audit evidence from current release verification.
+4. Update README to point to this one master handover as the continuity source.
+5. Remove redundant narrative roadmap/checkpoint/audit files only after all unique information is safely consolidated and after removing workflow steps that would recreate deleted narrative files. Retain machine-readable product data, schemas, source archive, scripts, tests and academic source material required by the app.
+6. Continue the actual product implementation from the first failed or unfinished acceptance item. Keep working on `development`; do not alter `main` or merge the original PR #3 without explicit approval.
+
+### Cleanup acceptance criteria
+
+- One authoritative handover is the only project continuity/roadmap document.
+- README links to that handover and the live app/build.
+- Every original 36-step item and every approved NEXTSHOT scope area remains represented in the handover.
+- No product content, rights metadata, source archive, migration input, schema, test, offline asset or required build input is removed.
+- No obsolete workflow, duplicate roadmap or stale checkpoint remains active or misleading.
+- The active workflow can reconstruct, validate, test and build NEXTSHOT without recreating deleted narrative files.
+- Latest CI and Android artifact status are recorded accurately.
