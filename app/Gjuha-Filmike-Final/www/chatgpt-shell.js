@@ -70,8 +70,9 @@
   if(historyItems.length){welcome?.classList.add('nx-welcome-hidden');renderHistory();}
 
 
-  const titles={home:'',learning:'· Mësimi',glossary:'· Referenca',checks:'· Analiza',library:'· Biblioteka',studio:'· Studio',account:'· Profili',admin:'· Administrimi',categories:'· Kategoritë'};
-  const update=()=>{const active=document.querySelector('.view.active');const name=(active?.id||'homeView').replace('View','');$('#nxViewTitle').textContent=titles[name]||'';drawer.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));};
+  const titles={sq:{home:'',learning:'· Mësimi',glossary:'· Referenca',checks:'· Analiza',library:'· Biblioteka',studio:'· Studio',account:'· Profili',admin:'· Administrimi',categories:'· Kategoritë'},en:{home:'',learning:'· Learning',glossary:'· Reference',checks:'· Analysis',library:'· Library',studio:'· Studio',account:'· Profile',admin:'· Administration',categories:'· Categories'},mk:{home:'',learning:'· Учење',glossary:'· Референца',checks:'· Анализа',library:'· Библиотека',studio:'· Студио',account:'· Профил',admin:'· Администрација',categories:'· Категории'}};
+  const update=()=>{const active=document.querySelector('.view.active');const name=(active?.id||'homeView').replace('View',''),lang=localStorage.getItem('nextshot-interface-language')||'sq';$('#nxViewTitle').textContent=(titles[lang]||titles.sq)[name]||'';drawer.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));};
+  window.addEventListener('nextshot:languagechange',update);
   const original=window.showView;
   if(typeof original==='function')window.showView=function(...args){const out=original.apply(this,args);update();return out;};
   document.addEventListener('click',e=>{if(e.target.closest('[data-view],[data-go]'))setTimeout(update,0);});
