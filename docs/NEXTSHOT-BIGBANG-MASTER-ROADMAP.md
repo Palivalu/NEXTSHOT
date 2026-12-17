@@ -344,7 +344,7 @@ Known content status:
 - [x] Translate checklist and category search placeholders.
 - [x] Refresh open Analysis and Student Documents screens when the interface language changes.
 - [x] JavaScript syntax check passed for `app.js` and `chatgpt-shell.js`.
-- [ ] Android build for the final quick-fix commit is not yet verified.
+- [ ] Android build for the final quick-fix commit is not yet verified. The successful run 50052462691 built an earlier checkpoint (commit caaf1def) and does not prove the final shell translations are included.
 - [ ] Runtime verification on an Android device is still required.
 
 Implementation commits:
@@ -356,4 +356,4 @@ Implementation commits:
 
 Latest code commit at this checkpoint: `cafecaa2604747bc6f1d8c52aab826eb082f62c9`.
 
-Next: verify the build includes the latest commit; then continue Group A runtime checks and Group B small navigation improvements.
+Latest earlier build: run 50052462691 completed successfully, but it predates the final shell translations. A fresh build must be triggered for the current development head.\n\nNext: verify a fresh build includes the latest code; then continue Group A runtime checks and Group B small navigation improvements.
