@@ -22,7 +22,7 @@ The canonical content layer remains the book system and its complete hierarchy. 
 - Imported application: `app/Gjuha-Filmike-Final/`.
 - Retained source archive: `source-archives/Gjuha-Filmike-Final.zip`.
 
-Read [`docs/NEXTSHOT-HANDOVER.md`](docs/NEXTSHOT-HANDOVER.md) before changing architecture. It preserves the original BigBang decisions, implementation gates, status and next execution sequence. The 36-step scope remains in [`docs/MASTER-ROADMAP.md`](docs/MASTER-ROADMAP.md).
+**Single source of project continuity:** read [`docs/NEXTSHOT-HANDOVER.md`](docs/NEXTSHOT-HANDOVER.md). It contains the complete project history, original 36-step roadmap, BigBang scope, technical decisions, audits, verified status and next actions. Do not maintain parallel roadmaps or checkpoints.
 
 ## Current implementation status
 
