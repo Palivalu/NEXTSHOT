@@ -82,6 +82,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     assert.match(await page.locator('#nxProgrammeDetail').getAttribute('class'),/active/,'programme detail opens');
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'mk','programme detail remains functional during language change');
+    await page.locator('#nx2025CourseArea h2').waitFor({timeout:5000});
+    assert.match(await page.locator('#nx2025CourseArea h2').innerText(),/Структура на предмети/,'course catalogue heading is Macedonian');
+    await page.locator('#nx2025CourseArea summary').first().waitFor({timeout:5000});
+    assert.match(await page.locator('#nx2025CourseArea summary').first().innerText(),/Семестар/,'semester labels are Macedonian');
 
     await page.locator('#nxAdd').click();
     assert.match(await page.locator('.nx-plus-menu').getAttribute('class'),/open/,'student plus menu opens');
