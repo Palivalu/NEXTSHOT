@@ -237,6 +237,17 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#saveBookBtn').click();
     assert.match(await page.locator('#bookVersionHistory').innerText(),/1|version/i,'publishing creates an immutable book version');
 
+    // Create an unpublished book to prove it is not visible to student assistant search.
+    await page.locator('#nxAdd').click();
+    await page.locator('#nxPlusActions [data-plus-action="book"]').click();
+    await page.locator('#bookName').fill('NEXTSHOTDRAFTONLY Hidden Draft Book');
+    await page.locator('#bookDesc').fill('NEXTSHOTDRAFTONLY must never appear in student search.');
+    await page.locator('#saveBook').click();
+    await page.waitForSelector('#bookEditorView.view.active');
+    await page.locator('#nxMore').click();
+    await page.locator('.nx-more-menu [data-nx-action="admin"]').click();
+    await page.waitForFunction(()=>document.querySelector('#roleBadge')?.textContent==='STUDENT');
+
     // Student can retrieve only the published Q&A and published book.
     await page.locator('#nxMore').click();
     await page.locator('.nx-more-menu [data-nx-action="admin"]').click();
@@ -257,6 +268,20 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#libraryContent [data-openbook]').filter({hasText:'NEXTSHOT E2E Test Book'}).click();
     await page.waitForSelector('#bookReaderView.view.active');
     assert.match(await page.locator('#bookReaderContent').innerText(),/This is the first verified test chapter/,'student reads published book content');
+
+    await page.locator('#nxPrompt').fill('verified test chapter');
+    await page.locator('#nxComposer').evaluate(el=>el.requestSubmit());
+    await sleep(250);
+    const bookBlockResult=page.locator('#nxTranscript [data-search-block]');
+    await page.waitForSelector('#nxTranscript [data-search-block]');
+    assert.match(await bookBlockResult.first().innerText(),/Përmbajtja e kapitullit|Chapter One/,'assistant indexes published book body blocks');
+    assert.ok(await bookBlockResult.first().getAttribute('data-search-book'),'book-body result carries its parent book ID');
+    assert.ok(await bookBlockResult.first().getAttribute('data-search-chapter'),'book-body result carries its chapter ID');
+
+    await page.locator('#nxPrompt').fill('NEXTSHOTDRAFTONLY');
+    await page.locator('#nxComposer').evaluate(el=>el.requestSubmit());
+    await sleep(250);
+    assert.equal(await page.locator('#nxTranscript [data-openbook], #nxTranscript [data-search-chapter], #nxTranscript [data-search-block]').count(),0,'unpublished book and its content are excluded from student assistant search');
 
     // Fresh installations must follow the learner device locale before any manual choice.
     const mkDevicePage=await browser.newPage({viewport:{width:390,height:844},locale:'mk-MK'});
