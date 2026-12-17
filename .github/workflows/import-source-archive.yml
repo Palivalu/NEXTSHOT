@@ -111,8 +111,6 @@ jobs:
           fi
 
           node scripts/apply-book-media-enhancements.js "$WEB"
-          node scripts/apply-student-reading-progress.js "$WEB"
-          node scripts/test-student-reading-progress.js
           node scripts/test-book-media-enhancements.js
           node --check "$WEB/app.js"
           node --check "$WEB/chatgpt-shell.js"
