@@ -27,7 +27,7 @@
   let historyItems=loadHistory();
   const renderHistory=()=>{transcript.innerHTML=historyItems.map(m=>m.role==='user'?'<div class="nx-message nx-user-message"><div>'+safe(m.text)+'</div></div>':'<article class="nx-message nx-assistant-message"><div class="nx-answer-label"><span class="nx-avatar-small">NX</span><b>NEXTSHOT · REFERENCË OFFLINE</b></div><div class="nx-answer-copy">'+safe(m.text)+'</div>'+(m.results?.length?'<div class="nx-answer-results">'+m.results.map(x=>'<button class="nx-answer-result" '+(x.kind==='Kapitull libri'?'data-search-chapter="'+safe(x.id)+'" data-search-book="'+safe(x.bookId)+'"':'data-open="'+safe(x.id)+'"')+'><b>'+safe(x.title)+'</b><span>'+safe(x.kind)+'</span><small>'+safe(x.snippet)+'</small></button>').join('')+'</div>':'<div class="nx-no-match">Nuk u gjet material i drejtpërdrejtë në koleksionin lokal. Provo një term më të shkurtër ose hap Referencën Filmike.</div>')+'</article>').join('');transcript.scrollIntoView({block:'nearest',behavior:'smooth'});};
   const answerQuery=q=>{
-   const tokens=q.toLocaleLowerCase().split(/[^\\p{L}\\p{N}]+/u).filter(x=>x.length>2);
+   const tokens=q.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>2);
    const terms=typeof allTerms==='function'?allTerms():[];
    const checks=typeof DB!=='undefined'?(DB.checks||[]):[];
    const books=typeof saved!=='undefined'?(saved.books||[]):[];
