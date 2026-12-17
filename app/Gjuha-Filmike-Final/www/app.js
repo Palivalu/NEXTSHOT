@@ -269,7 +269,7 @@ init();
 
 window.addEventListener('nextshot:languagechange',()=>{if(typeof renderLibrary==='function'&&document.getElementById('libraryView')?.classList.contains('active'))renderLibrary();if(typeof renderLearning==='function'&&document.getElementById('learningView')?.classList.contains('active'))renderLearning();if(typeof renderChecks==='function'&&document.getElementById('checksView')?.classList.contains('active'))renderChecks();});
 document.addEventListener('input',e=>{if(e.target?.id==='studioProjectSearch')renderStudioProjectCards();});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-learning-nav]');if(!b)return;const target=b.dataset.learningNav;if(target==='analysis'){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));if(typeof renderAnalysis==='function')renderAnalysis().classList.add('active');}else showView(target);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-learning-nav]');if(!b)return;const target=b.dataset.learningNav;if(target==='analysis'){document.querySelector('.nx-drawer [data-view="checks"]')?.click();}else showView(target);});
 
 document.addEventListener('change',e=>{if(e.target?.id==='studioProjectStage')renderStudioProjectCards();});
 window.addEventListener('nextshot:languagechange',()=>{if(document.getElementById('studioView')?.classList.contains('active'))renderStudioProjects();});
