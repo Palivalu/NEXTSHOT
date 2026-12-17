@@ -133,7 +133,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     assert.match(await page.locator('#toast').innerText(),/source|burim|извор/i,'published Q&A requires a source');
     await page.locator('#nxQASource').fill('Faculty-approved film language reference');
     await page.locator('#nxQASave').click();
-    assert.match(await page.locator('#nxQAAdmin').innerText(),/What is mise-en-scène\?/,'professor Q&A is saved and listed');
+    assert.match(await page.locator('#nxQAAdmin').innerText(),/What is NEXTSHOTQAUNIQUE\?/,'professor Q&A is saved and listed');
 
     await page.locator('#nxAdd').click();
     await page.locator('#nxPlusActions [data-plus-action="book"]').click();
