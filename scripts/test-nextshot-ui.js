@@ -148,6 +148,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#studioTitle').fill('NEXTSHOT automated test project');
     await page.locator('#studioSave').click();
     assert.match(await page.locator('#studioProjectList').innerText(),/NEXTSHOT automated test project/,'studio project saves');
+    await page.locator('#studioProjectSearch').fill('NEXTSHOT automated');
+    assert.match(await page.locator('#studioProjectList').innerText(),/NEXTSHOT automated test project/,'studio project search finds matching project');
+    await page.locator('#studioProjectSearch').fill('no-such-project-query');
+    assert.match(await page.locator('#studioProjectList').innerText(),/Nuk ka projekte|No projects match|Нема проекти/,'studio search shows a clear no-match state');
+    await page.locator('#studioProjectSearch').fill('');
+    await page.locator('#studioProjectStage').selectOption('Ide');
+    assert.match(await page.locator('#studioProjectList').innerText(),/NEXTSHOT automated test project/,'studio stage filter finds project in Ide stage');
+    await page.locator('#studioProjectStage').selectOption('all');
 
     await openDrawer();
     await page.locator('#nxStudentDocuments').click();
