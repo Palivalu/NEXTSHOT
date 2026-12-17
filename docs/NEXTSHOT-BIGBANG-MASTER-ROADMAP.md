@@ -357,3 +357,17 @@ Implementation commits:
 Latest code commit at this checkpoint: `cafecaa2604747bc6f1d8c52aab826eb082f62c9`.
 
 Latest earlier build: run 50052462691 completed successfully, but it predates the final shell translations. A fresh build must be triggered for the current development head.\n\nNext: verify a fresh build includes the latest code; then continue Group A runtime checks and Group B small navigation improvements.
+
+## 9. Verified Group A build — 17 December 2026
+
+- [x] Android workflow run `50052677035` completed successfully.
+- [x] The successful run built code at commit `0c1ca5468676de8a75776b1bfdddcb2b0b94de6e`, including the Group A localization changes.
+- [x] APK artifact retrieved: `NEXTSHOT-Gjuha-Filmike-1.1.0-APK.zip` (artifact ID `17116463649`).
+- [x] APK extracted and verified as a 22 MB file: `NEXTSHOT-GroupA-2026-12-17.apk`.
+- SHA-256: `f7b19f8cb0232695a16206e9eb7c3bb12cda6246fec24109486aab76b2076eed`.
+- Build URL: https://github.com/Palivalu/NEXTSHOT/actions/runs/50052677035
+- [ ] Install and runtime-test this APK on a real Android device. Build success is not device verification.
+
+Current `development` branch HEAD at handover: `41a9fc72709f3e6002f1c8ec7caaf5738b75abe2` (roadmap-only commit after the build's code checkpoint).
+
+**Next execution batch — Group B (WP02):** inspect and fix the role-specific quick-action destinations, student saved-material navigation, consistency between drawer search and composer search, and active-page title updates across sq/mk/en. Verify the actual actions in code, commit the focused fixes to `development`, then build once.
