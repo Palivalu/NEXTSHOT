@@ -54,6 +54,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     assert.equal(await page.locator('#nxDrawerBrandName').innerText(),'СЛЕДЕН КАДАР','Macedonian in-app drawer name');
     await page.locator('.nx-drawer-scrim').click();
     await page.locator('#nxLanguageToggle').click();
+    await page.locator('#nxLanguageToggle').click();
     await page.locator('#nxMenu').click();
     assert.equal(await page.locator('#nxDrawerBrandName').innerText(),'NEXT SHOT','English in-app drawer name');
     await page.locator('.nx-drawer-scrim').click();
