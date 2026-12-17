@@ -103,6 +103,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     assert.match(await page.locator('#nx2025CourseArea h2').innerText(),/Структура на предмети/,'course catalogue heading is Macedonian');
     await page.locator('#nx2025CourseArea summary').first().waitFor({timeout:5000});
     assert.match(await page.locator('#nx2025CourseArea summary').first().innerText(),/Семестар/,'semester labels are Macedonian');
+    for (const programmeId of ['film-directing','theatre-directing','film-editing','screenwriting','acting','cinematography','production']) {
+      await goDrawer('programmes');
+      await page.locator('#nxProgrammesView [data-programme="'+programmeId+'"]').click();
+      assert.equal(await page.locator('#nxProgrammeDetail [data-programme-resource]').count(),4,programmeId+' has complete resource navigation');
+      assert.equal(await page.locator('#nxProgrammeDetail .nx-programme-section').count()>=12,true,programmeId+' has the shared academic section structure');
+      await page.locator('#nxProgrammeBack').click();
+    }
     assert.equal(await page.locator('#nxProgrammeDetail [data-programme-resource]').count(),4,'programme page exposes four cross-resource routes');
     await page.locator('#nxProgrammeDetail [data-programme-resource="reference"]').click();
     assert.match(await page.locator('#glossaryView').getAttribute('class'),/active/,'programme reference link opens glossary');
@@ -123,6 +130,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.locator('#nxAdd').click();
     assert.match(await page.locator('.nx-plus-menu').getAttribute('class'),/open/,'student plus menu opens');
     assert.equal(await page.locator('.nx-plus-menu [data-plus-action]').count(),4,'four student quick actions are present');
+    assert.match(await page.locator('#nxAdd').getAttribute('aria-label'),/study tools|mjetet e studimit|алатки за учење/i,'student plus button has a role-specific accessible label');
     await page.locator('.nx-plus-menu [data-plus-action="note"]').click();
     assert.equal(await page.locator('#nxStudentNoteTitle').count(),1,'student personal note action opens its form');
     await page.locator('#nxStudentNoteTitle').fill('UI smoke note');
