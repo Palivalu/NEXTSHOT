@@ -15,7 +15,7 @@
   const close=()=>document.body.classList.remove('nx-drawer-open');
   $('#nxMenu').addEventListener('click',()=>document.body.classList.toggle('nx-drawer-open'));
   scrim.addEventListener('click',close);
-  drawer.addEventListener('click',e=>{const item=e.target.closest('[data-view]');if(!item)return;const view=item.dataset.view;close();if(view==='programmes'||view==='checks')return;if(view==='home'){if(typeof showView==='function')showView('home');historyItems=[];try{localStorage.removeItem('nextshot-conversation-v1')}catch{}welcome?.classList.remove('nx-welcome-hidden');renderHistory();$('#nxPrompt').focus();return;}if(typeof showView==='function')showView(view);});
+  drawer.addEventListener('click',e=>{const item=e.target.closest('[data-view]');if(!item)return;e.stopPropagation();const view=item.dataset.view;close();if(view==='programmes'||view==='checks')return;if(view==='home'){if(typeof showView==='function')showView('home');historyItems=[];try{localStorage.removeItem('nextshot-conversation-v1')}catch{}welcome?.classList.remove('nx-welcome-hidden');renderHistory();$('#nxPrompt').focus();return;}if(typeof showView==='function')showView(view);});
 
   $('#nxDrawerSearch').addEventListener('click',()=>{close();openReferenceSearch();});
   $('#nxMore').addEventListener('click',()=>menu.classList.toggle('open'));
