@@ -459,3 +459,51 @@ Commits:
 
 Latest code checkpoint: `3a2d8c19c62fde8ac37a8bc90ab2351d276fb192`.
 Latest Android workflow run: `50056545174` (status to be verified after this roadmap update).
+
+
+## 14. Full APK audit and end-to-end recovery — 17 December 2026
+
+Latest verified source checkpoint before release-version bump: `17d3df78c58a52e31dda72cc3b655ed36dfec320`.
+
+### Defects found and corrected through browser execution
+- [x] Shell startup no longer reassigns a constant welcome-panel reference.
+- [x] Removed the stale mandatory `#startGlossary` binding that aborted the remainder of the original app's `bind()` function. This restored later search, reader, notes, book-editor and backup event bindings.
+- [x] Drawer navigation now stops legacy `data-view` delegation from overriding custom Analysis and Programme routes.
+- [x] Selecting a programme now activates its detail page and updates the active page title.
+- [x] The student document extension validator now correctly accepts real file extensions.
+- [x] The conversation transcript is attached even when the welcome panel is created dynamically; sending a question from another screen returns to the conversation view.
+- [x] Professor plus-menu Q&A now opens a dedicated Q&A editor instead of the glossary-term editor.
+- [x] Published Q&A requires a recorded source, is searchable by students, and is included in full application backup export/import.
+- [x] Professor analysis quick action opens the dedicated Film/Theatre Analysis view.
+
+### Browser interaction coverage — passed
+GitHub Actions run `50064413462` completed successfully on the checkpoint above. It ran the Playwright browser suite against the app's real `www` files and verified:
+- [x] App boot, Albanian → English → Macedonian → Albanian language cycle.
+- [x] Drawer navigation, glossary search, categories, Film Analysis, Theatre Analysis and programme catalogue/detail.
+- [x] Student note, saved-material, learning and reference quick actions.
+- [x] Professor idea, analysis, Q&A and book quick actions.
+- [x] Q&A source gate, publication, student retrieval and answer view.
+- [x] Book creation, chapter/text authoring, publication and student reader access.
+- [x] Studio project creation and student document upload/delete.
+- [x] No uncaught JavaScript exceptions during the tested flows.
+- [x] Existing content, backup-safety and non-destructive book-migration checks passed in the same workflow.
+- [ ] This is browser/WebView-source coverage, not physical Android-device testing. Android installation, touch/layout, keyboard, file picker and offline behavior still need device verification.
+
+### Release packaging
+- [x] App identity remains `mk.gjuha.filmike`.
+- [x] Release package version is advanced to `1.2.1`, Android `versionCode 3`, so it is numerically newer than the previous `versionCode 2`.
+- [x] APK workflow now verifies the manifest identity/version and byte-compares the packaged JS/CSS with the tested source before artifact upload.
+- [x] Artifact name corrected to `NEXTSHOT-1.2.1-APK`.
+- [ ] Stable release signing is not configured. The current CI fallback uses an ephemeral debug key; Android may refuse an in-place update if the signing certificate differs. Export the app backup before replacing an installed build. A persistent private release keystore must be stored as GitHub Actions secrets before stable update delivery.
+
+### Remaining product-level gaps — not hidden behind a successful build
+1. **AI:** the current assistant is offline keyword retrieval over local content and published Q&A. It is not a generative AI tutor and has no secure AI backend/API integration.
+2. **Programmes:** all seven programme shells exist, but official curriculum/outcomes/course data is incomplete. Current course catalogue data is available only for Film Directing and Acting; other programmes need approved faculty sources. Common page sections are structure/placeholders, not verified curricula.
+3. **Analysis:** separate Film and Theatre nine-step frameworks exist; student submissions, rubrics, teacher feedback and assessment workflows are not complete.
+4. **Student system:** no real user identity, institution-wide account, class enrolment, assignments, grading, cross-device progress or synchronization.
+5. **Professor system:** local PIN and local content tools only; not secure multi-user access or central publishing.
+6. **Learning and studio:** current graph and project workflows are local prototypes; full programme-linked learning paths and professional production workflows remain incomplete.
+7. **Language:** interface switching is functional in tested flows, but not every dynamic modal, editor label or source text is fully translated. The source corpus is still predominantly Albanian.
+8. **Release/device QA:** no physical Android-device acceptance test and no stable release keystore yet.
+
+The successful build is not equivalent to completion of these institutional/product requirements. Continue from the gaps above; do not recreate the already implemented features.

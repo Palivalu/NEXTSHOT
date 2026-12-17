@@ -145,3 +145,20 @@ Kjo është skemë konceptuale, jo pretendim se databaza apo backend është imp
 - [ ] Hartë e plotë e migrimit nga modeli lokal te modeli i ri.
 
 **Status:** auditimi i kodit dhe modelit lokal është kryer. Asnjë nga veçoritë e listuara si të munguara nuk duhet të shënohet si e implementuar vetëm sepse është përfshirë në arkitekturë.
+
+
+## 9. Current implementation addendum — 17 December 2026
+
+The 16 December audit above described the earlier editor snapshot. The current `development` implementation has advanced:
+
+- [x] Content blocks now include text, image, video, PDF and audio.
+- [x] Media metadata fields include caption, alternative text, creator/author, source, licence/permission and rights status.
+- [x] Local book version snapshots and version history are implemented, with publication/rollback support.
+- [x] Book/media export and restore have migration/transaction regression coverage.
+- [x] The professor quick action now creates a separate Q&A entry, not a glossary term. Q&A has draft/published state, recorded source/reference, edit/delete and student-side offline retrieval. Published entries require a source and are included in the full app backup.
+- [x] Browser end-to-end coverage now exercises professor book creation, chapter/text authoring, publishing and student reader access.
+- [ ] These are still device-local workflows. They do not provide central faculty publishing, multi-user permissions, cross-device sync or a secure institutional review workflow.
+- [ ] Student personal documents use a separate local store and are not yet part of the complete app backup.
+- [ ] Physical Android-device verification and stable release signing remain outstanding.
+
+Do not treat the older "next steps" list in section 8 as a statement that the checked capabilities above are still absent. The backend, identity, course/class, submission and institutional synchronization requirements in sections 6–8 remain open.
