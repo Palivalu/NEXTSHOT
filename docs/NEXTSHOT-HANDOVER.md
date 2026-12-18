@@ -614,3 +614,73 @@ These are stronger differentiators than generic calculators because they directl
 ### Execution rule
 
 Do not start Priority 1 until the physical-device Back/image viewer smoke test passes. Then implement one small, testable feature slice at a time, with source/rights metadata, offline behaviour, student/professor permissions and automated regression coverage.
+
+
+---
+
+## 15. Authoritative continuation checkpoint — 19 December 2026
+
+**This section is the single active handover.** It supersedes earlier “next step”, phase-zero, and active acceptance lists in Sections 12–14 where they repeat work already completed. Earlier sections remain as implementation history and technical detail; they are not instructions to restart or repeat audits.
+
+### Current repository/build baseline
+
+- Working branch: `development`.
+- Current source checkpoint before this handover update: `67a62ee3c05fe72831c1913e4faf16fd8688a8c0`.
+- Latest full development CI at that checkpoint: **run #434 / 50408922550 — SUCCESS**.
+- Run URL: https://github.com/Palivalu/NEXTSHOT/actions/runs/50408922550
+- All 20 workflow steps completed successfully, including source archive reconstruction/integrity, migration, content/offline-media validation, web build, Playwright UI tests, Capacitor Android sync/identity, book-backup migration test, Android APK build, packaged-asset verification and artifact upload.
+- Canonical internal QA APK from this development run: artifact `17275879227`, `NEXTSHOT-1.2.2-APK`, 15,297,670 bytes, SHA-256 `5483c28c535e2f35131592b69c61992e73be020c95b0519fc995bad2d743e9d6`.
+- Matching source package: artifact `17276301870`, `NEXTSHOT-application-source`, SHA-256 `15f7073fb0dd2fd452c4c75aec8e804a8b8045520583e49198a41ea7312a4848`.
+- Both artifacts expire 17 January 2027. Download page: https://github.com/Palivalu/NEXTSHOT/actions/runs/50408922550
+- Earlier PR build #50408050474 is superseded by this successful development build. The cancelled run #50408517919 is not a failure to fix; it was superseded by #50408922550.
+
+### Completed — do not repeat unless a later change breaks it
+
+- [x] NEXTSHOT identity, package naming, backup naming and About/trust information updated; legacy Android application ID retained for continuity.
+- [x] Obsolete ChatGPT shell filenames/references and old demo filename removed/replaced; current shell is named as NEXTSHOT workspace shell.
+- [x] Offline precache manifest and CI completeness validation integrated.
+- [x] Playwright browser UI tests integrated into CI.
+- [x] German–Albanian editorial comparison completed for the reviewed corpus; 9 glossary corrections and category-label review merged. Rights-restricted German-only media was not imported.
+- [x] Additional reviewed glossary corrections (catchlight, location, hue, storyboards) committed.
+- [x] Book import crash recovery made idempotent and tested.
+- [x] App-data backup scope made explicit; book/media backup remains separate; migration test passes.
+- [x] Studio project JSON export/import and round-trip browser tests implemented.
+- [x] Learning graph and local editorial publishing foundations implemented; retrieval remains source-grounded, not generative AI.
+- [x] Film Directing, Theatre Directing, Screenwriting/Dramaturgy, Cinematography, Editing, Acting and Production programme spaces are present; Film and Theatre Analysis remain separate.
+- [x] NEXTSHOT conversation-first shell, feed, navigation, local role-aware actions and local reference workflows are integrated.
+- [x] Android Back priority stack, logical route history, unsaved-form confirmation and full-screen image viewer implemented and merged in PR #2.
+- [x] Automated regression and Android packaging pipeline passed on latest development run #434.
+
+### Remaining work — only these are active gates
+
+**A. Physical Android acceptance (one focused pass, not repeated CI audits)**
+- [ ] Install the exact APK from run #434 on a test Android device.
+- [ ] Test Back with gesture navigation and three-button navigation: overlays, dirty modal, page history, Home minimize/reopen and keyboard dismissal.
+- [ ] Test image viewer from glossary/article, book and Cinema Feed: pinch, pan, double-tap, swipe-down, Back, caption/credit and return focus.
+- [ ] Test a representative offline journey: glossary term, local image/media, checklist, note and feed item.
+
+**B. Data and permissions**
+- [ ] Verify student mode cannot perform professor-only create/edit/publish/import actions.
+- [ ] Perform one real-device app-data backup/restore round-trip.
+- [ ] Perform one separate books/media backup/restore round-trip; verify files and metadata, not merely that the import reports success.
+
+**C. Content and academic accuracy**
+- [ ] Complete content/media gap and rights review for the remaining German source material; do not import unlicensed assets.
+- [ ] Verify current approved source documents before labelling programme curricula, ECTS or accreditation as official. Keep unverified sections clearly marked as working/reference material.
+- [ ] Complete the outstanding SQ/EN/MK interface string coverage and test language switching; do not claim the full corpus is translated.
+
+**D. Release engineering**
+- [ ] Complete accessibility, low-memory/large-media, interrupted-import and service-worker update checks.
+- [ ] Reconcile the four known main-only commits with development before promotion; preserve their useful changes and do not force-push or erase history.
+- [ ] Produce production signing credentials/AAB and complete current Play Store policy, target SDK, privacy and data-safety disclosures.
+- [ ] Promote to main only after gates A–D pass and the release candidate is approved.
+
+### Working rule from this checkpoint
+
+1. Treat every checked item above as completed baseline. Do not re-audit or re-implement it without a concrete regression or new evidence.
+2. Use run #434 and its APK as the current internal QA baseline. A later source change requires its own CI result; unchanged work does not require another build.
+3. Record new work in this handover by changing the relevant checkbox/status here. Do not create parallel handover, session-plan or “remaining steps” documents.
+4. Do not delete Git commit history or old release evidence to make the log look shorter. Preserve the audit trail; this document is the concise current status.
+5. Do not restart from the source archive. Continue from the existing `development` branch and the completed baseline above.
+
+**Release status:** substantial implementation progress; internal QA baseline built and CI-green; physical-device acceptance and release gates remain open. Not yet a signed public release.
