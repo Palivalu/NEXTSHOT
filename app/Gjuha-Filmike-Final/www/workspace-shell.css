@@ -236,3 +236,17 @@ body.nx-cinema-home .bottom-nav{display:none!important}
 .nx-feed-card.has-source-media .nx-scene-visual-mark{color:rgba(255,255,255,.05)}
 .nx-feed-topline{top:calc(82px + env(safe-area-inset-top))}
 .nx-feed-copy{bottom:calc(102px + env(safe-area-inset-bottom))}
+
+
+/* NEXTSHOT image viewer: zoom is isolated from the document and feed scroll. */
+body.nx-image-viewer-open{overflow:hidden!important;overscroll-behavior:none}
+.nx-image-viewer{position:fixed;inset:0;z-index:10000;background:rgba(8,10,12,.98);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));touch-action:none;overscroll-behavior:contain}
+.nx-image-viewer[hidden]{display:none!important}
+.nx-image-stage{position:relative;width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.nx-image-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none;touch-action:none}
+.nx-image-caption{position:absolute;left:10px;right:10px;bottom:10px;color:#fff;background:rgba(0,0,0,.58);padding:9px 12px;border-radius:10px;font-size:13px;line-height:1.45;text-align:center;pointer-events:none}
+.nx-image-caption:empty{display:none}
+.nx-image-close{position:absolute;z-index:2;top:calc(8px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(30,30,30,.72);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center}
+.nx-image-hint{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom));left:12px;right:12px;text-align:center;color:rgba(255,255,255,.7);font-size:11px;pointer-events:none}
+.nx-image-viewer:has(.nx-image-caption:not(:empty)) .nx-image-hint{bottom:calc(58px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:no-preference){.nx-image-close{transition:background .15s ease}.nx-image-close:active{background:rgba(90,90,90,.9)}}
