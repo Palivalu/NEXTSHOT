@@ -174,6 +174,11 @@ async function seedBookRecoveryCase(page,mode){
     assert.equal(await page.locator('#nxAnalysisView').evaluate(el=>el.classList.contains('active')),true,'analysis opens as a navigable destination');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back returns from analysis to previous page');
     await page.waitForFunction(()=>document.querySelector('#homeView')?.classList.contains('active'));
+    await page.locator('#nxMenu').click();
+    await page.locator('#nxStudentDocuments').click();
+    assert.equal(await page.locator('#nxStudentDocumentsView').evaluate(el=>el.classList.contains('active')),true,'student documents opens as a navigable destination');
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back returns from student documents to previous page');
+    await page.waitForFunction(()=>document.querySelector('#homeView')?.classList.contains('active'));
 
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'en','language cycle to English');
