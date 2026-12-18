@@ -684,3 +684,58 @@ Do not start Priority 1 until the physical-device Back/image viewer smoke test p
 5. Do not restart from the source archive. Continue from the existing `development` branch and the completed baseline above.
 
 **Release status:** substantial implementation progress; internal QA baseline built and CI-green; physical-device acceptance and release gates remain open. Not yet a signed public release.
+
+
+---
+
+## 16. Authorship, intellectual property and privacy/legal readiness — 19 December 2026
+
+This section records a source inspection, not a legal certification.
+
+### 16.1 NEXTSHOT identity and legacy identifiers
+
+- The user-facing app title, web manifest name, page title and npm package name are NEXTSHOT.
+- The current Capacitor Android application ID remains `mk.gjuha.filmike`. This is an internal Android package identifier retained deliberately for installation/update continuity; it is not the displayed product name. Changing it would create a separate Android app identity and could prevent existing installations from updating in place.
+- `Gjuha Filmike` remains visible intentionally as the title of the founding reference collection. The old `legacy/` content directory, original source archive, local storage keys and IndexedDB database names are retained for data/content compatibility. They are not claims that NEXTSHOT is still branded as Gjuha Filmike.
+- Old backup format strings remain accepted only for backward-compatible import. New exports use NEXTSHOT names and formats.
+- No ChatGPT/OpenAI branding is present in the inspected current `index.html`, manifest, About page, package metadata or current shell filenames. This is a targeted inspection, not yet a complete binary/string scan of every bundled legacy page and asset.
+
+### 16.2 Authorship and inspiration — essential distinction
+
+The NEXTSHOT platform's own product direction, structure, interface implementation and new project work should be credited to its actual creators. Using familiar interaction conventions or being inspired by general ideas is not, by itself, the same as copying protected source code, artwork, text or branding.
+
+However, the founding `Gjuha Filmike` reference corpus is not represented in the repository as wholly original NEXTSHOT-authored text or imagery. The retained source-credit page explicitly identifies the source book as `Filmsprache von A bis Z`, publisher Schöningh / Westermann, and names its authors and image contributors. The repository also retains the source publisher's cover images, image credits and a legacy open-source licence notice. German-source comparison and editorial corrections do not transfer ownership of the underlying source work or its illustrations.
+
+Therefore:
+- Do not describe every glossary definition, source illustration, cover or inherited interactive component as newly authored by NEXTSHOT.
+- Do not remove attribution or third-party licence notices to make the product appear wholly original.
+- Treat the NEXTSHOT platform implementation, original new material, editorial additions, adapted/translated source material, third-party media and open-source components as separate rights categories.
+- Before public distribution, document the actual permission/licence basis for reproducing the source book's text, cover art and credited images in an app. Attribution alone is not a distribution licence.
+- Keep an asset/content rights register with owner, creator, source, licence/permission, allowed uses, attribution wording and evidence. If permission cannot be established for an item, replace it with original or properly licensed material, or omit it from the public build.
+- Preserve notices for jQuery, jQuery UI, jQuery clueTip, Touch Punch and all other third-party software actually shipped. Generate and review a complete dependency/software bill of materials for the final APK/AAB, including transitive dependencies and their licences.
+
+The North Macedonia Copyright and Related Rights Law treats individual written, software, photographic and audiovisual works as protected subject matter; ideas and methods alone are not protected in the same way as their concrete expression. See WIPO Lex's text of the law, including Articles 12, 16–18 and 21–26: https://www.wipo.int/wipolex/en/text/437390. This is a general legal framework, not a conclusion about any specific asset's ownership or licence.
+
+### 16.3 Privacy and security findings from inspected source
+
+- The inspected app data layer stores user state in browser localStorage and IndexedDB on the device.
+- The inspected `app.js` loads its JSON catalogues using relative local paths; no analytics, Firebase, Supabase, Sentry, OpenAI API or remote user-data endpoint was identified in that file during this targeted review.
+- App data and book/media backups are user-triggered exports and may contain personal notes or project information.
+- The professor/admin mode and PIN are local controls only. They are not secure authentication, encryption, institutional access control or protection suitable for confidential student records.
+- The About page already discloses local storage, backup sensitivity, local professor-mode limitations, third-party rights and the non-accredited status of programme placeholders.
+- The inspected About page is not yet a complete standalone privacy policy: it does not identify the legal data controller/contact, map every data category and purpose, set retention/deletion rules, explain data-subject rights and complaint routes, or describe any third-party SDK/hosting/store processing.
+- No publicly hosted, app-specific privacy-policy URL was verified in this inspection. The current About page alone is not sufficient evidence of Google Play privacy-policy compliance.
+- A complete network/SDK/Android-permission review remains necessary for the final packaged build; the targeted app.js inspection must not be described as a full security audit.
+
+### 16.4 Legal/privacy work still required before public release
+
+- [ ] Establish who is the data controller for each deployment: independent app publisher, faculty/university, or another legal entity; document any processor relationships.
+- [ ] Map all data flows, including Android permissions, device identifiers, diagnostics/crash reporting, embedded media, external links, hosting, Play services and any future sync.
+- [ ] Prepare a complete privacy policy in the app and at a stable public HTTPS URL; identify controller/contact, data categories, purposes/legal bases, recipients/transfers, retention/deletion, user rights and complaint contact.
+- [ ] Complete Google Play Data safety declarations consistently with actual app behaviour, SDKs and the privacy policy. Google Play requires an in-app and public privacy policy even where the app claims not to access personal/sensitive data: https://support.google.com/googleplay/android-developer/answer/9859455 and https://support.google.com/googleplay/android-developer/answer/10787469.
+- [ ] Review the North Macedonia Law on Personal Data Protection (Official Gazette 42/20, amended 294/21) against the actual deployment and controller role; the AZLP lists the law and provides controller guidance: https://azlp.mk/en/pdpa/regulations-and-documents/laws/ and https://azlp.mk/en/controllers/frequently-asked-questions-and-answers/.
+- [ ] If used by a faculty with student records, establish institutional controller/processor responsibilities, lawful basis, access controls, retention, deletion, security and any required agreements before storing grades, assessments or identifiable student work.
+- [ ] Complete the source-text, cover-art, image/video and software licence register; resolve permissions before commercial/public distribution.
+- [ ] Complete final APK/AAB string, metadata, package, permission, network and dependency licence scans.
+
+**Current conclusion:** NEXTSHOT's visible product identity is updated and the inspected local data architecture is privacy-minimising by design, but it is not yet accurate to call the app legally certified, fully privacy-compliant or free of all third-party rights obligations. The correct approach is to assert authorship of the work actually created by the NEXTSHOT team, preserve lawful source credits, and clear every inherited asset and dependency before public release.
