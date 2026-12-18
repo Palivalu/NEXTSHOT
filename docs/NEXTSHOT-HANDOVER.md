@@ -413,3 +413,63 @@ APK artifact: `NEXTSHOT-1.2.2-APK` (debug build), artifact ID `17274055218`, 15,
 ### 12.5 Backlog maintenance
 
 Keep this in this master handover only. When an item is completed, update the relevant existing section and cite the commit/test/device evidence. Do not mark mockups or local prototypes as complete. Do not delete difficult items; defer them with a reason. Preserve legacy sources and identifiers until a tested migration proves they are unnecessary.
+
+
+### 12.6 Additional ideas captured from the independent fourth-team review
+
+These are useful additions to the product backlog. They are not release blockers unless explicitly moved into the v1 acceptance list.
+
+**Near-term student/reference enhancements**
+- **Copy definition with citation:** copy a glossary definition together with its source/reference line, formatted for use in student essays and research notes.
+- **Resume last position:** remember the last opened glossary term, checklist, book chapter and reading position, with a clear “continue” action.
+- **Quiz-to-glossary:** every incorrect quiz response should offer a direct link to the relevant term or explanation.
+- **Screening/focus mode:** larger readable text, reduced distractions, checklist-first controls and a clear way to return to the lesson.
+- **Bilingual search:** search Albanian definitions and English technical terms together without pretending the whole corpus is translated.
+- **Side-by-side term comparison:** compare two related concepts and show their sources and distinctions.
+- **Professor weekly pack export:** let a professor package selected readings, terms, checklists and activities as a compact offline teaching pack. Keep this local/export-based until secure class distribution exists.
+
+**Medium-term optional enhancements**
+- Share a glossary term as a clean image/card, with source attribution and NEXTSHOT branding.
+- Spaced review of bookmarked terms only; no streak pressure, guilt mechanics or manipulative notifications.
+- Optional personal field “I saw this in film …” attached to a term, stored locally unless the user explicitly exports it.
+- Tablet two-pane layout for reading/reference on one side and notes or analysis on the other.
+
+**Explicitly out of scope**
+- Director viewfinder, depth-of-field calculator, sun tracker and similar utility clones; these are separate products, not the core NEXTSHOT learning/reference platform.
+- A social network feed that requires always-online operation.
+- Duolingo-style streak pressure, hearts, guilt loops or dark-pattern notifications.
+- Unsourced/fabricated AI explanations.
+- Unsupported accreditation or ECTS claims.
+
+### 12.7 Corrected immediate sequence after CI #404
+
+The earlier Phase 1–3 grouping above is a broad backlog, not permission to delay device acceptance behind optional UI features. Because CI #404 is now green, the actual next sequence is:
+
+1. **Device smoke first:** install the exact CI #404 APK; check online and airplane-mode journeys for a glossary term, image, checklist, local note and Cinema Feed item.
+2. **Role safety:** verify student mode cannot create/edit/publish/import professor content; verify local professor mode and its limitations.
+3. **Backup safety:** export and import one representative book backup and one app-data backup; confirm existing books/media and other data are preserved as documented.
+4. **Honesty and naming pass:** confirm NEXTSHOT branding, new backup filenames, About/privacy copy, source attribution and no false AI/accreditation/security claims.
+5. **Small UX wins:** copy definition + citation, export notes/bookmarks, resume last position, quiz-to-term links, bilingual search and focus mode.
+6. **Hardening:** large-media/low-memory tests, interrupted import, HTML sanitization, accessibility, safe areas, keyboard/back/orientation and service-worker update behavior.
+7. **Content and academic work:** German–Albanian gap/media map, rights and editorial review, then verified academic programme and analysis content.
+8. **Studio completion:** practical lifecycle, documents, templates and programme/learning links.
+9. **Public/institutional readiness:** privacy policy, Play disclosures, signing/target SDK/store checks, then secure accounts, cohorts, assignments, sync and any explicitly scoped source-grounded AI.
+
+This corrected sequence is authoritative for the next work session. CI #404 is the completed Phase 0; do not spend more time re-solving it unless a later commit breaks the green baseline.
+
+### 12.8 Minimum “it works” acceptance checklist
+
+Do not call the app release-candidate ready until all of these are evidenced:
+
+- [x] CI green on a known SHA (run #404, commit `3baab7d75cde68e09eec3fddedc27887128b0885`).
+- [x] Debug APK built and identity/package assets verified in CI.
+- [ ] Exact APK installs and opens on physical Android hardware.
+- [ ] Online and airplane-mode journey works for a glossary term, required media/image, checklist and local note.
+- [ ] Student is blocked from professor-only write/publish/import actions.
+- [ ] One app-data backup and one books/media backup round-trip without data loss.
+- [x] User-facing app branding is NEXTSHOT; legacy Android application ID is retained for upgrade continuity.
+- [x] About page describes local data and the educational/reference scope honestly.
+- [x] No unsupported accreditation or secure institutional-login claims in the product copy reviewed so far.
+- [ ] Final user-facing copy and store listing pass, including a fresh scan for obsolete ChatGPT branding.
+
+A checked CI item means only the automated CI assertion passed. It does not substitute for physical-device evidence.
