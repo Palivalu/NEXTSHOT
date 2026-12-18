@@ -5,10 +5,10 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'precache-manifest.json'),'utf8'));
 const listed=new Set(manifest);
 const required=new Set(['./2025-course-catalogue-v1.json']);
-for(const match of html.matchAll(/<(?:script|link)\\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/gi)){
+for(const match of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/gi)){
   const url=match[1];
-  if(/^(?:[a-z]+:|\\/\\/|#|data:)/i.test(url)) continue;
-  required.add(url.startsWith('./')?url:'./'+url.replace(/^\\.\\//,''));
+  if(/^(?:[a-z]+:|\/\/|#|data:)/i.test(url)) continue;
+  required.add(url.startsWith('./')?url:'./'+url.replace(/^\.\//,''));
 }
 const missing=[...required].filter(x=>!listed.has(x));
 const absent=manifest.filter(x=>x.startsWith('./')&&!fs.existsSync(path.join(root,x.slice(2))));
