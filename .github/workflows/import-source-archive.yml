@@ -96,7 +96,7 @@ jobs:
           node scripts/apply-book-media-enhancements.js "$WEB"
           node scripts/test-book-media-enhancements.js
           node --check "$WEB/app.js"
-          node --check "$WEB/chatgpt-shell.js"
+          node --check "$WEB/workspace-shell.js"
 
           node scripts/validate-media-paths.js "$WEB"
           node scripts/audit-content-media.js "$WEB"
@@ -231,7 +231,7 @@ jobs:
           APK=android/app/build/outputs/apk/debug/app-debug.apk
           test -s "$APK"
           unzip -t "$APK" >/dev/null
-          for asset in app.js chatgpt-shell.js app.css chatgpt-shell.css; do
+          for asset in app.js workspace-shell.js app.css workspace-shell.css; do
             cmp -s <(unzip -p "$APK" "assets/public/$asset") "www/$asset" || {
               echo "APK does not contain the tested $asset"
               exit 1
