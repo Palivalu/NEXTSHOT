@@ -274,3 +274,142 @@ Preservation decisions:
 - No claims of full EN/MK learning-content translation, institutional login, secure authentication, accreditation or generative AI were added.
 
 **Verification status after this pass:** changes are committed on `development`; the next CI run must validate the renamed assets, package metadata, manifest and existing UI/build suite. A green CI run is still not physical-device airplane-mode acceptance. Backup format compatibility is implemented in the import validators but needs the existing automated test suite and a real-data round-trip on Android before it is marked fully accepted.
+
+
+---
+
+## 12. Master backlog and execution order — 18 December 2026
+
+This section supersedes earlier work-order/status statements in Sections 5–7 where they conflict. It is the single list for future work. Proposed features remain proposed until implemented and tested.
+
+### 12.1 Latest verified checkpoint
+
+**CI #404: SUCCESS** — https://github.com/Palivalu/NEXTSHOT/actions/runs/50402315171  
+Commit: `3baab7d75cde68e09eec3fddedc27887128b0885`.
+
+Passed: source archive integrity, migration, content/offline-media validation, web build, Playwright UI tests, Capacitor sync and Android identity, book-backup migration test, APK build, APK identity/package checks, artifact upload.
+
+APK artifact: `NEXTSHOT-1.2.2-APK` (debug build), artifact ID `17274055218`, 15,287,823 bytes, SHA-256 `5aed6734bdeb763715ad9915f4d56df435a0ea240c85c4c51cbe33d00dbbad93`. Download from the Actions run above. GitHub expiry: 17 January 2027.
+
+**Important:** this is a CI-built debug APK, not a signed production release. Automated success is not proof of physical-device operation or airplane-mode acceptance. Next gate: install this exact APK on real Android hardware.
+
+### 12.2 Future feature register
+
+**Learning / student**
+- Continue/resume the last lesson, chapter, analysis or activity.
+- Personal learning history and progress evidence.
+- Quiz feedback that sends an incorrect answer to its explanation and source page.
+- Explainable next-step recommendations based on prerequisites and learning gaps.
+- Distraction-reduced reading/screening focus mode.
+- Export personal notes, bookmarks and saved references.
+- Student plus actions: note, bookmark, ask teacher, activity or project idea; keep the menu small and useful.
+- Optional screening/reflection journal linked to a film and analysis task.
+
+**Books / reference / search**
+- Better navigation and continuity across volumes, chapters and content blocks.
+- Cross-links between glossary, books, checklists, examples, lessons and exercises.
+- Search Albanian and English together, including technical terms and synonyms.
+- Complete SQ/EN/MK interface strings; eliminate mixed-language screens after language switching.
+- Keep Albanian as the canonical learning corpus until reviewed translations exist.
+- Versioned editorial/translation workflow with source attribution and reviewer status.
+- Keep authored book content distinct from editorial notes, sample graphs and official curricula.
+
+**Film and theatre analysis**
+- Film Analysis workflow: film/source, viewing notes, sequence/shot observations, formal analysis, interpretation, evidence, draft, submission and feedback.
+- Separate Theatre Analysis workflow: performance context, staging, space, mise-en-scène, acting, dramaturgy, sound/light, observation and critical response.
+- Templates, rubrics, source links and teacher feedback.
+- Separate teacher-only assessment notes from student-visible feedback. Do not turn either workspace into a generic essay editor.
+
+**Studio / production**
+- Full project lifecycle: development, pre-production, production, post-production and delivery.
+- Practical documents: screenplay, treatment, shot list, storyboard references, call sheets, production and post-production notes.
+- Link projects to lessons, books, analysis, programme outcomes and assessment evidence.
+- Templates for directing, theatre, screenwriting, cinematography, editing, acting, sound and production.
+- Project attachments and robust offline backup after storage/quota tests.
+- Preserve existing JSON import/export, adding version migration and conflict handling before expanding it.
+
+**Cinema Feed / conversation**
+- Curated source-grounded feed: concepts, reading prompts, screenings, course notices and permitted student work; not an unmoderated social feed.
+- Conversation answers link back to the exact source/book/page/activity.
+- Clearly distinguish current local retrieval from any future generative AI.
+- Keep top navigation and role-aware bottom plus actions; remove duplicate navigation that confuses users.
+
+**Academic / faculty**
+- Complete all seven programme spaces from current approved faculty documents.
+- Keep Film Analysis and Theatre Analysis separate.
+- Build syllabi, outcomes, ECTS, methods, assessments, practice and literature from approved sources only.
+- Distinguish faculty-only material from student-visible material.
+- Add accreditation evidence/comparison only with verified sources and permissions.
+
+**Institutional / future AI**
+- Secure accounts, server-side roles, faculty/course/cohort/enrollment management.
+- Teacher publishing, assignments, submissions, assessment, feedback and audit trail.
+- Cross-device sync, conflict resolution, retention and recovery.
+- Future AI assistant grounded in approved NEXTSHOT material, with citations, source permissions, uncertainty handling and teacher controls. Current local retrieval is not a generative AI tutor.
+
+### 12.3 Ordered work plan — easiest to hardest
+
+**Phase 1 — quick cleanup**
+1. Verify latest development HEAD and preserve CI #404 as the green baseline.
+2. Audit visible branding and remove leftover user-facing legacy/ChatGPT wording; preserve compatibility paths, IDs and storage keys.
+3. Search live code for stale names such as `chatgpt-shell`, `learning-graph-demo` and old backup labels; fix live references, not historical records.
+4. Audit professor-only mutation guards for book/chapter/block edits, publishing, imports and backup actions; add tests proving student mode cannot perform them.
+5. Remove duplicate/confusing navigation and test every menu/plus destination.
+6. Correct copy that could imply secure login, complete translation, accreditation or generative AI when not true.
+
+**Phase 2 — small features**
+7. Export notes, bookmarks and saved references.
+8. Improve resume/continue-learning.
+9. Add source-linked wrong-answer explanations.
+10. Improve SQ/EN search and synonyms; test language switching.
+11. Add reading/screening focus mode.
+12. Improve Cinema Feed context and source return links.
+13. Complete SQ/EN/MK UI string coverage.
+
+**Phase 3 — reliability and offline**
+14. Install the exact CI #404 APK on physical Android hardware.
+15. Test fresh-install and cached airplane mode for books, glossary, images and local workflows.
+16. Test Android back, keyboard, safe areas, orientation, text scaling, accessibility and touch targets.
+17. Test low storage, large media, interrupted imports and recovery after forced app termination.
+18. Prove real-data app backup and separate book/media backup round-trips without cross-deleting data.
+19. Check large media import for base64 memory spikes and OOM risk.
+20. Audit every user/imported HTML rendering boundary for sanitization; test script, event-handler and unsafe URL payloads.
+21. Verify service-worker update, cache invalidation and precache behavior on device.
+
+**Phase 4 — corpus and academic**
+22. Complete German↔Albanian page and illustration mapping.
+23. Complete media rights/credits review; do not package German-only or third-party media without redistribution permission.
+24. Finish human editorial review of flagged Albanian entries.
+25. Revalidate corpus counts, links and packaged media.
+26. Complete Film Analysis and Theatre Analysis teaching/assessment workflows.
+27. Populate seven programmes from current approved faculty sources; verify ECTS/accreditation before publication.
+28. Finish Book I editorially and develop later volumes as authored/reviewed content, not empty placeholders.
+
+**Phase 5 — Studio**
+29. Complete practical Studio lifecycle and templates.
+30. Link projects, analysis, lessons, evidence and programme outcomes.
+31. Add attachments and extended offline project backup after storage/migration tests.
+
+**Phase 6 — legal and production**
+32. Prepare rights/provenance memo for the legacy corpus and third-party works/illustrations, including Filmsprache / Close-Up / AMMMa references; classify redistribution, citation-only and excluded material.
+33. Publish an accurate Privacy Policy and complete Android Play Data safety disclosures based on actual data flows.
+34. Review local data, exports, logs, analytics, permissions and future cloud services for privacy/security.
+35. Verify Android target SDK, Play requirements and dependency advisories at release time.
+36. Create signed production build, test upgrade path, release notes, screenshots and truthful store listing.
+
+**Phase 7 — institutional future**
+37. Design secure identity, institutional roles, classes, cohorts and enrollment.
+38. Implement server-side publishing, assignments, submissions, assessment, feedback and audit trails.
+39. Implement permission-aware sync, conflict resolution, retention and disaster recovery.
+40. Introduce source-grounded generative AI only after source permissions, privacy, citations and teacher/student boundaries are enforced.
+
+### 12.4 Release gates
+
+- **A — automated build:** CI, content/media validators, browser UI suite, Android identity and packaged assets. **PASSED — run #404.**
+- **B — device acceptance:** exact APK installed; navigation, roles, backup, storage, Android behavior and airplane mode tested. **OPEN.**
+- **C — content/academic/legal:** corpus, rights, programme sources, privacy and public disclosures verified. **OPEN.**
+- **D — production:** signed build, upgrade test, target SDK/store compliance and final QA. **OPEN.**
+
+### 12.5 Backlog maintenance
+
+Keep this in this master handover only. When an item is completed, update the relevant existing section and cite the commit/test/device evidence. Do not mark mockups or local prototypes as complete. Do not delete difficult items; defer them with a reason. Preserve legacy sources and identifiers until a tested migration proves they are unnecessary.
