@@ -254,3 +254,23 @@ Four external AI teams were asked to review the project. Teams A–C had limited
 - Do the work, run the relevant tests once, report the result and the next concrete task. Avoid repeated unnecessary test/build cycles.
 
 **Starting point:** NEXTSHOT is an advanced working product under development, not a blank rebuild. Offline completeness and UI regression are wired into development CI; Studio now has a guarded JSON import/export path. The latest UI run remains unverified. Continue with backup/recovery and real-device acceptance, then complete the academic/content and Studio workflows.
+
+
+## 11. Product consolidation pass — 18 December 2026
+
+The fourth-team product-quality recommendations were reviewed and the low-risk, high-value changes below were applied on `development`:
+
+- Renamed the active conversation/navigation assets from `chatgpt-shell.js/.css` to `workspace-shell.js/.css`; updated the HTML references and offline manifest, then removed the old files. The app no longer carries ChatGPT branding in active shell filenames.
+- Changed the npm package identity from `gjuha-filmike` to `nextshot`. The Android application ID remains `mk.gjuha.filmike` deliberately, to preserve upgrade compatibility; do not change it without a migration plan.
+- Changed app-data backup exports to `nextshot-app-backup-YYYY-MM-DD.json` and book backup exports to `nextshot-books-backup-YYYY-MM-DD.json`. Import validators accept both the new NEXTSHOT format identifiers and the legacy Gjuha Filmike identifiers.
+- Renamed the packaged learning graph example to `learning-graph-sample.json`; updated the app loader and offline manifest. It is explicitly a sample, not a complete curriculum.
+- Added `about-nextshot.html` and routed About to it. It describes content provenance/third-party rights, local data handling, local professor-mode limitations and the distinction between programme guides and accredited curricula.
+- The role badge now says `PROFESOR · LOKAL`; the account description explicitly says the mode applies only on this device.
+
+Preservation decisions:
+- The original `app/Gjuha-Filmike-Final/` path, `www/legacy/` corpus, original source archive, LocalStorage key `gjuha-filmike-v1`, and IndexedDB name `gjuha-filmike-assets-v1` remain unchanged. These are compatibility/source boundaries, not user-facing brand names.
+- The German source ZIP remains a comparison source, not an asset bundle to ship. No German-only images were imported without documented redistribution rights.
+- Empty Cordova compatibility files are not removed in this pass: their runtime/build relevance must be proven first.
+- No claims of full EN/MK learning-content translation, institutional login, secure authentication, accreditation or generative AI were added.
+
+**Verification status after this pass:** changes are committed on `development`; the next CI run must validate the renamed assets, package metadata, manifest and existing UI/build suite. A green CI run is still not physical-device airplane-mode acceptance. Backup format compatibility is implemented in the import validators but needs the existing automated test suite and a real-data round-trip on Android before it is marked fully accepted.
