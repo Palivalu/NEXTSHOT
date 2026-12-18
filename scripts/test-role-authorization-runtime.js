@@ -33,8 +33,11 @@ for(const token of [
  "if(!requireAdmin('editcustom'))return;"
 ])assert.ok(app.includes(token),'missing delegated-handler guard: '+token);
 // The student-owned personal paths remain available and are not routed through requireAdmin.
-const personal=segment('function toggleBookmark(', 'function addNote(');
-assert.ok(personal.includes('saved.bookmarks'),'bookmark flow unexpectedly changed');
-const notes=segment('function addNote(', 'function stepItem(');
-assert.ok(notes.includes('saved.notes'),'personal note flow unexpectedly changed');
+const noteStart=app.indexOf('function addNote()'),bookmarkStart=app.indexOf('function toggleBookmark()');
+assert.ok(noteStart>=0&&bookmarkStart>noteStart,'personal note/bookmark handlers missing');
+const notes=app.slice(noteStart,bookmarkStart);
+assert.ok(notes.includes('saved.notes')&&!notes.includes('requireAdmin'),'personal note flow unexpectedly guarded or changed');
+const bookmarkEnd=app.indexOf('\\nfunction ',bookmarkStart+1);
+const bookmarks=app.slice(bookmarkStart,bookmarkEnd>bookmarkStart?bookmarkEnd:app.length);
+assert.ok(bookmarks.includes('saved.bookmarks')&&!bookmarks.includes('requireAdmin'),'bookmark flow unexpectedly guarded or changed');
 console.log('ROLE AUTHORIZATION SOURCE CONTRACT PASSED. This is a source-level regression test, not a browser/device authentication test.');
