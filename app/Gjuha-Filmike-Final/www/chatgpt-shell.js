@@ -84,6 +84,7 @@
     const item={id:activeConversationId,title:String(first?.text||'Bisedë e re').slice(0,72),items:historyItems,updatedAt:new Date().toISOString()};
     conversations=[item,...conversations.filter(x=>x.id!==item.id)].sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||'')).slice(0,40);
     try{localStorage.setItem('nextshot-conversations-v1',JSON.stringify(conversations));localStorage.setItem('nextshot-active-conversation-v1',activeConversationId);}catch{}
+    window.dispatchEvent(new CustomEvent('nextshot:conversation-persisted',{detail:{id:activeConversationId}}));
     renderRecentChats();
   };
   const renderRecentChats=(query='')=>{
