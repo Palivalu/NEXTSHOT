@@ -118,7 +118,7 @@ async function seedBookRecoveryCase(page,mode){
     await page.locator('#nxMore').click();
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back closes overflow menu');
     assert.doesNotMatch(await page.locator('.nx-more-menu').getAttribute('class'),/open/,'Back closes overflow menu without leaving the page');
-    await page.locator('#nxFeedCards img').first().click();
+    await page.locator('#nxFeedCards .nx-feed-card.has-source-media .nx-scene-composition').first().click();
     assert.equal(await page.locator('.nx-image-viewer').isVisible(),true,'tapping a real Cinema Feed image opens the viewer');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back closes a tapped feed image');
 
