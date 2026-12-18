@@ -64,7 +64,7 @@
    const lang=localStorage.getItem('nextshot-interface-language')||'sq',copy={sq:{label:'Shikuesi i fotografisë',close:'Mbyll fotografinë',hint:'Pinch për zmadhim · Double-tap 2× · Rrëshqit poshtë për mbyllje'},en:{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap 2× · Swipe down to close'},mk:{label:'Прегледувач на слики',close:'Затвори ја сликата',hint:'Стисни за зумирање · Двоен допир 2× · Повлечи надолу за затворање'}}[lang]||{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap for 2×'};
    viewer.setAttribute('aria-label',copy.label);viewer.querySelector('.nx-image-close').setAttribute('aria-label',copy.close);viewer.querySelector('.nx-image-hint').textContent=copy.hint;
    const src=String(detail.src);if(!/^(https?:|blob:|data:image\/)/i.test(src))return;
-   imageTrigger=detail.trigger||null;viewerImg.alt=detail.alt||'Ilustrim NEXTSHOT';viewerImg.src=src;
+   imageTrigger=detail.trigger||null;touchStart=null;lastTapAt=0;lastTapPoint=null;viewerImg.alt=detail.alt||'Ilustrim NEXTSHOT';viewerImg.src=src;
    caption.textContent=[detail.caption,detail.credit].filter(Boolean).join(' · ');
    viewer.hidden=false;document.body.classList.add('nx-image-viewer-open');resetImage();
    viewer.querySelector('.nx-image-close').focus();
