@@ -19,7 +19,7 @@
 
   $('#nxDrawerSearch').addEventListener('click',()=>{close();openReferenceSearch();});
   $('#nxMore').setAttribute('aria-expanded','false');$('#nxMore').addEventListener('click',()=>{const opened=menu.classList.toggle('open');$('#nxMore').setAttribute('aria-expanded',String(opened));});
-  document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();closePlus();menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');}});
+  document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.nextshotHandleBack?.())e.preventDefault();});
   const isAdmin=()=>/^(?:ADMIN|PROFESOR\s*·\s*LOKAL)$/.test(document.querySelector('#roleBadge')?.textContent.trim()||'');
   const closePlus=()=>{plusMenu.classList.remove('open');plusScrim.classList.remove('open');$('#nxAdd').setAttribute('aria-expanded','false');};
   // One predictable Android Back contract: transient UI first, then page history, then background.
@@ -101,8 +101,8 @@
    const img=e.target.closest('img');if(!img||img.closest('.nx-image-viewer')||img.closest('[data-no-zoom]')||img.closest('button,a[download]'))return;
    const figure=img.closest('figure'),cap=figure?.querySelector('figcaption')?.textContent?.trim()||img.getAttribute('data-caption')||'';
    const credit=figure?.querySelector('.image-credit,.media-credit')?.textContent?.trim()||img.getAttribute('data-credit')||'';
-   e.preventDefault();openImageViewer({src:img.currentSrc||img.src,alt:img.alt,caption:cap,credit});
-  });
+   e.preventDefault();e.stopPropagation();openImageViewer({src:img.currentSrc||img.src,alt:img.alt,caption:cap,credit});
+  },true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.hidden){e.preventDefault();closeViewer();}});
   const openReferenceSearch=()=>{if(typeof showView==='function')showView('glossary');const input=$('#glossarySearch');if(input){input.placeholder=({sq:'Kërko term…',en:'Search a term…',mk:'Пребарај поим…'})[localStorage.getItem('nextshot-interface-language')||'sq'];input.focus();}};
   const plusCopy={
