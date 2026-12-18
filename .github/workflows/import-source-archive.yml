@@ -191,10 +191,10 @@ jobs:
           const fs = require('node:fs');
           const gradle = 'android/app/build.gradle';
           let source = fs.readFileSync(gradle, 'utf8');
-          if (!/applicationId\\s+['"]mk\\.gjuha\\.filmike['"]/.test(source)) throw new Error('Android applicationId changed; refusing to produce a non-upgradeable APK.');
-          if (!/versionCode\\s*(?:=\\s*)?\\d+/.test(source) || !/versionName\\s*(?:=\\s*)?['"][^'"]+['"]/.test(source)) throw new Error('Could not locate Android versionCode/versionName in generated Gradle config.');
-          source = source.replace(/versionCode\\s*(?:=\\s*)?\\d+/, 'versionCode 4');
-          source = source.replace(/versionName\\s*(?:=\\s*)?['"][^'"]+['"]/, "versionName '1.2.2'");
+          if (!/applicationId\s+['"]mk\.gjuha\.filmike['"]/.test(source)) throw new Error('Android applicationId changed; refusing to produce a non-upgradeable APK.');
+          if (!/versionCode\s*(?:=\s*)?\\d+/.test(source) || !/versionName\s*(?:=\s*)?['"][^'"]+['"]/.test(source)) throw new Error('Could not locate Android versionCode/versionName in generated Gradle config.');
+          source = source.replace(/versionCode\s*(?:=\s*)?\\d+/, 'versionCode 4');
+          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.2'");
           fs.writeFileSync(gradle, source);
           console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 4; versionName 1.2.2');
           NODE
