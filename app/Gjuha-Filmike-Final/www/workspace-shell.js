@@ -59,6 +59,8 @@
   const resetImage=()=>{imageScale=1;imageX=0;imageY=0;applyImageTransform();};
   const openImageViewer=detail=>{
    if(!detail?.src)return;
+   const lang=localStorage.getItem('nextshot-interface-language')||'sq',copy={sq:{label:'Shikuesi i fotografisë',close:'Mbyll fotografinë',hint:'Pinch për të zmadhuar · Double-tap për 2×'},en:{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap for 2×'},mk:{label:'Прегледувач на слики',close:'Затвори ја сликата',hint:'Стисни за зумирање · Двоен допир за 2×'}}[lang]||{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap for 2×'};
+   viewer.setAttribute('aria-label',copy.label);viewer.querySelector('.nx-image-close').setAttribute('aria-label',copy.close);viewer.querySelector('.nx-image-hint').textContent=copy.hint;
    const src=String(detail.src);if(!/^(https?:|blob:|data:image\/)/i.test(src))return;
    viewerImg.alt=detail.alt||'Ilustrim NEXTSHOT';viewerImg.src=src;
    caption.textContent=[detail.caption,detail.credit].filter(Boolean).join(' · ');
