@@ -132,7 +132,7 @@ Statuses used below:
 - **LOCAL FOUNDATION:** Q&A drafts require a source before publication.
 - **LOCAL FOUNDATION:** student notes, saved material, continue-learning and document entry points exist.
 - **IN SOURCE:** Studio project workspace and project creation/list/search foundations exist.
-- **PARTIAL:** complete Studio edit/delete/persistence/export and offline behavior still need end-to-end verification.
+- **IN SOURCE:** Studio create/edit/delete and versioned JSON export are implemented; the Playwright suite now covers edit, delete and export. Offline persistence and the automated result remain pending.
 - **OPEN:** connect Studio projects to programme competencies, book sources, learning activities and production documentation.
 
 ### F. Build and platform
@@ -157,7 +157,7 @@ Single continuity document: this file.
 - **Development APK:** debug APK, version 1.2.2 / versionCode 4, artifact `NEXTSHOT-1.2.2-APK`, 15,283,411 bytes. This is not a signed production release and CI does not prove physical-device behavior.
 - **Development offline correction:** the manifest now contains 1,500 entries, including `chatgpt-shell.js`, `chatgpt-shell.css`, `cinema-feed.js` and `2025-course-catalogue-v1.json`. The development workflow now invokes `scripts/validate-precache-completeness.js`. CI execution is pending.
 - **Release branch correction:** its manifest contains 1,500 entries and includes those four files; its workflow runs `scripts/validate-precache-completeness.js`. This passed in run `50204104689`.
-- **UI regression integration:** `scripts/test-nextshot-ui.js` is now part of development CI via `npm run test:ui`, with Chromium installed in the workflow. CI execution is pending.
+- **UI regression integration:** `scripts/test-nextshot-ui.js` is now part of development CI via `npm run test:ui`, with Chromium installed in the workflow. Coverage includes Studio project edit/delete/JSON export. CI execution is pending.
 - The last development commit updated only this handover. Its Actions run was still in progress when checked; check its result before relying on it.
 
 ## 6. What is not complete — honest boundaries
@@ -171,7 +171,7 @@ These are real remaining requirements, not reasons to rebuild what already works
 5. **Content parity:** complete the German-to-Albanian omission/illustration map and confirm all media rights/credits. Re-count media against the exact packaged build.
 6. **Academic content:** populate programme spaces from official faculty documents; keep faculty-only and student-visible content distinct.
 7. **Books:** finish Book I editorial review; author Book II and later volumes as real reviewed content, not empty catalogue entries.
-8. **Studio and analysis:** complete edit/delete/export/offline persistence and connect workspaces to source material, activities and programme competencies.
+8. **Studio and analysis:** create/edit/delete and JSON export are implemented. Remaining work is offline persistence acceptance and deeper links to source material, activities and programme competencies.
 9. **Multilingual support:** finish SQ/EN/MK interface coverage; translate learning content only through reviewed content packs.
 10. **Institutional platform:** secure server-side accounts/roles, classes, enrollment, assignments, submissions, assessment, audit trails and cross-device sync.
 11. **AI:** current retrieval is local/source-indexed, not a generative AI tutor. Any future AI must be source-grounded, cite its material and respect teacher/student permissions.
