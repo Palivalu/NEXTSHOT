@@ -101,9 +101,14 @@ async function seedBookRecoveryCase(page,mode){
     await page.locator('#nxAdd').click();
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back consumes the student plus sheet');
     assert.doesNotMatch(await page.locator('.nx-plus-menu').getAttribute('class'),/open/,'Back closes plus sheet');
-    await page.evaluate(()=>window.modal('Back test','<p>temporary dialog</p>',''));
-    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back consumes an open modal');
-    assert.equal(await page.locator('#modalRoot').isHidden(),true,'Back closes modal without leaving the page');
+    await page.evaluate(()=>window.modal('Back test','<input id="dirtyBackTest" value="before">',''));
+    await page.locator('#dirtyBackTest').fill('changed');
+    page.once('dialog',dialog=>dialog.dismiss());
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back consumes modal dismissal request');
+    assert.equal(await page.locator('#modalRoot').isVisible(),true,'Back preserves unsaved modal edits when discard is cancelled');
+    page.once('dialog',dialog=>dialog.accept());
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back closes modal after discard is confirmed');
+    assert.equal(await page.locator('#modalRoot').isHidden(),true,'confirmed Back closes modal without leaving the page');
     await page.locator('#nxFeedCards .nx-feed-card [data-action="learn"]').first().click();
     assert.equal(await page.locator('.nx-feed-sheet').count(),1,'student action opens Cinema Feed sheet');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back dismisses Cinema Feed sheet');
