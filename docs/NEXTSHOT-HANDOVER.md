@@ -739,3 +739,31 @@ The North Macedonia Copyright and Related Rights Law treats individual written, 
 - [ ] Complete final APK/AAB string, metadata, package, permission, network and dependency licence scans.
 
 **Current conclusion:** NEXTSHOT's visible product identity is updated and the inspected local data architecture is privacy-minimising by design, but it is not yet accurate to call the app legally certified, fully privacy-compliant or free of all third-party rights obligations. The correct approach is to assert authorship of the work actually created by the NEXTSHOT team, preserve lawful source credits, and clear every inherited asset and dependency before public release.
+
+
+---
+
+## 17. Product identity and privacy implementation — 19 December 2026
+
+A dedicated implementation branch legal/product-identity-privacy-v1 was created from development.
+
+### Product identity
+- Reframed the legacy application README as NEXTSHOT product documentation.
+- Explicitly describes NEXTSHOT's original product direction, information architecture, interface/workflows and new software work without claiming inherited third-party material as original.
+- Preserves the founding “Gjuha Filmike” collection as a source collection and retains author, publisher, image-credit and open-source license notices.
+- Expanded the in-app About page to explain the product/source distinction and link to a separate privacy policy.
+
+### Privacy notice
+- Added www/privacy-policy.html as a standalone Albanian-language policy page and included it in the offline precache manifest.
+- Covers controller identity, categories and purposes, local storage, legal basis, recipients/transfers, retention/deletion, data-subject rights, security, minors/education and change/contact procedures.
+- Grounded the legal framework in North Macedonia's Law on Personal Data Protection (Official Gazette 42/2020 and amendments) and AZLP's official guidance on information rights and legal basis.
+- The policy deliberately marks controller name, address and privacy contact as mandatory pre-publication fields. They must not be guessed. It also states the current local-only design and the limits of the code review.
+
+### Important release gates
+1. Confirm the real data controller for the intended distribution (individual operator, faculty, university or another legal entity) and provide its official address/contact.
+2. Complete the full app/APK review: Android permissions, all bundled/transitive SDKs, hosting/store processing, external links, analytics/diagnostics and any network calls outside the inspected core JavaScript.
+3. Verify data flows and retention on the actual release build; then complete the Google Play Data Safety form and publish the policy at a stable public HTTPS URL.
+4. If used institutionally or with minors, approve controller/processor roles, lawful basis, notices, access controls, retention/deletion and any required agreements before entering student records.
+5. Keep all third-party source and software notices; complete the content/media rights register before redistributing uncleared source material.
+
+**Status:** product identity and a separate privacy-policy implementation have been drafted. This is not a declaration of legal certification or final privacy compliance. The branch is not merged to development pending review and the missing controller details.
