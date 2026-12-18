@@ -91,7 +91,7 @@ async function seedBookRecoveryCase(page,mode){
     await page.locator('#nxMenu').click();
     assert.equal(await page.locator('#nxDrawerBrandName').innerText(),'PLANI TJETËR','Albanian in-app drawer name');
     assert.equal(await page.locator('.nx-top-title').innerText(),'NEXTSHOT','fixed app name remains unchanged');
-    await page.locator('.nx-drawer-scrim').click({position:{x:380,y:420}});
+    await page.locator('#nxMenu').click();
     assert.equal(await page.locator('#nxViewTitle').count(),1,'active page title target exists');
 
     await page.locator('#nxLanguageToggle').click();
@@ -105,12 +105,12 @@ async function seedBookRecoveryCase(page,mode){
     assert.equal(await page.locator('.nx-drawer-brand span').innerText(),'СЛЕДЕН КАДАР','Macedonian in-app drawer name');
     await page.locator('#nxMenu').click();
     assert.equal(await page.locator('#nxDrawerBrandName').innerText(),'СЛЕДЕН КАДАР','Macedonian in-app drawer name');
-    await page.locator('.nx-drawer-scrim').click();
+    await page.locator('#nxMenu').click();
     await page.locator('#nxLanguageToggle').click();
     await page.locator('#nxLanguageToggle').click();
     await page.locator('#nxMenu').click();
     assert.equal(await page.locator('#nxDrawerBrandName').innerText(),'NEXT SHOT','English in-app drawer name');
-    await page.locator('.nx-drawer-scrim').click();
+    await page.locator('#nxMenu').click();
     await page.locator('#nxLanguageToggle').click();
     assert.match(await page.locator('#homeView .nextshot-hero h1').innerText(),/Знаење/);
     await page.locator('#nxLanguageToggle').click();
@@ -159,7 +159,7 @@ async function seedBookRecoveryCase(page,mode){
     await page.locator('#nxClearHistory').click();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]').length),0,'clear history removes saved conversations');
     assert.equal(await page.locator('#nxRecentChats [data-chat-id]').count(),0,'clear history empties the drawer');
-    await page.locator('.nx-drawer-scrim').click();
+    await page.locator('#nxMenu').click();
 
     await goDrawer('glossary');
     assert.match(await page.locator('#glossaryView').getAttribute('class'),/active/,'glossary drawer navigation');
