@@ -19,7 +19,7 @@
 
   $('#nxDrawerSearch').addEventListener('click',()=>{close();openReferenceSearch();});
   $('#nxMore').setAttribute('aria-expanded','false');$('#nxMore').addEventListener('click',()=>{const opened=menu.classList.toggle('open');$('#nxMore').setAttribute('aria-expanded',String(opened));});
-  document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.nextshotHandleBack?.())e.preventDefault();});
+  document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const image=$('.nx-image-viewer'),modalRoot=$('#modalRoot'),hasOverlay=(image&&!image.hidden)||(modalRoot&&!modalRoot.hidden)||document.querySelector('.nx-feed-sheet')||plusMenu.classList.contains('open')||document.body.classList.contains('nx-drawer-open')||menu.classList.contains('open');if(hasOverlay&&window.nextshotHandleBack?.())e.preventDefault();});
   const isAdmin=()=>/^(?:ADMIN|PROFESOR\s*·\s*LOKAL)$/.test(document.querySelector('#roleBadge')?.textContent.trim()||'');
   const closePlus=()=>{plusMenu.classList.remove('open');plusScrim.classList.remove('open');$('#nxAdd').setAttribute('aria-expanded','false');};
   // One predictable Android Back contract: transient UI first, then page history, then background.
