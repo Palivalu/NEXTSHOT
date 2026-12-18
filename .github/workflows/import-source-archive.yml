@@ -100,6 +100,7 @@ jobs:
 
           node scripts/validate-media-paths.js "$WEB"
           node scripts/audit-content-media.js "$WEB"
+          node scripts/validate-precache-completeness.js "$WEB"
           node scripts/validate-content-schema.js
           node scripts/test-local-book-migration.js "$WEB"
           node scripts/validate-source-completions.js "$WEB"
