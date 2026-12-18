@@ -32,8 +32,7 @@
    if(plusMenu.classList.contains('open')){closePlus();return true;}
    if(document.body.classList.contains('nx-drawer-open')){close();return true;}
    if(menu.classList.contains('open')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');return true;}
-   const activeElement=document.activeElement;
-   if(activeElement&&activeElement!==document.body&&(/^(INPUT|TEXTAREA|SELECT)$/.test(activeElement.tagName)||activeElement.isContentEditable)){activeElement.blur();return true;}
+   // Android's input method owns keyboard dismissal; do not consume the next Back just because an input retains focus.
    const state=window.history.state,activeView=document.querySelector('.view.active'),activeName=activeView?.id?.replace(/View$/,'').replace(/^nx/,'').replace(/^./,c=>c.toLowerCase())||'home',current=state?.view||activeName;
    if(current!=='home'){
     if(window.history.length>1&&!backPending){backPending=true;window.history.back();setTimeout(()=>{backPending=false;},700);return true;}
