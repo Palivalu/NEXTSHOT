@@ -338,14 +338,11 @@ async function recoverPendingBookImport(){
  try{
   if(journal.version!==1||!Array.isArray(journal.stagingIds)||!Array.isArray(journal.assetIds)||typeof journal.serialized!=='string')throw new Error('Import journal is invalid.');
   db=await bookAssetDb();
-  const tx=db.transaction('assets','readwrite'),store=tx.objectStore('assets');
-  const staged=await Promise.all(journal.stagingIds.map(id=>new Promise((resolve,reject)=>{const req=store.get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);})));
-  if(staged.some(x=>!x))throw new Error('Staged media is incomplete.');
-  staged.forEach((asset,i)=>store.put(asset,journal.assetIds[i]));
-  journal.stagingIds.forEach(id=>store.delete(id));
+  const tx=db.transaction('assets','readwrite'),store=tx.objectStore('assets');let missing=false;
+  journal.stagingIds.forEach((id,i)=>{const req=store.get(id);req.onsuccess=()=>{if(!req.result){missing=true;try{tx.abort();}catch{}return;}store.put(req.result,journal.assetIds[i]);};req.onerror=()=>{missing=true;try{tx.abort();}catch{}};store.delete(id);});
   const imported=new Set(journal.assetIds);
   (journal.previousAssetIds||[]).forEach(id=>{if(!imported.has(id))store.delete(id);});
-  await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Recovery transaction aborted.'));});
+  await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Recovery transaction failed.'));tx.onabort=()=>reject(tx.error||new Error(missing?'Staged media is incomplete.':'Recovery transaction aborted.'));});
   const next=JSON.parse(journal.serialized);saved=next;localStorage.setItem(STORE,journal.serialized);persist();localStorage.removeItem(key);
  }catch(err){
   console.error('Pending book import recovery failed',err);
