@@ -110,8 +110,34 @@ async function seedBookRecoveryCase(page,mode){
     assert.equal(await page.locator('.nx-feed-sheet').count(),0,'Cinema Feed sheet closes without navigating away');
     await page.evaluate(()=>window.dispatchEvent(new CustomEvent('nextshot:open-image',{detail:{src:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22100%22%3E%3Crect width=%22200%22 height=%22100%22 fill=%22%23ddd%22/%3E%3C/svg%3E',alt:'Test diagram',caption:'Test caption'}})));
     assert.equal(await page.locator('.nx-image-viewer').isVisible(),true,'image event opens full-screen viewer');
+    await page.waitForFunction(()=>document.querySelector('.nx-image-viewer img')?.naturalWidth>0);
+    const gestures=await page.evaluate(()=>{
+      const stage=document.querySelector('.nx-image-stage'),img=document.querySelector('.nx-image-viewer img');
+      const touch=(id,x,y)=>new Touch({identifier:id,target:stage,clientX:x,clientY:y});
+      const fire=(type,touches,changed)=>stage.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,touches,targetTouches:touches,changedTouches:changed}));
+      const tap=(id,x,y)=>{const t=touch(id,x,y);fire('touchstart',[t],[t]);fire('touchend',[],[t]);};
+      tap(1,140,160);tap(2,140,160);const doubleTap=img.style.transform;
+      const a=touch(3,120,160),b=touch(4,220,160);fire('touchstart',[a,b],[a,b]);
+      const a2=touch(3,70,160),b2=touch(4,270,160);fire('touchmove',[a2,b2],[a2,b2]);fire('touchend',[],[a2,b2]);const pinch=img.style.transform;
+      const p=touch(5,160,160);fire('touchstart',[p],[p]);const p2=touch(5,180,175);fire('touchmove',[p2],[p2]);fire('touchend',[],[p2]);const pan=img.style.transform;
+      tap(6,160,160);tap(7,160,160);const reset=img.style.transform;
+      return {doubleTap,pinch,pan,reset};
+    });
+    assert.match(gestures.doubleTap,/scale\(2\)/,'double-tap zooms to 2×');
+    assert.match(gestures.pinch,/scale\(4\)/,'pinch zoom is clamped at 4×');
+    assert.notEqual(gestures.pan,gestures.pinch,'one-finger drag pans the zoomed image');
+    assert.match(gestures.reset,/scale\(1\)/,'double-tap returns zoomed image to fit');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back closes image viewer before page navigation');
     assert.equal(await page.locator('.nx-image-viewer').isHidden(),true,'image viewer closes cleanly');
+    await page.evaluate(()=>window.dispatchEvent(new CustomEvent('nextshot:open-image',{detail:{src:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22100%22/%3E',alt:'Swipe test'}})));
+    await page.waitForFunction(()=>document.querySelector('.nx-image-viewer img')?.naturalWidth>0);
+    await page.locator('.nx-image-stage').evaluate(stage=>{
+      const t=(id,x,y)=>new Touch({identifier:id,target:stage,clientX:x,clientY:y});
+      const a=t(8,150,100),b=t(8,150,250);
+      stage.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:[a],changedTouches:[a]}));
+      stage.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],changedTouches:[b]}));
+    });
+    assert.equal(await page.locator('.nx-image-viewer').isHidden(),true,'swipe down dismisses the image viewer');
     await page.evaluate(()=>{history.replaceState({view:'home'},'','#home');showView('glossary');});
     assert.equal(await page.locator('#glossaryView').evaluate(el=>el.classList.contains('active')),true,'test page navigation enters glossary');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back navigates from a nested page');
@@ -125,6 +151,7 @@ async function seedBookRecoveryCase(page,mode){
     await page.locator('#nxFeedCards .nx-feed-card.has-source-media .nx-scene-composition').first().click();
     assert.equal(await page.locator('.nx-image-viewer').isVisible(),true,'tapping a real Cinema Feed image opens the viewer');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back closes a tapped feed image');
+    assert.equal(await page.evaluate(()=>document.activeElement?.classList.contains('nx-scene-composition')),true,'closing viewer restores focus to the originating feed image');
     await page.evaluate(()=>{window.__nextshotMinimized=false;window.Capacitor={Plugins:{App:{minimizeApp:()=>{window.__nextshotMinimized=true;return Promise.resolve();}}}};});
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back at Home delegates to Android minimize');
     assert.equal(await page.evaluate(()=>window.__nextshotMinimized),true,'Home Back backgrounds the app instead of force-exiting it');
