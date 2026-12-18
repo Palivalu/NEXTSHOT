@@ -20,7 +20,7 @@
   $('#nxDrawerSearch').addEventListener('click',()=>{close();openReferenceSearch();});
   $('#nxMore').setAttribute('aria-expanded','false');$('#nxMore').addEventListener('click',()=>{const opened=menu.classList.toggle('open');$('#nxMore').setAttribute('aria-expanded',String(opened));});
   document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();closePlus();menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');}});
-  const isAdmin=()=>document.querySelector('#roleBadge')?.textContent.trim()==='ADMIN';
+  const isAdmin=()=>/^(?:ADMIN|PROFESOR\s*·\s*LOKAL)$/.test(document.querySelector('#roleBadge')?.textContent.trim()||'');
   const closePlus=()=>{plusMenu.classList.remove('open');plusScrim.classList.remove('open');$('#nxAdd').setAttribute('aria-expanded','false');};
   const openReferenceSearch=()=>{if(typeof showView==='function')showView('glossary');const input=$('#glossarySearch');if(input){input.placeholder=({sq:'Kërko term…',en:'Search a term…',mk:'Пребарај поим…'})[localStorage.getItem('nextshot-interface-language')||'sq'];input.focus();}};
   const plusCopy={
