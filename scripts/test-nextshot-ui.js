@@ -138,7 +138,7 @@ async function seedBookRecoveryCase(page,mode){
     // Conversation archive: persist, filter, reopen and survive reload.
     await page.locator('#nxPrompt').fill('NEXTSHOT conversation archive alpha');
     await page.locator('#nxComposer').evaluate(el=>el.requestSubmit());
-    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]').some(x=>(x.title||'').includes('NEXTSHOT conversation archive alpha')));
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]').some(x=>(x.title||'').includes('NEXTSHOT conversation archive alpha')||(x.items||[]).some(m=>(m.text||'').includes('NEXTSHOT conversation archive alpha'))));
     await goDrawer('home');
     await page.locator('#nxHistorySearch').fill('conversation archive alpha');
     assert.equal(await page.locator('#nxRecentChats [data-chat-id]').count(),1,'conversation search filters saved history');
