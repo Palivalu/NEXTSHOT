@@ -28,6 +28,7 @@
   const handleBack=()=>{
    if(closeImageViewer())return true;
    const modalRoot=$('#modalRoot');if(modalRoot&&!modalRoot.hidden){if(typeof window.closeModal==='function')window.closeModal();else{modalRoot.hidden=true;modalRoot.innerHTML='';}return true;}
+   const feedSheets=document.querySelectorAll('.nx-feed-sheet');if(feedSheets.length){const closeSheet=feedSheets[feedSheets.length-1].querySelector('.nx-sheet-close');if(closeSheet)closeSheet.click();else{feedSheets[feedSheets.length-1].remove();document.querySelector('.nx-feed-sheet-scrim')?.remove();}return true;}
    if(plusMenu.classList.contains('open')){closePlus();return true;}
    if(document.body.classList.contains('nx-drawer-open')){close();return true;}
    if(menu.classList.contains('open')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');return true;}
