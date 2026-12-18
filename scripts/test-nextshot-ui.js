@@ -35,7 +35,7 @@ async function seedBookRecoveryCase(page,mode){
     const stateDb=await new Promise((resolve,reject)=>{const req=indexedDB.open('GjuhaFilmikeDB',1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
     await new Promise((resolve,reject)=>{const tx=stateDb.transaction('state','readwrite');tx.objectStore('state').put(previous,'app');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
     stateDb.close();
-    const assetDb=await new Promise((resolve,reject)=>{const req=indexedDB.open(assetDbName,1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    const assetDb=await new Promise((resolve,reject)=>{const req=indexedDB.open(assetDbName,1);req.onupgradeneeded=()=>req.result.createObjectStore('assets');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
     await new Promise((resolve,reject)=>{const tx=assetDb.transaction('assets','readwrite'),assets=tx.objectStore('assets');assets.delete(assetId);assets.delete(stagingId);if(mode==='final')assets.put({name:'recovery.bin',type:'application/octet-stream',size:1,blob:new Blob(['x'])},assetId);if(mode==='staged')assets.put({name:'recovery.bin',type:'application/octet-stream',size:1,blob:new Blob(['x'])},stagingId);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
     assetDb.close();
     localStorage.setItem('nextshot-book-import-journal-v1',JSON.stringify({version:1,previousSerialized,serialized,stagingIds:[stagingId],assetIds:[assetId],previousAssetIds:[]}));
