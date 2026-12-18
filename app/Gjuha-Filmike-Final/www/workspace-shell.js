@@ -27,7 +27,7 @@
   const closeImageViewer=()=>{const viewer=$('.nx-image-viewer');if(!viewer||viewer.hidden)return false;viewer.hidden=true;document.body.classList.remove('nx-image-viewer-open');const img=viewer.querySelector('img');if(img)img.src='';const target=imageTrigger;imageTrigger=null;if(target?.isConnected)target.focus?.();return true;};
   const handleBack=()=>{
    if(closeImageViewer())return true;
-   const modalRoot=$('#modalRoot');if(modalRoot&&!modalRoot.hidden){if(typeof window.closeModal==='function')window.closeModal();else{modalRoot.hidden=true;modalRoot.innerHTML='';}return true;}
+   const modalRoot=$('#modalRoot');if(modalRoot&&!modalRoot.hidden){if(modalRoot.dataset.dirty==='true'&&!window.confirm('Ka ndryshime të paruajtura. T’i hedhësh poshtë?'))return true;if(typeof window.closeModal==='function')window.closeModal();else{modalRoot.hidden=true;modalRoot.innerHTML='';}return true;}
    const feedSheets=document.querySelectorAll('.nx-feed-sheet');if(feedSheets.length){const closeSheet=feedSheets[feedSheets.length-1].querySelector('.nx-sheet-close');if(closeSheet)closeSheet.click();else{feedSheets[feedSheets.length-1].remove();document.querySelector('.nx-feed-sheet-scrim')?.remove();}return true;}
    if(plusMenu.classList.contains('open')){closePlus();return true;}
    if(document.body.classList.contains('nx-drawer-open')){close();return true;}
