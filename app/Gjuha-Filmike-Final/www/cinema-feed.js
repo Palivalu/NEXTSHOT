@@ -30,16 +30,17 @@ const loadSourceMedia=async()=>{
   }));
 };
 loadSourceMedia();
-const updateCount=()=>{const top=cards.getBoundingClientRect().top,items=[...cards.children];let n=0,d=Infinity;items.forEach((c,i)=>{const v=Math.abs(c.getBoundingClientRect().top-top);if(v<d){d=v;n=i}});$('#nxFeedCounter').textContent=items.length?(n+1)+' / '+items.length:''};cards.addEventListener('scroll',()=>requestAnimationFrame(updateCount),{passive:true});updateCount();
+const updateCount=()=>{const top=cards.getBoundingClientRect().top,items=[...cards.children];let n=0,d=Infinity;items.forEach((c,i)=>{const v=Math.abs(c.getBoundingClientRect().top-top);if(v<d){d=v;n=i}});$('#nxFeedCounter').textContent=items.length?(n+1)+' / '+items.length:''};cards.addEventListener('scroll',()=>requestAnimationFrame(()=>{updateCount();saveActiveFeedContext();}),{passive:true});updateCount();
 let transcript=null;const findTranscript=()=>{transcript=$('#nxTranscript');return transcript;};
 const currentCard=()=>{const items=[...cards.children];if(!items.length)return null;const top=cards.getBoundingClientRect().top;return items.reduce((best,node)=>Math.abs(node.getBoundingClientRect().top-top)<Math.abs(best.getBoundingClientRect().top-top)?node:best,items[0]);};
+const saveActiveFeedContext=()=>{const card=currentCard(),entry=card&&data[+card.dataset.index];if(!entry)return null;const context={termId:entry.id,title:entry.title};try{localStorage.setItem('nextshot-active-feed-context-v1',JSON.stringify(context));}catch{}return context;};
 const persistFeedContext=()=>{
   const id=localStorage.getItem('nextshot-active-conversation-v1');if(!id)return;
   let chats=[];try{chats=JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]')}catch{}
   const item=chats.find(x=>x.id===id);if(!item)return;
-  const card=currentCard(),entry=card&&data[+card.dataset.index];if(!entry)return;
-  item.feedContext={termId:entry.id,title:entry.title};
-  try{localStorage.setItem('nextshot-conversations-v1',JSON.stringify(chats));localStorage.setItem('nextshot-active-feed-context-v1',JSON.stringify(item.feedContext));}catch{}
+  const context=saveActiveFeedContext();if(!context)return;
+  item.feedContext=context;
+  try{localStorage.setItem('nextshot-conversations-v1',JSON.stringify(chats));}catch{}
 };
 const restoreFeedContext=()=>{
   const id=localStorage.getItem('nextshot-active-conversation-v1');if(!id)return false;
@@ -51,7 +52,7 @@ const restoreFeedContext=()=>{
 };
 
 const closeChat=()=>{if(!findTranscript())return;document.body.classList.remove('nx-chat-open');transcript.classList.remove('nx-feed-transcript');feed.append(transcript);$('#nxMinimizeChat').hidden=true;rotate();};
-const openChat=()=>{if(!findTranscript())return;feed.append(transcript);transcript.classList.add('nx-feed-transcript');document.body.classList.add('nx-chat-open');$('#nxMinimizeChat').hidden=false;};
+const openChat=()=>{saveActiveFeedContext();if(!findTranscript())return;feed.append(transcript);transcript.classList.add('nx-feed-transcript');document.body.classList.add('nx-chat-open');$('#nxMinimizeChat').hidden=false;};
 $('#nxMinimizeChat').addEventListener('click',closeChat);
 const prompt=$('#nxPrompt');prompt.addEventListener('focus',()=>{if(!document.body.classList.contains('nx-chat-open'))openChat()});
 new MutationObserver(()=>{if(findTranscript()&&!transcript.classList.contains('nx-feed-transcript')&&document.body.classList.contains('nx-chat-open'))feed.append(transcript)}).observe(home,{childList:true,subtree:true});

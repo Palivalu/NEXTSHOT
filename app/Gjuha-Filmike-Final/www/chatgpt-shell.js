@@ -81,7 +81,8 @@
     if(!historyItems.some(m=>m.role==='user'))return;
     if(!activeConversationId)activeConversationId='chat-'+(crypto.randomUUID?crypto.randomUUID():Date.now());
     const first=historyItems.find(m=>m.role==='user');
-    const item={id:activeConversationId,title:String(first?.text||'Bisedë e re').slice(0,72),items:historyItems,updatedAt:new Date().toISOString()};
+    let feedContext=null;try{feedContext=JSON.parse(localStorage.getItem('nextshot-active-feed-context-v1')||'null')}catch{}
+    const item={id:activeConversationId,title:String(first?.text||'Bisedë e re').slice(0,72),items:historyItems,updatedAt:new Date().toISOString(),...(feedContext?.termId?{feedContext}: {})};
     conversations=[item,...conversations.filter(x=>x.id!==item.id)].sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||'')).slice(0,40);
     try{localStorage.setItem('nextshot-conversations-v1',JSON.stringify(conversations));localStorage.setItem('nextshot-active-conversation-v1',activeConversationId);}catch{}
     window.dispatchEvent(new CustomEvent('nextshot:conversation-persisted',{detail:{id:activeConversationId}}));
