@@ -42,6 +42,7 @@ async function seedBookRecoveryCase(page,mode){
   },mode);
   await page.reload({waitUntil:'networkidle'});
   await page.waitForSelector('#nxLanguageToggle');
+  await page.waitForFunction(()=>!localStorage.getItem('nextshot-book-import-journal-v1'),{timeout:10000});
   const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('gjuha-filmike-v1')||'{}'));
   assert.equal(state.books?.[0]?.id,mode==='rollback'?'recovery-previous-book':'recovery-next-book','book import recovery restores or completes the correct metadata for '+mode+' state');
   assert.equal(await page.evaluate(()=>localStorage.getItem('nextshot-book-import-journal-v1')),null,'book import recovery clears the journal after '+mode+' recovery');
