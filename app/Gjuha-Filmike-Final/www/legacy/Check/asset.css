@@ -1,0 +1,258 @@
+/*
+ * $Id: asset.css 31666 2013-02-21 17:35:01Z janina $
+ */
+ 
+body
+{
+	font-family: helvetica;
+	font-size: 100%;
+	line-height: 1.4em;
+	word-wrap: break-word;
+	-webkit-text-size-adjust: none;
+	-webkit-touch-callout: none;
+	-webkit-animation-name: FadeInAnimation;
+	-webkit-animation-duration: 0.5s;
+}
+
+body[orient='landscape']
+{
+	font-size: 120%;
+}
+
+@media screen and (orientation: landscape)
+{
+	body
+	{
+		font-size: 120%;
+	}
+}
+
+@media only screen and (min-device-width: 768px)
+{
+	body
+	{
+		font-size: 120%;
+	}
+}
+
+a, a:active, a:visited
+{
+	text-decoration: none;
+	color: #033E8F;
+}
+
+.Table-Default, .TableCell-Default
+{
+	border: 1px solid black;
+	border-collapse: collapse; 
+}
+
+/*
+ * Animation Definitions
+ */
+@-webkit-keyframes FadeInAnimation
+{
+	from {
+		opacity: 0;
+		-webkit-transition: opacity;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+
+/* *****jQuery***** */
+/* jquery-ui rework */
+
+.slider
+{
+	width: 99%;
+	margin: 20px 0 20px 0;
+	float: left;
+	clear: both;
+}
+
+a.ui-slider-handle.ui-state-default.ui-corner-all
+{
+	border: 1px solid #052E6D;
+	background-color: #052E6D;
+}
+
+a.ui-slider-handle.ui-state-default.ui-corner-all.ui-state-hover
+{
+	border: 1px solid #052E6D;
+	background-color: #052E6D;
+}
+
+a.ui-slider-handle.ui-state-default.ui-corner-all.ui-state-hover.ui-state-focus.ui-state-active
+{
+	border: 1px solid #052E6D;
+	background-color: #052E6D;
+}
+
+a.ui-slider-handle.ui-state-default.ui-corner-all.ui-state-hover.ui-state-focus
+{
+	border: 1px solid #052E6D;
+	background-color: #052E6D;
+}
+
+/* surrounding boxes */
+
+.counter
+{
+	width: 112px;
+	height: 86px;
+	padding: 8px;
+	margin: 0;
+	color: #fff;
+	font-size: 80px;
+	line-height: 80px;
+	letter-spacing: 0.1em;
+	text-align: right;
+	background: url(Images/bg.png) transparent no-repeat;
+	clear: both;
+}
+
+.counter_small
+{
+	width: 42px;
+	height: 25px;
+	padding: 4px 1px 6px 5px;
+	margin: 0;
+	color: #fff;
+	font-size: 28px;
+	line-height: 26px;
+	letter-spacing: 0.16em;
+	text-align: right;
+	background: url(Images/bg_small.png) transparent no-repeat;
+	clear: both;
+}
+
+.counterbox
+{
+	padding: 0;
+	margin: 20px 0 0 0;
+	overflow: auto;
+}
+
+.counterbox_small
+{
+	padding: 0;
+	margin: 0;
+	overflow: auto;
+}
+
+.sliderbox
+{
+	padding: 0 4px 0 4px;
+	margin: 0;
+	overflow: auto;
+}
+
+.checkbox
+{
+	padding: 0;
+	margin: 20px 0 20px 0;
+}
+
+.radiobox
+{
+	padding: 0;
+	margin: 20px 0 20px 0;
+}
+
+/* styling basic elements */
+
+.button_minus, .button_zero
+{
+	background: #fff;
+	border: 1px solid #aaa;
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom-left-radius: 4px;
+	color: #052E6D;
+	width: 20px;
+	height: 20px;
+	padding: 0 0 2px 0;
+	margin: 6px 4px 8px 0;
+}
+
+.sliderbox p
+{
+	float: left;
+	padding: 0;
+	margin: 0;
+}
+
+.captions
+{
+	width: 100%;
+	float: left;
+	clear: both;
+	padding: 0;
+	margin: 0;
+}
+
+.arrows
+{
+	padding: 0;
+	margin: 10px 0 10px 0;
+}
+
+.arrow-left
+{
+	width: 0;
+	height: 0;
+	border-top: 0.6em solid transparent;
+	border-bottom: 0.6em solid transparent;
+	border-right: 0.6em solid #aaa;
+}
+
+.arrow-right
+{
+	width: 0;
+	height: 0;
+	border-top: 0.6em solid transparent;
+	border-bottom: 0.6em solid transparent;
+	border-left: 0.6em solid #aaa;
+}
+
+.linie
+{
+	border: none;
+	border-top: 1px solid #aaa;
+	background-color: #fff;
+	height: 1px;
+}
+
+input[type=radio]
+{
+	margin: 0.7em 0.6em 1.2em 0.6em;
+	-webkit-transform: scale(1.5, 1.5);
+	vertical-align: middle;
+}
+
+input[type=checkbox]
+{
+	margin: 0.7em 0.6em 1.2em 0.6em;
+	-webkit-transform: scale(1.5, 1.5);
+	vertical-align: middle;
+}
+
+table
+{
+	font-size: 100%;
+	width: 100%;
+}
+
+.checkbox td, .radiobox td, .counterbox td, .counterbox_small td
+{
+	border-bottom: 1px solid #aaa;
+}
+
+p.footnote
+{
+	font-size: 80%;
+}

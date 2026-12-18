@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="sq">
+	<head>
+		<meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Llojet e objektivave dhe karakteristikat e tyre</title><link href="asset.css" rel="stylesheet" type="text/css" />
+        <link href="../jquery-mobile/jquery.mobile.structure.css" rel="stylesheet" type="text/css" />
+        <link href="../jquery-mobile/jquery.mobile.theme.css" rel="stylesheet" type="text/css" />
+        <script src="../jquery/jquery-1.9.1.js" type="text/javascript"></script>
+        <script src="../jquery-mobile/jquery.mobile.js" type="text/javascript"></script>
+        <script src="asset.js" type="text/javascript"></script>
+	</head>
+	<body>
+    
+    <div data-role="page">
+	<div data-role="content">
+	<form>
+    
+    <div class="full-slider">
+		<input data-track-theme="c" data-theme="b" data-highlight="false" min="0" max="100" value="50" type="text" data-type="range">
+	</div>
+    
+    <div class="slider-axis ui-grid-a">
+    <div style="width:40%; float:left">
+		<div class="ui-block-a">
+        <a rel="external" href="../Lex/lex_fisheye_lens.html">fisheye</a><br/><img src="Images/lens_fisheye.png" width="40" height="36" />
+        </div>
+        <div class="ui-block-b">
+        <a rel="external" href="../Lex/lex_wide_angle_lens.html">kënd i gjerë</a><br/><img src="Images/lens_wide_angle.png" width="40" height="36" />
+        </div>
+    </div>
+    <div style="width:20%; float:left">
+    &nbsp;
+    </div>
+    <div style="width:40%; float:left">
+        <div class="ui-block-a">
+        <a rel="external" href="../Lex/lex_normal_lens.html">normal</a>
+        </div>
+        <div class="ui-block-b">
+        <a rel="external" href="../Lex/lex_telephoto_lens.html">tele</a><br/><img src="Images/lens_telephoto.png" width="40" height="36" />
+        </div>
+    </div>
+	</div>
+    
+    <br/>
+    <table cellpadding="4" cellspacing="0" style="">
+            <tr>
+                <td colspan="2" width="34%" align="center" style="border-right: 1px solid #fff;background-color:#CCCCCC"><b>fisheye</b></td>
+                <td colspan="2" width="33%" align="center" style="border-right: 1px solid #fff;background-color:#B4C0D3"><b>kënd i gjerë</b></td>
+                <td colspan="2" width="33%" align="center" style="border-right: 1px solid #fff;background-color:#FFC164"><b>tele</b></td>      
+            </tr>
+
+         
+            <tr><td colspan="6"><b>Fusha (këndi) e shikimit</b></td>
+            </tr><tr>
+            	<td style="background-color:#CCCCCC">
+                <input type="radio" name="c1" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#CCCCCC">afër 180° dhe më shumë</td>
+                <td style="background-color:#B4C0D3">
+                <input type="radio" name="c1" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#B4C0D3">e gjerë</td>
+                <td style="background-color:#FFC164">
+                <input type="radio" name="c1" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#FFC164">e ngushtë</td>
+            </tr>
+            
+            <tr><td colspan="6"><b>Zmadhimi i objekteve të largëta</b></td>
+            </tr>
+            <tr>
+                <td style="background-color:#CCCCCC">
+                <input type="radio" name="c2" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#CCCCCC">jo</td>
+                <td style="background-color:#B4C0D3">
+                <input type="radio" name="c2" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#B4C0D3">jo</td>
+                <td style="background-color:#FFC164">
+                <input type="radio" name="c2" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#FFC164">po</td>
+            </tr>
+            
+            <tr><td colspan="6"><b>Hapësira e imazhit duket</b></td>
+            </tr>
+            <tr>
+                <td style="background-color:#CCCCCC">
+                <input type="radio" name="c3" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#CCCCCC">sferike, e deformuar</td>
+                <td style="background-color:#B4C0D3">
+                <input type="radio" name="c3" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#B4C0D3">e thellë (hapësirë), rrafshet duken të zgjatura</td>
+                <td style="background-color:#FFC164">
+                <input type="radio" name="c3" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#FFC164">e rrafshuar, rrafshet duken të ngjeshura</td>
+            </tr>
+            
+            <tr><td colspan="6"><b>Deformimet e perspektivës për vijat e drejta</b></td>
+            </tr>
+            <tr>
+                <td style="background-color:#CCCCCC">
+                <input type="radio" name="c4" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#CCCCCC">"deformim fuçie" i fortë </td>
+                <td style="background-color:#B4C0D3">
+                <input type="radio" name="c4" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#B4C0D3">deformim i dukshëm<br/>në skajet e kornizës</td>
+				<td style="background-color:#FFC164">
+                <input type="radio" name="c4" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#FFC164">vijat nuk duken të deformuara</td>
+            </tr>
+            
+            <tr><td colspan="6"><b><a rel="external" href="../Lex/lex_depth_of_field.html">Thellësia e fushës (= DOF)</a></b></td>
+            </tr>
+            <tr>
+                <td style="background-color:#CCCCCC">
+                <input type="radio" name="c5" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#CCCCCC">shumë e madhe</td>
+                <td style="background-color:#B4C0D3">
+                <input type="radio" name="c5" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#B4C0D3">DOF e madhe<br/>→ mundëson fokus të thellë</td>
+                <td style="background-color:#FFC164">
+                <input type="radio" name="c5" class="table-input"/>
+                </td>
+                <td style="border-right: 1px solid #fff;background-color:#FFC164">DOF e vogël<br/>→ fokus i cekët, lejon turbullimin selektiv të rrafsheve</td>      
+            </tr>
+            
+            <tr><td colspan="6"><b>Lëvizja drejt kamerës dhe larg saj duket</b></td>
+            </tr>
+            <tr>
+                <td style="background-color:#CCCCCC">
+                
+                </td>
+                <td width="34%" style="border-right: 1px solid #fff;background-color:#CCCCCC"></td>
+                <td style="background-color:#B4C0D3">
+                <input type="radio" name="c6" class="table-input"/>
+                </td>
+                <td width="33%" style="border-right: 1px solid #fff;background-color:#B4C0D3">e ekzagjeruar</td>
+                <td style="background-color:#FFC164">
+                <input type="radio" name="c6" class="table-input"/>
+                </td>
+                <td width="33%" style="border-right: 1px solid #fff;background-color:#FFC164">e ngadalësuar, <br/>më pak e theksuar</td>
+            </tr>
+            
+                 </table>
+    </form>
+    </div>
+  </div>
+	</body>
+</html>
