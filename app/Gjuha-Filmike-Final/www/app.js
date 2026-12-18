@@ -364,22 +364,36 @@ async function importBooksBackup(file){
 }
 async function recoverPendingBookImport(){
  const key='nextshot-book-import-journal-v1',raw=localStorage.getItem(key);if(!raw)return;
- let journal;try{journal=JSON.parse(raw);}catch{localStorage.removeItem(key);return;}
- let db;
+ let journal,db;
+ const txDone=tx=>new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Recovery transaction failed.'));tx.onabort=()=>reject(tx.error||new Error('Recovery transaction aborted.'));});
+ const readAssets=async(ids)=>{const tx=db.transaction('assets','readonly'),store=tx.objectStore('assets');const values=await Promise.all(ids.map(id=>new Promise((resolve,reject)=>{const req=store.get(id);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error||new Error('Could not inspect a recovery asset.'));})));await txDone(tx);return values;};
  try{
-  if(journal.version!==1||!Array.isArray(journal.stagingIds)||!Array.isArray(journal.assetIds)||typeof journal.serialized!=='string')throw new Error('Import journal is invalid.');
+  journal=JSON.parse(raw);
+  if(journal.version!==1||!Array.isArray(journal.stagingIds)||!Array.isArray(journal.assetIds)||journal.stagingIds.length!==journal.assetIds.length||typeof journal.serialized!=='string')throw new Error('Import journal is invalid.');
   db=await bookAssetDb();
-  const tx=db.transaction('assets','readwrite'),store=tx.objectStore('assets');let missing=false;
-  journal.stagingIds.forEach((id,i)=>{const req=store.get(id);req.onsuccess=()=>{if(!req.result){missing=true;try{tx.abort();}catch{}return;}store.put(req.result,journal.assetIds[i]);};req.onerror=()=>{missing=true;try{tx.abort();}catch{}};store.delete(id);});
-  const imported=new Set(journal.assetIds);
-  (journal.previousAssetIds||[]).forEach(id=>{if(!imported.has(id))store.delete(id);});
-  await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Recovery transaction failed.'));tx.onabort=()=>reject(tx.error||new Error(missing?'Staged media is incomplete.':'Recovery transaction aborted.'));});
-  const next=JSON.parse(journal.serialized);saved=next;localStorage.setItem(STORE,journal.serialized);persist();localStorage.removeItem(key);
+  const finalAssets=await readAssets(journal.assetIds);
+  if(finalAssets.every(Boolean)){
+   // The promotion transaction committed before interruption; finish the metadata commit.
+   saved=JSON.parse(journal.serialized);localStorage.setItem(STORE,journal.serialized);persist();localStorage.removeItem(key);return;
+  }
+  const stagedAssets=await readAssets(journal.stagingIds);
+  if(stagedAssets.every(Boolean)){
+   // Promotion did not commit; staged assets are intact, so safely complete it.
+   const tx=db.transaction('assets','readwrite'),store=tx.objectStore('assets');
+   stagedAssets.forEach((asset,i)=>{store.put(asset,journal.assetIds[i]);store.delete(journal.stagingIds[i]);});
+   const imported=new Set(journal.assetIds);
+   (journal.previousAssetIds||[]).forEach(id=>{if(!imported.has(id))store.delete(id);});
+   await txDone(tx);
+   saved=JSON.parse(journal.serialized);localStorage.setItem(STORE,journal.serialized);persist();localStorage.removeItem(key);return;
+  }
+  // No complete staged set and no committed final set: promotion was not committed.
+  // IndexedDB transactions are atomic, so the previous assets are still intact.
+  if(journal.previousSerialized===null)localStorage.removeItem(STORE);else if(typeof journal.previousSerialized==='string')localStorage.setItem(STORE,journal.previousSerialized);
+  saved=journal.previousSerialized?JSON.parse(journal.previousSerialized):saved;
+  const cleanup=db.transaction('assets','readwrite');journal.stagingIds.forEach(id=>cleanup.objectStore('assets').delete(id));await txDone(cleanup);localStorage.removeItem(key);
  }catch(err){
   console.error('Pending book import recovery failed',err);
-  try{if(journal.previousSerialized===null)localStorage.removeItem(STORE);else if(typeof journal.previousSerialized==='string')localStorage.setItem(STORE,journal.previousSerialized);saved=journal.previousSerialized?JSON.parse(journal.previousSerialized):saved;}catch(restoreError){console.error('Could not restore pre-import metadata',restoreError);}
-  try{if(db&&Array.isArray(journal.stagingIds)){const tx=db.transaction('assets','readwrite');journal.stagingIds.forEach(id=>tx.objectStore('assets').delete(id));await new Promise(resolve=>{tx.oncomplete=resolve;tx.onerror=resolve;tx.onabort=resolve;});}}catch{}
-  localStorage.removeItem(key);
+  // Keep the journal if recovery cannot establish a safe state; do not discard evidence or delete assets.
  }finally{db?.close();}
 }
 
