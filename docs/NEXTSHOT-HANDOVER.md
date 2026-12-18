@@ -107,7 +107,8 @@ Statuses used below:
 - **CI-VERIFIED:** migration fixtures cover identifiers, nested hierarchy, ordering, media bytes/checksums and structured credits.
 - **LOCAL FOUNDATION:** local draft/publish states exist; this is not secure, server-backed canonical publishing.
 - **IN SOURCE:** the general app-data backup now excludes the book catalogue/media payload and explicitly warns before replacing local edits, notes, projects and learning data; restore preserves the existing book catalogue and its IndexedDB media. The dedicated book backup remains the only path for restoring books and their media together.
-- **PARTIAL:** real user-data round-trip, interrupted general restore and crash/quota recovery are not yet proven.
+- **IN SOURCE:** interrupted book-backup recovery is idempotent: after restart it detects whether IndexedDB asset promotion committed, completes metadata commit when final assets exist, safely completes promotion when staging is intact, or restores prior metadata only when promotion did not commit. If state is ambiguous, it preserves the recovery journal rather than deleting evidence/assets.
+- **PARTIAL:** real user-data round-trip, quota-failure simulation and Android crash/restart acceptance are not yet proven.
 
 ### C. Learning and teaching
 - **CI-VERIFIED:** learning graph v1 schema, fixture and validator exist.
