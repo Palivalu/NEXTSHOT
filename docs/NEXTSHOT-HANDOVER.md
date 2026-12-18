@@ -767,3 +767,28 @@ A dedicated implementation branch legal/product-identity-privacy-v1 was created 
 5. Keep all third-party source and software notices; complete the content/media rights register before redistributing uncleared source material.
 
 **Status:** product identity and a separate privacy-policy implementation have been drafted. This is not a declaration of legal certification or final privacy compliance. The branch is not merged to development pending review and the missing controller details.
+
+
+---
+
+## 18. Private operator, Book I positioning and rights-notice procedure — 19 December 2026
+
+User confirmed NEXTSHOT is operated privately, not as a faculty/university-controlled product. User also clarified “Gjuha Filmike” is Book I in the NEXTSHOT library, the first book entered into the platform, not the name or founding identity of the platform.
+
+Changes prepared on legal/product-identity-privacy-v1:
+- Reframed all product-facing descriptions accordingly: NEXTSHOT is the platform; Gjuha Filmike is Book I.
+- Privacy policy now describes a private natural-person operator as the intended controller, subject to inserting the operator's legal name and a reliable correspondence/service address and dedicated email.
+- Added a standalone rights-and-content-requests page with a good-faith notice process. It asks a claimant to identify themselves, the protected work/right, the exact material location, their authority and the accuracy of the notice.
+- Procedure: review credible notices promptly; temporarily restrict access while checking where appropriate; remove or replace material without delay if authorization is absent or infringement is confirmed; keep only minimum evidence needed to handle the claim and protect legal rights.
+- Clarifies educational intent and attribution are not substitutes for permission; no advance admission of infringement or waiver of legal rights.
+- Linked the rights page from About and privacy notice and added it to offline precache.
+
+Legal source reviewed: WIPO Lex consolidated copyright-law record for North Macedonia, including Articles 12, 14–18, 51, 160–168; and AZLP guidance on the information a controller must provide. The rights-notice workflow is a prudent operational policy, not a statutory safe harbour or guarantee against claims.
+
+Still required before external release:
+1. Insert operator's full legal name and a dedicated contact email; determine a lawful public correspondence address that protects personal home privacy while satisfying disclosure duties.
+2. Complete full source/media rights register; obtain permissions/licences or remove uncleared material before distribution.
+3. Verify complete APK, Android permissions, SDKs, store/hosting and network processing; publish stable public HTTPS policy and complete store declarations.
+4. Have a North Macedonian IP/privacy lawyer review the final public terms and any institutional/minor use.
+
+No home address or personal contact was invented. The PR remains a draft and is not merged.
