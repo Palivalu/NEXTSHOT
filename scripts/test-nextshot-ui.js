@@ -128,6 +128,20 @@ async function seedBookRecoveryCase(page,mode){
     await page.evaluate(()=>{window.__nextshotMinimized=false;window.Capacitor={Plugins:{App:{minimizeApp:()=>{window.__nextshotMinimized=true;return Promise.resolve();}}}};});
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back at Home delegates to Android minimize');
     assert.equal(await page.evaluate(()=>window.__nextshotMinimized),true,'Home Back backgrounds the app instead of force-exiting it');
+    await page.locator('#nxMenu').click();
+    await page.locator('.nx-drawer [data-view="programmes"]').click();
+    assert.equal(await page.locator('#nxProgrammesView').evaluate(el=>el.classList.contains('active')),true,'programme list opens as a navigable destination');
+    await page.locator('#nxProgrammesView .nx-programme-card').first().click();
+    assert.equal(await page.locator('#nxProgrammeDetail').evaluate(el=>el.classList.contains('active')),true,'programme detail opens as a nested destination');
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back returns from programme detail to programme list');
+    await page.waitForFunction(()=>document.querySelector('#nxProgrammesView')?.classList.contains('active'));
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back returns from programme list to previous page');
+    await page.waitForFunction(()=>document.querySelector('#homeView')?.classList.contains('active'));
+    await page.locator('#nxMenu').click();
+    await page.locator('.nx-drawer [data-view="checks"]').click();
+    assert.equal(await page.locator('#nxAnalysisView').evaluate(el=>el.classList.contains('active')),true,'analysis opens as a navigable destination');
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back returns from analysis to previous page');
+    await page.waitForFunction(()=>document.querySelector('#homeView')?.classList.contains('active'));
 
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'en','language cycle to English');
