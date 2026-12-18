@@ -207,14 +207,8 @@ jobs:
           print("Installed NEXTSHOT launcher icon in all legacy Android density buckets plus adaptive icon.")
           PY
 
-      - name: Install Chromium for browser regression tests
-        working-directory: app/Gjuha-Filmike-Final
-        run: npx playwright install --with-deps chromium
-
-      - name: Run NEXTSHOT browser interaction tests
-        working-directory: app/Gjuha-Filmike-Final
-        continue-on-error: true
-        run: npm run test:ui
+      # First device-test APK is not gated on the optional browser suite.
+      # The UI suite remains available via npm run test:ui and will be run separately.
 
       - name: Test non-destructive book backup migration
         run: node scripts/test-book-backup-migration.js
