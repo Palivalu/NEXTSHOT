@@ -22,6 +22,84 @@
   document.addEventListener('click',e=>{if(!e.target.closest('#nxMore')&&!e.target.closest('.nx-more-menu')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();closePlus();menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');}});
   const isAdmin=()=>/^(?:ADMIN|PROFESOR\s*·\s*LOKAL)$/.test(document.querySelector('#roleBadge')?.textContent.trim()||'');
   const closePlus=()=>{plusMenu.classList.remove('open');plusScrim.classList.remove('open');$('#nxAdd').setAttribute('aria-expanded','false');};
+  // One predictable Android Back contract: transient UI first, then page history, then background.
+  let backPending=false;
+  const closeImageViewer=()=>{const viewer=$('.nx-image-viewer');if(!viewer||viewer.hidden)return false;viewer.hidden=true;document.body.classList.remove('nx-image-viewer-open');const img=viewer.querySelector('img');if(img)img.src='';return true;};
+  const handleBack=()=>{
+   if(closeImageViewer())return true;
+   const modalRoot=$('#modalRoot');if(modalRoot&&!modalRoot.hidden){if(typeof window.closeModal==='function')window.closeModal();else{modalRoot.hidden=true;modalRoot.innerHTML='';}return true;}
+   if(plusMenu.classList.contains('open')){closePlus();return true;}
+   if(document.body.classList.contains('nx-drawer-open')){close();return true;}
+   if(menu.classList.contains('open')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');return true;}
+   const active=document.activeElement;
+   if(active&&active!==document.body&&(/^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)||active.isContentEditable)){active.blur();return true;}
+   const state=window.history.state;
+   if(state&&state.view&&state.view!=='home'&&window.history.length>1&&!backPending){
+    backPending=true;window.history.back();setTimeout(()=>{backPending=false;},700);return true;
+   }
+   const app=window.Capacitor?.Plugins?.App;
+   if(app?.minimizeApp){app.minimizeApp().catch(err=>console.warn('Could not minimize NEXTSHOT',err));return true;}
+   // In a desktop browser there is no native task to minimize; leave browser navigation alone.
+   return false;
+  };
+  window.nextshotHandleBack=handleBack;
+  window.addEventListener('popstate',()=>{backPending=false;});
+  const capacitorApp=window.Capacitor?.Plugins?.App;
+  if(capacitorApp?.addListener&&window.Capacitor?.getPlatform?.()==='android'){
+   capacitorApp.addListener('backButton',()=>handleBack()).catch(err=>console.warn('Android Back listener unavailable',err));
+  }
+
+  // Full-screen educational image viewer. Text zoom remains a separate reader control.
+  let imageScale=1,imageX=0,imageY=0,touchStart=null,lastTapAt=0,lastTapPoint=null;
+  const viewer=make('div','nx-image-viewer','<button type="button" class="nx-image-close" aria-label="Mbyll fotografinë">×</button><div class="nx-image-stage"><img alt=""><div class="nx-image-caption"></div></div><div class="nx-image-hint" aria-live="polite">Pinch për të zmadhuar · Double-tap për 2×</div>');
+  viewer.hidden=true;viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','Shikuesi i fotografisë');document.body.append(viewer);
+  const stage=viewer.querySelector('.nx-image-stage'),viewerImg=viewer.querySelector('img'),caption=viewer.querySelector('.nx-image-caption');
+  const applyImageTransform=()=>{viewerImg.style.transform='translate('+imageX+'px,'+imageY+'px) scale('+imageScale+')';};
+  const clampImage=()=>{const maxX=Math.max(0,(viewerImg.clientWidth*(imageScale-1))/2),maxY=Math.max(0,(viewerImg.clientHeight*(imageScale-1))/2);imageX=Math.max(-maxX,Math.min(maxX,imageX));imageY=Math.max(-maxY,Math.min(maxY,imageY));};
+  const resetImage=()=>{imageScale=1;imageX=0;imageY=0;applyImageTransform();};
+  const openImageViewer=detail=>{
+   if(!detail?.src)return;
+   const src=String(detail.src);if(!/^(https?:|blob:|data:image\/)/i.test(src))return;
+   viewerImg.alt=detail.alt||'Ilustrim NEXTSHOT';viewerImg.src=src;
+   caption.textContent=[detail.caption,detail.credit].filter(Boolean).join(' · ');
+   viewer.hidden=false;document.body.classList.add('nx-image-viewer-open');resetImage();
+   viewer.querySelector('.nx-image-close').focus();
+  };
+  const closeViewer=()=>closeImageViewer();
+  viewer.querySelector('.nx-image-close').addEventListener('click',closeViewer);
+  viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer();});
+  viewerImg.addEventListener('load',resetImage);
+  const pointOf=t=>({x:t.clientX,y:t.clientY});
+  const touchDistance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  const touchCenter=t=>({x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2});
+  stage.addEventListener('touchstart',e=>{
+   if(e.touches.length===2){const c=touchCenter(e.touches);touchStart={mode:'pinch',distance:touchDistance(e.touches),scale:imageScale,x:imageX,y:imageY,cx:c.x,cy:c.y};}
+   else if(e.touches.length===1){const p=pointOf(e.touches[0]);touchStart={mode:imageScale>1?'pan':'dismiss',x:p.x,y:p.y,baseX:imageX,baseY:imageY};}
+  },{passive:true});
+  stage.addEventListener('touchmove',e=>{
+   if(!touchStart)return;
+   if(e.touches.length===2&&touchStart.mode==='pinch'){
+    e.preventDefault();const c=touchCenter(e.touches),factor=touchDistance(e.touches)/Math.max(1,touchStart.distance),next=Math.max(1,Math.min(4,touchStart.scale*factor)),ratio=next/touchStart.scale;
+    imageX=touchStart.x*ratio+(c.x-touchStart.cx)*(1-ratio);imageY=touchStart.y*ratio+(c.y-touchStart.cy)*(1-ratio);imageScale=next;clampImage();applyImageTransform();
+   }else if(e.touches.length===1&&touchStart.mode==='pan'&&imageScale>1){
+    e.preventDefault();imageX=touchStart.baseX+e.touches[0].clientX-touchStart.x;imageY=touchStart.baseY+e.touches[0].clientY-touchStart.y;clampImage();applyImageTransform();
+   }
+  },{passive:false});
+  stage.addEventListener('touchend',e=>{
+   if(!touchStart)return;
+   if(touchStart.mode==='dismiss'&&e.changedTouches.length){const dy=e.changedTouches[0].clientY-touchStart.y,dx=e.changedTouches[0].clientX-touchStart.x;if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.25)closeViewer();}
+   if(e.changedTouches.length===1&&e.touches.length===0){const p=pointOf(e.changedTouches[0]),now=Date.now();if(now-lastTapAt<320&&lastTapPoint&&Math.hypot(p.x-lastTapPoint.x,p.y-lastTapPoint.y)<32){if(imageScale>1)resetImage();else{imageScale=2;imageX=0;imageY=0;applyImageTransform();}lastTapAt=0;lastTapPoint=null;}else{lastTapAt=now;lastTapPoint=p;}}
+   touchStart=null;
+  },{passive:true});
+  viewerImg.addEventListener('dblclick',e=>{e.preventDefault();if(imageScale>1)resetImage();else{imageScale=2;imageX=0;imageY=0;applyImageTransform();}});
+  window.addEventListener('nextshot:open-image',e=>openImageViewer(e.detail));
+  document.addEventListener('click',e=>{
+   const img=e.target.closest('img');if(!img||img.closest('.nx-image-viewer')||img.closest('[data-no-zoom]')||img.closest('button,a[download]'))return;
+   const figure=img.closest('figure'),cap=figure?.querySelector('figcaption')?.textContent?.trim()||img.getAttribute('data-caption')||'';
+   const credit=figure?.querySelector('.image-credit,.media-credit')?.textContent?.trim()||img.getAttribute('data-credit')||'';
+   e.preventDefault();openImageViewer({src:img.currentSrc||img.src,alt:img.alt,caption:cap,credit});
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.hidden){e.preventDefault();closeViewer();}});
   const openReferenceSearch=()=>{if(typeof showView==='function')showView('glossary');const input=$('#glossarySearch');if(input){input.placeholder=({sq:'Kërko term…',en:'Search a term…',mk:'Пребарај поим…'})[localStorage.getItem('nextshot-interface-language')||'sq'];input.focus();}};
   const plusCopy={
    sq:{admin:['Krijo dhe menaxho',['Ide / projekt i ri','Hap një projekt në Studio','Shto libër të ri','Krijo koleksion dhe kapituj','Pyetje dhe përgjigje e re','Krijo një përgjigje të verifikuar për studentët','Shto mësim / koncept','Krijo aktivitet / ushtrim mësimor','Krijo material mësimor','Shto detyrë praktike']],student:['Mjetet e mia të studimit',['Shënim personal','Ruaj një ide gjatë studimit','Materialet e ruajtura','Hap bibliotekën tënde','Vazhdo mësimin','Kthehu te aktivitetet','Kërko në referencë','Gjej një term ose koncept']]},
