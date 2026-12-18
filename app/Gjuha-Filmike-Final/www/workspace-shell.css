@@ -251,4 +251,4 @@ body.nx-image-viewer-open{overflow:hidden!important;overscroll-behavior:none}
 .nx-image-viewer:has(.nx-image-caption:not(:empty)) .nx-image-hint{bottom:calc(58px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:no-preference){.nx-image-close{transition:background .15s ease}.nx-image-close:active{background:rgba(90,90,90,.9)}}
 
-.nx-feed-card.has-source-media .nx-scene-composition{cursor:zoom-in}
+.nx-feed-card.has-source-media .nx-scene-composition{cursor:zoom-in;pointer-events:auto}.nx-feed-card.has-source-media .nx-scene-composition:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:4px}
