@@ -132,7 +132,7 @@ Statuses used below:
 - **LOCAL FOUNDATION:** Q&A drafts require a source before publication.
 - **LOCAL FOUNDATION:** student notes, saved material, continue-learning and document entry points exist.
 - **IN SOURCE:** Studio project workspace and project creation/list/search foundations exist.
-- **IN SOURCE:** Studio create/edit/delete and versioned JSON export are implemented; the Playwright suite now covers edit, delete and export. Offline persistence and the automated result remain pending.
+- **IN SOURCE:** Studio create/edit/delete and versioned JSON export/import are implemented. Import validates the versioned format, limits file/project/text sizes, rejects duplicate IDs, merges only new IDs and never overwrites existing local projects. The Playwright suite covers edit, delete, export and restoring a deleted project from the exported JSON. Offline persistence and the automated result remain pending.
 - **OPEN:** connect Studio projects to programme competencies, book sources, learning activities and production documentation.
 
 ### F. Build and platform
@@ -251,4 +251,4 @@ Four external AI teams were asked to review the project. Teams A–C had limited
 - Do not create parallel handovers, status reports or roadmaps. Update this one file when the actual state changes.
 - Do the work, run the relevant tests once, report the result and the next concrete task. Avoid repeated unnecessary test/build cycles.
 
-**Starting point:** NEXTSHOT is an advanced working product under development, not a blank rebuild. Offline completeness and UI regression are now wired into development CI. Continue with data-safety and real-device acceptance, then complete the academic/content and Studio workflows.
+**Starting point:** NEXTSHOT is an advanced working product under development, not a blank rebuild. Offline completeness and UI regression are wired into development CI; Studio now has a guarded JSON import/export path. The latest UI run remains unverified. Continue with backup/recovery and real-device acceptance, then complete the academic/content and Studio workflows.
