@@ -24,7 +24,7 @@
   const closePlus=()=>{plusMenu.classList.remove('open');plusScrim.classList.remove('open');$('#nxAdd').setAttribute('aria-expanded','false');};
   // One predictable Android Back contract: transient UI first, then page history, then background.
   let backPending=false;
-  const closeImageViewer=()=>{const viewer=$('.nx-image-viewer');if(!viewer||viewer.hidden)return false;viewer.hidden=true;document.body.classList.remove('nx-image-viewer-open');const img=viewer.querySelector('img');if(img)img.src='';return true;};
+  const closeImageViewer=()=>{const viewer=$('.nx-image-viewer');if(!viewer||viewer.hidden)return false;viewer.hidden=true;document.body.classList.remove('nx-image-viewer-open');const img=viewer.querySelector('img');if(img)img.src='';const target=imageTrigger;imageTrigger=null;if(target?.isConnected)target.focus?.();return true;};
   const handleBack=()=>{
    if(closeImageViewer())return true;
    const modalRoot=$('#modalRoot');if(modalRoot&&!modalRoot.hidden){if(typeof window.closeModal==='function')window.closeModal();else{modalRoot.hidden=true;modalRoot.innerHTML='';}return true;}
@@ -52,7 +52,7 @@
   }
 
   // Full-screen educational image viewer. Text zoom remains a separate reader control.
-  let imageScale=1,imageX=0,imageY=0,touchStart=null,lastTapAt=0,lastTapPoint=null;
+  let imageScale=1,imageX=0,imageY=0,touchStart=null,lastTapAt=0,lastTapPoint=null,imageTrigger=null;
   const viewer=make('div','nx-image-viewer','<button type="button" class="nx-image-close" aria-label="Mbyll fotografinë">×</button><div class="nx-image-stage"><img alt=""><div class="nx-image-caption"></div></div><div class="nx-image-hint" aria-live="polite">Pinch për të zmadhuar · Double-tap për 2×</div>');
   viewer.hidden=true;viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','Shikuesi i fotografisë');document.body.append(viewer);
   const stage=viewer.querySelector('.nx-image-stage'),viewerImg=viewer.querySelector('img'),caption=viewer.querySelector('.nx-image-caption');
@@ -64,7 +64,7 @@
    const lang=localStorage.getItem('nextshot-interface-language')||'sq',copy={sq:{label:'Shikuesi i fotografisë',close:'Mbyll fotografinë',hint:'Pinch për të zmadhuar · Double-tap për 2×'},en:{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap for 2×'},mk:{label:'Прегледувач на слики',close:'Затвори ја сликата',hint:'Стисни за зумирање · Двоен допир за 2×'}}[lang]||{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap for 2×'};
    viewer.setAttribute('aria-label',copy.label);viewer.querySelector('.nx-image-close').setAttribute('aria-label',copy.close);viewer.querySelector('.nx-image-hint').textContent=copy.hint;
    const src=String(detail.src);if(!/^(https?:|blob:|data:image\/)/i.test(src))return;
-   viewerImg.alt=detail.alt||'Ilustrim NEXTSHOT';viewerImg.src=src;
+   imageTrigger=detail.trigger||null;viewerImg.alt=detail.alt||'Ilustrim NEXTSHOT';viewerImg.src=src;
    caption.textContent=[detail.caption,detail.credit].filter(Boolean).join(' · ');
    viewer.hidden=false;document.body.classList.add('nx-image-viewer-open');resetImage();
    viewer.querySelector('.nx-image-close').focus();
@@ -93,7 +93,7 @@
   stage.addEventListener('touchend',e=>{
    if(!touchStart)return;
    if(touchStart.mode==='dismiss'&&e.changedTouches.length){const dy=e.changedTouches[0].clientY-touchStart.y,dx=e.changedTouches[0].clientX-touchStart.x;if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.25)closeViewer();}
-   if(e.changedTouches.length===1&&e.touches.length===0){const p=pointOf(e.changedTouches[0]),now=Date.now();if(now-lastTapAt<320&&lastTapPoint&&Math.hypot(p.x-lastTapPoint.x,p.y-lastTapPoint.y)<32){if(imageScale>1)resetImage();else{const bounds=stage.getBoundingClientRect(),focusX=p.x-(bounds.left+bounds.width/2),focusY=p.y-(bounds.top+bounds.height/2);imageScale=2;imageX=-focusX;imageY=-focusY;clampImage();applyImageTransform();}lastTapAt=0;lastTapPoint=null;}else{lastTapAt=now;lastTapPoint=p;}}
+   if(touchStart.mode==='dismiss'&&e.changedTouches.length===1&&e.touches.length===0){const p=pointOf(e.changedTouches[0]),moved=Math.hypot(p.x-touchStart.x,p.y-touchStart.y),now=Date.now();if(moved<12){if(now-lastTapAt<320&&lastTapPoint&&Math.hypot(p.x-lastTapPoint.x,p.y-lastTapPoint.y)<32){if(imageScale>1)resetImage();else{const bounds=stage.getBoundingClientRect(),focusX=p.x-(bounds.left+bounds.width/2),focusY=p.y-(bounds.top+bounds.height/2);imageScale=2;imageX=-focusX;imageY=-focusY;clampImage();applyImageTransform();}lastTapAt=0;lastTapPoint=null;}else{lastTapAt=now;lastTapPoint=p;}}else{lastTapAt=0;lastTapPoint=null;}}
    touchStart=null;
   },{passive:true});
   viewerImg.addEventListener('dblclick',e=>{e.preventDefault();if(imageScale>1)resetImage();else{const bounds=stage.getBoundingClientRect(),focusX=e.clientX-(bounds.left+bounds.width/2),focusY=e.clientY-(bounds.top+bounds.height/2);imageScale=2;imageX=-focusX;imageY=-focusY;clampImage();applyImageTransform();}});
@@ -102,7 +102,7 @@
    const img=e.target.closest('img');if(!img||img.closest('.nx-image-viewer')||img.closest('[data-no-zoom]')||img.closest('button,a[download]'))return;
    const figure=img.closest('figure'),cap=figure?.querySelector('figcaption')?.textContent?.trim()||img.getAttribute('data-caption')||'';
    const credit=figure?.querySelector('.image-credit,.media-credit')?.textContent?.trim()||img.getAttribute('data-credit')||'';
-   e.preventDefault();e.stopPropagation();openImageViewer({src:img.currentSrc||img.src,alt:img.alt,caption:cap,credit});
+   e.preventDefault();e.stopPropagation();openImageViewer({src:img.currentSrc||img.src,alt:img.alt,caption:cap,credit,trigger:img});
   },true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.hidden){e.preventDefault();closeViewer();}});
   const openReferenceSearch=()=>{if(typeof showView==='function')showView('glossary');const input=$('#glossarySearch');if(input){input.placeholder=({sq:'Kërko term…',en:'Search a term…',mk:'Пребарај поим…'})[localStorage.getItem('nextshot-interface-language')||'sq'];input.focus();}};
