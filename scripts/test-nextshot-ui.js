@@ -305,7 +305,8 @@ async function seedBookRecoveryCase(page,mode){
     await page.locator('#pin2').fill('nextshot-test-pin-2026');
     await page.locator('#createPin').click();
     await page.waitForFunction(()=>document.querySelector('#roleBadge')?.textContent==='PROFESOR · LOKAL');
-    assert.match(await page.locator('#nxAdd').getAttribute('aria-label'),/professor actions|veprimet e profesorit|професорски дејства/i,'professor plus button has a role-specific accessible label');
+    await page.waitForFunction(()=>/Open professor actions|Hap veprimet e profesorit|Отвори професорски дејства/i.test(document.querySelector('#nxAdd')?.getAttribute('aria-label')||''),{timeout:3000});
+    assert.match(await page.locator('#nxAdd').getAttribute('aria-label'),/Open professor actions|Hap veprimet e profesorit|Отвори професорски дејства/i,'professor plus button has a role-specific accessible label');
     await page.locator('#nxAdd').click();
     await page.locator('#nxPlusActions [data-plus-action="idea"]').click();
     await page.waitForSelector('#studioTitle');
