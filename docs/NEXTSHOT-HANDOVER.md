@@ -473,3 +473,144 @@ Do not call the app release-candidate ready until all of these are evidenced:
 - [ ] Final user-facing copy and store listing pass, including a fresh scan for obsolete ChatGPT branding.
 
 A checked CI item means only the automated CI assertion passed. It does not substitute for physical-device evidence.
+
+
+---
+
+## 13. Core Android interaction correction — 18 December 2026
+
+### 13.1 Implementation and merge
+
+The independent APK review identified a critical usability risk: normal Android Back navigation was not explicitly handled for transient overlays, and custom programme/analysis destinations were not consistently represented in browser history.
+
+Implemented on `fix/android-back-image-viewer`, reviewed through PR #2 and squash-merged into `development`.
+
+- PR: https://github.com/Palivalu/NEXTSHOT/pull/2
+- Merge commit: `8d7da44abbd771a43e8176988e908939594d8838`
+- No changes to `main`.
+
+### 13.2 Back navigation contract
+
+The Android App plugin is now included (`@capacitor/app` 8.1.2). The intended priority is:
+
+1. Close full-screen image viewer.
+2. Close modal; if the form has unsaved edits, ask before discarding.
+3. Close Cinema Feed sheet.
+4. Close professor/student plus sheet.
+5. Close drawer.
+6. Close overflow menu.
+7. Return one logical step in page history.
+8. At Home, minimize the app instead of force-exiting it.
+
+Custom history is included for Programmes, Programme Detail, Film/Theatre Analysis and Student Documents. Android's native input method remains responsible for dismissing the keyboard before the app receives Back; do not blur a still-focused input as a substitute for knowing whether the keyboard is visible.
+
+### 13.3 Image viewer
+
+Educational images in the main document, book/reader content, and Cinema Feed source stills can open in a full-screen viewer.
+
+- Pinch zoom from 1× to 4×.
+- Pan while zoomed.
+- Double-tap to zoom to 2× at the tapped point; double-tap again to return to fit.
+- Swipe down to dismiss at fit size.
+- Android Back and Escape close the viewer.
+- Caption and available source credit are retained.
+- Focus returns to the originating image control.
+- Reader A− / A+ remains text-size control only; the previous reader gesture that scaled the whole document was removed.
+
+### 13.4 Automated validation
+
+PR validation run #50408050474 passed:
+
+- Node dependency installation and web validation.
+- Playwright browser UI tests, including modal discard confirmation, overlay Back priority, custom page history, image pinch/pan/double-tap/swipe and Cinema Feed image opening.
+- Capacitor Android sync and identity checks.
+- Non-destructive book backup migration test.
+- Android APK build and packaged asset verification.
+- Artifact upload.
+
+APK artifact from the successful PR build:
+- Name: `NEXTSHOT-1.2.2-APK`
+- Artifact ID: `17275389767`
+- Size: 15,287,826 bytes
+- SHA-256: `47d9cbfeb902bef9e8bc3825853d3ac382bff8db1c126f599aca9a2d7e87fa2c`
+- Run: https://github.com/Palivalu/NEXTSHOT/actions/runs/50408050474
+- Artifact expiry: 17 January 2027.
+
+This is a CI-built debug APK, not the signed production release. The PR build tree is identical to the squash-merged source tree. A post-merge `development` build is also running; use its artifact as the preferred canonical test package when available.
+
+### 13.5 Physical-device acceptance remains open
+
+Automated browser tests do not prove Android hardware behaviour. On a clean test device, test both Android gesture navigation and three-button navigation:
+
+- Drawer, plus sheet, overflow, Cinema Feed sheet and modal: one Back closes only the topmost layer.
+- Dirty modal: Back asks before discarding; cancel leaves edits intact.
+- Reader, glossary, books, Programmes, Programme Detail, Analysis and Student Documents: Back returns exactly one step.
+- Home: Back backgrounds/minimizes the app; reopening restores it.
+- Keyboard: Android IME dismisses first; next Back navigates.
+- Image viewer from a glossary/article image, book image and Cinema Feed still: pinch, pan, double-tap, swipe down, Back, caption/credit and focus restoration.
+- Verify text A− / A+ changes text without changing image scale.
+- Verify feed vertical scrolling still works and does not open the viewer accidentally.
+- Verify all of the above offline where the content is local.
+
+Do not uninstall the existing user installation to install a debug APK until the required app-data and separate books/media backups have been exported and verified. Debug signing may differ between CI runs. Prefer a clean test device for this QA pass. Physical-device results are still NOT TESTED until evidence is returned.
+
+### 13.6 Release status after this correction
+
+- [x] Browser UI automation passed on PR #2.
+- [x] Capacitor Android sync/identity passed.
+- [x] Backup migration test passed.
+- [x] Debug APK built and packaged assets verified.
+- [ ] Physical Android hardware Back and image gesture testing.
+- [ ] Full offline, role-separation, data restore and deep regression testing.
+- [ ] Production signing and signed AAB.
+
+Current status: suitable for the next internal QA cycle; not approved for public release.
+
+---
+
+## 14. Product feature decisions — prioritized beyond basic reliability
+
+Do not add features just because they are fashionable. The following backlog is ranked by NEXTSHOT's film-education and professional-reference purpose. Implement only after the core interaction and offline acceptance gates are stable.
+
+### Priority 1 — Everyday reference quality
+
+1. Resume exact reading position in books, glossary pages and checklists.
+2. Copy a definition with a proper source citation and bibliographic metadata.
+3. Search across Albanian, English and Macedonian equivalents, synonyms and aliases.
+4. Compare two related terms side by side, with distinctions and source references.
+5. Link quizzes and exercises back to the exact glossary terms and book sections they test.
+
+### Priority 2 — Film-specific learning tools
+
+6. Frame annotation: place markers, arrows and notes on a still/diagram; keep the original image and source credit intact.
+7. Shot-by-shot analysis timeline: timecode, shot size, angle, camera movement, duration, action, lighting, sound and edit.
+8. Side-by-side frame/shot comparison with synchronized notes and source attribution.
+9. Theatre blocking map: stage space, actor positions, movement paths and cues.
+
+These are stronger differentiators than generic calculators because they directly support film and theatre directing, analysis and teaching.
+
+### Priority 3 — Student and professor workflows
+
+10. Student learning portfolio: analyses, exercises, projects and teacher feedback, exportable as a reviewed portfolio.
+11. Professor weekly teaching pack: selected readings, terms, checklists, exercises and references in one offline package.
+12. Spaced review of saved terms without streak pressure or guilt mechanics.
+13. Personal observation note — “I saw this in a film” — linked to a term, frame or analysis.
+14. Offline content-pack update manager with storage estimate, version, rights and integrity checks.
+
+### Priority 4 — Device and sharing polish
+
+15. Tablet two-pane reading/reference layout.
+16. Share a term as a clean image/card with source attribution.
+17. Continue improving screen-reader labels, captions/transcripts, contrast, dynamic text and minimum 48dp touch targets.
+
+### Keep out of scope for now
+
+- Director viewfinder, depth-of-field calculator and sun tracker.
+- Always-online social feed.
+- Duolingo-style streaks or pressure-based gamification.
+- Unsourced generative AI answers presented as educational authority.
+- Generic features that do not improve film learning, analysis, teaching or professional practice.
+
+### Execution rule
+
+Do not start Priority 1 until the physical-device Back/image viewer smoke test passes. Then implement one small, testable feature slice at a time, with source/rights metadata, offline behaviour, student/professor permissions and automated regression coverage.
