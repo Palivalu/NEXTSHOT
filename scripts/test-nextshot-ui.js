@@ -239,6 +239,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     assert.ok(studioExportData.projects.some(p=>p.title==='NEXTSHOT automated test project — updated'),'studio export contains the edited project');
     await page.locator('#studioProjectList [data-studio-delete]').first().click();
     assert.doesNotMatch(await page.locator('#studioProjectList').innerText(),/NEXTSHOT automated test project — updated/,'studio project delete removes the project');
+    page.once('dialog',dialog=>dialog.accept());
+    await page.locator('#studioProjectsImportFile').setInputFiles(studioExportPath);
+    await page.waitForFunction(()=>document.querySelector('#studioProjectList')?.innerText.includes('NEXTSHOT automated test project — updated'),{timeout:5000});
+    assert.match(await page.locator('#studioProjectList').innerText(),/NEXTSHOT automated test project — updated/,'Studio project JSON backup imports and restores a deleted project');
 
     await openDrawer();
     await page.locator('#nxStudentDocuments').click();
