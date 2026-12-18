@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">NEXTSHOT</string>
-    <string name="title_activity_main">NEXTSHOT</string>
-    <string name="package_name">mk.gjuha.filmike</string>
-    <string name="custom_url_scheme">mk.gjuha.filmike</string>
-</resources>

@@ -4,7 +4,7 @@ name: Import verified Gjuha Filmike source and build NEXTSHOT
 
 on:
   push:
-    branches: [development]
+    branches: [development, 'release/**']
     paths:
       - ".github/workflows/**"
       - "app/**"
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: development
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -101,6 +101,7 @@ jobs:
           node scripts/validate-media-paths.js "$WEB"
           node scripts/audit-content-media.js "$WEB"
           node scripts/validate-content-schema.js
+          node scripts/validate-precache-completeness.js "$WEB"
           node scripts/test-local-book-migration.js "$WEB"
           node scripts/validate-source-completions.js "$WEB"
           node scripts/validate-mobile-experience.js "$WEB"
@@ -157,9 +158,9 @@ jobs:
           git status --short | sed -n '1,80p'
           if ! git diff --cached --quiet; then
             git commit -m "Import verified NEXTSHOT application and offline media"
-            git fetch origin development
-            git rebase origin/development
-            git push origin HEAD:development
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           else
             echo "Imported application already matches the committed development branch; no new commit required."
           fi

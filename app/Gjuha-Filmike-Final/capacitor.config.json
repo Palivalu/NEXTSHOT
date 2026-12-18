@@ -1,8 +1,0 @@
-{
-  "appId": "mk.gjuha.filmike",
-  "appName": "NEXTSHOT",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  }
-}
