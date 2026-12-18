@@ -15,6 +15,18 @@ on:
       - "source-archives/**"
       - "android-res-overrides/**"
       - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
+  pull_request:
+    branches: [development]
+    paths:
+      - ".github/workflows/**"
+      - "app/**"
+      - "scripts/**"
+      - "platform-data/**"
+      - "docs/**"
+      - "README.md"
+      - "source-archives/**"
+      - "android-res-overrides/**"
+      - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
 
 permissions:
   contents: write
