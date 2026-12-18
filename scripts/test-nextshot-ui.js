@@ -94,6 +94,25 @@ async function seedBookRecoveryCase(page,mode){
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#nxViewTitle').count(),1,'active page title target exists');
 
+    // Back navigation must dismiss transient UI before changing the page.
+    await page.locator('#nxMenu').click();
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back consumes an open drawer');
+    assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('nx-drawer-open')),false,'Back closes drawer without navigating away');
+    await page.locator('#nxAdd').click();
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back consumes the student plus sheet');
+    assert.doesNotMatch(await page.locator('.nx-plus-menu').getAttribute('class'),/open/,'Back closes plus sheet');
+    await page.evaluate(()=>window.modal('Back test','<p>temporary dialog</p>',''));
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back consumes an open modal');
+    assert.equal(await page.locator('#modalRoot').isHidden(),true,'Back closes modal without leaving the page');
+    await page.evaluate(()=>window.dispatchEvent(new CustomEvent('nextshot:open-image',{detail:{src:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22100%22%3E%3Crect width=%22200%22 height=%22100%22 fill=%22%23ddd%22/%3E%3C/svg%3E',alt:'Test diagram',caption:'Test caption'}})));
+    assert.equal(await page.locator('.nx-image-viewer').isVisible(),true,'image event opens full-screen viewer');
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back closes image viewer before page navigation');
+    assert.equal(await page.locator('.nx-image-viewer').isHidden(),true,'image viewer closes cleanly');
+    await page.evaluate(()=>{history.replaceState({view:'home'},'','#home');showView('glossary');});
+    assert.equal(await page.locator('#glossaryView').evaluate(el=>el.classList.contains('active')),true,'test page navigation enters glossary');
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back navigates from a nested page');
+    await page.waitForFunction(()=>document.querySelector('#homeView')?.classList.contains('active'));
+
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'en','language cycle to English');
     assert.equal(await page.locator('#nxLanguageToggle').getAttribute('aria-label'),'Language: English','English language control label');
