@@ -139,8 +139,8 @@ Statuses used below:
 - **CI-VERIFIED:** development CI has produced Android debug APKs.
 - **CI-VERIFIED:** NEXTSHOT branding is used for the user-visible app label.
 - **CI-VERIFIED:** the legacy Android application ID is retained to preserve upgrade compatibility.
-- **PARTIAL:** offline completeness is corrected on the release candidate branch but not yet reconciled into development.
-- **OPEN:** Playwright UI tests are not run by the latest development workflow.
+- **IN SOURCE:** development now includes all four missing offline assets (1,500 manifest entries) and runs the precache-completeness validator; automated CI result is pending.
+- **IN SOURCE:** the existing Playwright UI regression suite is now wired into development CI, including Chromium installation; automated CI result is pending.
 - **OPEN:** physical Android, airplane-mode, accessibility, signed release and production acceptance remain.
 
 ## 5. Current repository truth — 18 December 2026
@@ -149,23 +149,23 @@ Repository: [Palivalu/NEXTSHOT](https://github.com/Palivalu/NEXTSHOT)
 Active working branch: [development](https://github.com/Palivalu/NEXTSHOT/tree/development)  
 Single continuity document: this file.
 
-- **development HEAD:** `e927c87216d06460f706ed3bb1ea12d5d0e0826c` — clean handover refresh.
+- **development:** offline manifest, precache validator and Playwright UI regression integration have been committed after the clean handover refresh. The exact current HEAD is the latest commit on this branch.
 - **main:** `cfc7912532833673206c74264e1f539cc88da118`. It remains protected and untouched. Development and main are diverged (429 commits ahead, 4 behind at the last comparison).
 - **release/nextshot-rc1:** `86924263bdf210416fbf0b0931aea70e023f7f44`. This branch contains the verified offline-precache/workflow correction, but now diverges from development (release is 3 commits ahead and 1 behind). Do not merge the whole branch blindly; port and review the two relevant file changes.
 - **Latest successful development application build before the handover-only commit:** [Actions run 50200000954](https://github.com/Palivalu/NEXTSHOT/actions/runs/50200000954), on `c1867d6`.
 - **Release candidate validation/build:** [Actions run 50204104689](https://github.com/Palivalu/NEXTSHOT/actions/runs/50204104689), successful on the release branch's pre-import parent. The follow-up workflow commit is `8692426`.
 - **Development APK:** debug APK, version 1.2.2 / versionCode 4, artifact `NEXTSHOT-1.2.2-APK`, 15,283,411 bytes. This is not a signed production release and CI does not prove physical-device behavior.
-- **Development offline issue:** the 1,496-entry manifest omits `chatgpt-shell.js`, `chatgpt-shell.css`, `cinema-feed.js` and `2025-course-catalogue-v1.json`. The validator exists, but development workflow does not call it.
+- **Development offline correction:** the manifest now contains 1,500 entries, including `chatgpt-shell.js`, `chatgpt-shell.css`, `cinema-feed.js` and `2025-course-catalogue-v1.json`. The development workflow now invokes `scripts/validate-precache-completeness.js`. CI execution is pending.
 - **Release branch correction:** its manifest contains 1,500 entries and includes those four files; its workflow runs `scripts/validate-precache-completeness.js`. This passed in run `50204104689`.
-- **UI test gap:** `scripts/test-nextshot-ui.js` exists, but the latest development workflow explicitly leaves `npm run test:ui` to be run separately.
+- **UI regression integration:** `scripts/test-nextshot-ui.js` is now part of development CI via `npm run test:ui`, with Chromium installed in the workflow. CI execution is pending.
 - The last development commit updated only this handover. Its Actions run was still in progress when checked; check its result before relying on it.
 
 ## 6. What is not complete — honest boundaries
 
 These are real remaining requirements, not reasons to rebuild what already works:
 
-1. **Offline and release integrity:** port the release candidate's four-file precache fix and validator call into development; run CI and confirm the packaged APK includes all required assets.
-2. **UI regression:** execute the existing Playwright/E2E suite in CI; fix real failures; cover student/professor plus actions, menu/navigation, search/source opening, Cinema Feed, programme pages, both analysis workspaces and Studio.
+1. **Offline and release integrity:** the four-file precache correction and validator call are now in development. Await the workflow result; do not repeat manual checks unnecessarily.
+2. **UI regression:** Playwright/E2E is now wired into CI. Address only failures reported by the run; the suite covers student/professor actions, navigation, search/source opening, Cinema Feed, programmes, analysis and Studio.
 3. **Android acceptance:** install on physical phone/tablet; verify safe areas, keyboard, back navigation, orientation, touch targets, accessibility and airplane-mode use.
 4. **Backup and recovery:** prove real user-data export/import, interrupted import, storage quota failure and recovery without destroying existing data.
 5. **Content parity:** complete the German-to-Albanian omission/illustration map and confirm all media rights/credits. Re-count media against the exact packaged build.
@@ -251,4 +251,4 @@ Four external AI teams were asked to review the project. Teams A–C had limited
 - Do not create parallel handovers, status reports or roadmaps. Update this one file when the actual state changes.
 - Do the work, run the relevant tests once, report the result and the next concrete task. Avoid repeated unnecessary test/build cycles.
 
-**Starting point:** NEXTSHOT is an advanced working product under development, not a blank rebuild. Resume by porting the proven offline fix to `development`, then run UI regression and real-device acceptance. Everything else follows from the verified gaps above.
+**Starting point:** NEXTSHOT is an advanced working product under development, not a blank rebuild. Offline completeness and UI regression are now wired into development CI. Continue with data-safety and real-device acceptance, then complete the academic/content and Studio workflows.
