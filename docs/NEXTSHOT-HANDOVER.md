@@ -2773,3 +2773,164 @@ Implementation batch reference: Cinema Feed source, styles, app entry point and 
 - Each conversation stores the current feed concept. Reopening a conversation from History restores its associated concept card.
 - The source illustration resolver uses the original page image when present and a small set of already-packaged film-book illustrations as visual fallbacks.
 - The automated drawer-scrim test taps the visible area outside the 84%-width drawer; this is a test-coordinate correction, not a change to drawer behavior.
+
+---
+
+# 17. Consolidated contributor audits, current-state reconciliation and close-out — 18 December 2026
+
+**Purpose:** This is the current operational checkpoint. It consolidates the three independent read-only contributor/auditor reports supplied by the user, checks their claims against the live repository state, records the changes made after the reports' audited snapshot, and establishes one ordered continuation path. It does not replace the original 36-step roadmap or the BigBang work packages.
+
+## 17.1 Live repository state checked for this close-out
+
+- Repository: `Palivalu/NEXTSHOT`.
+- Active working branch: `development`.
+- Verified HEAD before this documentation close-out: `fdd6fd62ab680e398417169ca893837852319edf` — `Add locale-aware content fallback foundation`.
+- Latest GitHub Actions run: **#344 / run ID `50198600202` — success** on that exact HEAD.
+- The successful job completed source archive reconstruction, platform migrations, educational-content/offline-media validation, non-destructive book-backup migration tests, Android APK build, APK identity/packaged-web-asset verification and artifact upload.
+- The workflow is evidence of a successful CI build and its stated automated checks. It is **not** evidence of physical Android-device testing, airplane-mode acceptance, Play Store readiness, or a locally downloaded and independently inspected APK. The artifact has not been downloaded and verified in the current working environment; do not present a download link until that happens.
+- NEXTSHOT `main` was read and remains at `cfc7912532833673206c74264e1f539cc88da118`; this work does not change it.
+- No open pull requests were returned for the NEXTSHOT repository. The original `Palivalu/GjuhaFilmike` PR #3 remains **open and draft**; it was not merged or modified.
+- The only files currently present under `docs/` in the live NEXTSHOT tree are `NEXTSHOT-HANDOVER.md` and `category-labels.sq.json`. The historical reports and roadmap documents listed below have been consolidated as titled sections/appendices inside this master handover; they are not separate files in the current tree. Use this file as the canonical continuity document unless a later commit deliberately splits it out.
+
+## 17.2 What the three contributor audits contributed
+
+The three reports are useful as independent review input, not as a new source of product authority. Their detailed findings were made against the older source snapshot `ded499b9c5be1319b7b81996be0d3405cd27e2d7`. Every finding must therefore be classified against the current branch, not copied forward as if it described today's code.
+
+### Audit A — product, code and offline integrity
+
+Accepted findings:
+- Offline shell dependencies must be explicitly precached and validated.
+- Import must not erase unrelated existing media or user data.
+- Administrative writes need operation-level role checks, not just hidden navigation.
+- Local PIN/client role state must never be represented as institutional security.
+- Offline, backup, Android navigation/keyboard and device behavior need explicit acceptance tests.
+- A passing build is not equivalent to release acceptance.
+
+Reconciled against current `development`:
+- **Addressed in source/CI:** shell scripts/styles, Cinema Feed script and course catalogue were added to the precache manifest; a validator checks local script/link dependencies and verifies manifest files exist; the validator is part of CI.
+- **Addressed in source/CI:** destructive `store.clear()` import behavior was replaced by staged asset import, an import journal and startup recovery for interrupted book/media imports. This reduces risk but does not make LocalStorage and IndexedDB one fully atomic database transaction.
+- **Addressed in source:** operation-level `requireAdmin(action)` guards were added to multiple admin views, book/editor mutations, import/export and learning-graph operations. This is client-side role enforcement, not a secure authentication boundary.
+- **Still open:** real Android Back/keyboard-inset behavior, physical-device matrix, airplane-mode reload and media playback, real-user backup/restore round-trip, robust quota/error recovery, secure institutional identity and server-side authorization.
+- **Test-strength caveat:** `test-role-authorization-runtime.js` and `test-book-media-import-recovery.js` are source-contract checks. They must not be described as a full browser security test or an IndexedDB crash simulation.
+
+### Audit B — multilingual corpus and German-to-Albanian mapping
+
+Accepted findings:
+- The Albanian corpus is the only complete learning-content language at this stage.
+- UI language selection must not be confused with translated educational content.
+- German is the source/reference material for missing content and media, not a fourth primary UI language.
+- Translation, media provenance, rights and editorial review must be tracked separately.
+
+Reconciled against current `development`:
+- A locale-aware content registry/fallback foundation was added in `content-locales.json`, with app shell language state and offline precache updates.
+- This is **infrastructure only**. It does not mean the 426 entries, checklists, legacy articles, feed, search or all UI strings have been translated into Macedonian and English.
+- SQ remains the canonical complete corpus. MK and EN content packs and full UI dictionaries remain outstanding.
+- Historic content evidence remains: 426 glossary entries; 35 checklists (18 Check + 17 MCheck); 27 category nodes; 136 category placements; 113 unique linked pages; 11 supplemental classifications; 998 local media files. The earlier 1,270 local HTML media-reference count and zero-missing-path result are historical audit results and must be rerun against the current exact artifact before release.
+- The German source archive and complete German-to-Albanian comparison remain an important content task. Do not claim a complete current binary/content comparison until the German archive is present and its provenance, integrity and rights are verified.
+- The 27 proposed Albanian category labels in `category-labels.sq.json` still require editorial review.
+
+### Audit C — student/professor journeys and feature reality
+
+Accepted findings:
+- The app's search/retrieval assistant is not a generative AI tutor.
+- Feed actions and quiz interactions must be described according to what they really do.
+- Professor workflows, student personal tools and institutional workflows must be separated.
+- Empty states, first-run guidance, navigation consistency, touch targets, progress and source-linked assessment need end-to-end tests.
+- A local same-device workflow is not a classroom, cohort or server-publishing system.
+
+Reconciled against current `development`:
+- Some audit findings refer to an older UI snapshot and must not be repeated as current without checking. The current branch includes the Cinema Feed implementation and later interaction work recorded in Sections 14–16 of the consolidated checkpoint.
+- The Feed uses local source content and packaged illustrations where available; its question engine is local retrieval, not a generative AI service.
+- `Mësova` stores local learned state; `Pajisjet` hands off to indexed local reference material; `Analizo` opens the contextual question flow; `Kuiz` is an initial source-definition-based micro-question. These are useful foundations, not a complete equipment database, structured analysis curriculum or authored assessment bank.
+- Conversation history and feed concept association have implementation work recorded in Section 16.1; physical Android and complete end-to-end acceptance still need verification.
+- Student bookmarks, notes, history and learning state remain local-device features. Professor authoring/publication and role controls are local workflows, not multi-user institutional services.
+- The student/professor plus-button actions must remain role-specific: professor authoring (idea, book, Q&A, lesson/concept, exercise/activity); student personal learning actions (for example note, bookmark, learning question or personal study task). Do not expose professor authoring to students or label local search as AI.
+
+## 17.3 Current implementation close-out — what can be counted as done
+
+The following items are accepted as implemented at the source/CI level, subject to the explicit limits above:
+
+1. The NEXTSHOT repository has a protected working convention: development-only changes; stable `main` and the original GjuhaFilmike source/PR remain untouched.
+2. The original source archive is retained and reconstructed/verified by CI.
+3. The existing Albanian glossary, checklist, category and media foundation is preserved in the imported app.
+4. Offline shell dependencies now have explicit precache entries and a CI completeness validator.
+5. Book/media import now stages assets and uses a recovery journal rather than clearing the whole asset store.
+6. Multiple admin mutation paths have operation-level client-side role guards.
+7. Locale-aware content fallback infrastructure exists; full MK/EN translation does not.
+8. The Cinema Feed and its core local learning interactions are in the app source, with limitations documented in Sections 15–16.
+9. The current development HEAD has a successful CI Android APK build and APK identity/package-content verification.
+10. This handover is the canonical consolidated record for product decisions, the original 36-step roadmap, BigBang work packages and contributor audit findings.
+
+## 17.4 Work that remains open — no false completion
+
+### Release-critical product and technical work
+- Complete one coherent navigation system and the ChatGPT-like top header/menu + bottom composer/plus behavior. Remove contradictory legacy navigation only after equivalent routes and tests exist.
+- Verify the Cinema Feed, chat overlay, minimize-to-history, reopen, delete-message and clear-history journeys on Android; confirm keyboard and safe-area behavior.
+- Complete first-run onboarding, clear offline/local-data explanation, useful empty-library state and localized confirmations/errors.
+- Complete student and professor end-to-end journeys, including professor idea creation and student-safe personal plus actions.
+- Finish search/history behavior for long conversations, published concepts, Q&A and book-body results; every result must open its correct source.
+- Build real, authored and source-linked analysis/quiz/activity flows; do not disguise a prefilled search or single-choice micro-question as a complete assessment.
+- Reconcile media references and offline package against the exact APK; test fresh install and airplane-mode use.
+- Verify real export/import and crash/quota recovery with representative nested books and media. Keep the staged-import limitation documented.
+- Perform actual Android phone/tablet and accessibility checks. CI alone is insufficient.
+
+### Multilingual and content work
+- Centralize and complete SQ/MK/EN interface strings.
+- Pilot human-reviewed MK and EN translations on a controlled set of terms/checklists before scaling.
+- Add locale-aware content packs and search/feed/article rendering without silently presenting SQ as translated content.
+- Restore/verify the German source archive and complete a stable-ID German-to-Albanian content/media/rights map.
+- Reconcile the 1,270 historical HTML media references and all 998 assets on the current artifact; resolve stale legacy CSS image references through a focused behavior test.
+- Complete editorial review of all category labels, terminology, source attribution and rights.
+
+### Academic and institutional work
+Prepare the following workspaces as explicit, navigable programme areas without inventing curricula, credits, outcomes or accreditation claims:
+- Film Directing
+- Theatre Directing
+- Screenwriting and Dramaturgy
+- Film Editing
+- Acting
+- Cinematography
+- Film Production
+- Film Analysis
+- Theatre Analysis
+
+The programme shells and shared structural elements can be prepared now; authored materials, course mapping, assessment, programme outcomes and accreditation evidence must be added only from verified faculty/institutional sources. Film Analysis and Theatre Analysis are distinct areas and must not be hidden as minor subsections of another discipline.
+
+### Platform work that remains future/institutional
+- Secure server-side identity, teacher/student/admin permissions and audit trails.
+- Courses, cohorts, enrollment, assignment submission, grading and secure cross-device sync.
+- Server-backed canonical publishing/version history and multi-user review.
+- Genuine source-grounded generative AI tutoring/analysis with transparent provenance and appropriate privacy controls.
+- Full Book II and subsequent book content, authored and reviewed rather than merely listed in the catalogue.
+
+## 17.5 Roadmap accounting — preserve all 36 steps
+
+The original 36 steps in the embedded `docs/MASTER-ROADMAP.md` section remain intact and **none is marked complete by this audit reconciliation**. The categories below are execution status summaries, not replacements for the numbered acceptance criteria:
+
+| Steps | Scope | Current close-out status |
+|---|---|---|
+| 1–6 | Home, navigation, search and mobile shell | Partial foundation; final unified UX and device acceptance open |
+| 7–15 | Existing content, books, media, backups, QA and Albanian editorial review | Significant preserved/automated baseline; full functional, rights and device acceptance open |
+| 16–18 | Secure identity, courses and student work/assessment | Local role/prototype foundation only; institutional implementation open |
+| 19–28 | Book II research and Generative Cinematography curriculum | Planning/research scope; no claim of a complete authored book |
+| 29–36 | Shared textbook system, activities, reading tools, rights, publishing and catalogue | Some local foundations exist; complete editorial/publishing/release acceptance open |
+
+Do not delete, renumber, compress or silently close any of the 36 original checklist items. The 20 BigBang work packages and the nine academic workspace areas expand the product scope; they do not replace the 36-step roadmap.
+
+## 17.6 Execution order from this checkpoint
+
+1. **Repository and continuity:** keep this handover current; inspect live branch/CI before each implementation batch; retain source provenance and protected branches.
+2. **Core UX finish:** finish one navigation model, top menu/header, role-aware plus actions, history and conversation lifecycle; verify on Android.
+3. **Student/professor journeys:** finish the most common complete workflows and honest empty/error states.
+4. **Search, Feed and assessment:** source-grounded search and contextual learning; implement real structured analysis and an authored quiz bank.
+5. **Books, backup and media:** verify a real nested-book round-trip and every required offline media reference; preserve recovery.
+6. **Academic workspace shells:** prepare all nine areas, including Film Analysis and Theatre Analysis, with shared structure and honest empty states; add content only from approved material.
+7. **Language:** complete UI localization, then pilot MK/EN learning content and scale through human review.
+8. **German source reconciliation and rights:** restore the archive, compare by stable IDs, complete credits/licensing and asset packaging.
+9. **Institutional architecture:** only after requirements and migration proof, implement secure accounts, classes, submissions, server publishing and sync.
+10. **Release gate:** physical Android acceptance, airplane-mode test, accessibility, real backup/restore, academic/editorial/rights approval and artifact verification.
+
+## 17.7 Session handover rule
+
+A future session must start by reading this master file, inspecting the live `development` HEAD and the latest Actions run, then continuing at the first unfinished item in Section 17.6. Do not restart the project, ask the user to repeat the BigBang, or treat contributor recommendations as completed work. Do not merge PR #3 or touch `main` without explicit user approval.
+
