@@ -1,4 +1,4 @@
-const CACHE='gjuha-filmike-v3';
+const CACHE='nextshot-v4';
 const MANIFEST='./precache-manifest.json';
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);const r=await fetch(MANIFEST);const files=await r.json();await cache.addAll(files);await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys()){if(key!==CACHE)await caches.delete(key);}await self.clients.claim();})()));
