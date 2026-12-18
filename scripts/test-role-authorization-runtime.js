@@ -37,7 +37,7 @@ const noteStart=app.indexOf('function addNote()'),bookmarkStart=app.indexOf('fun
 assert.ok(noteStart>=0&&bookmarkStart>noteStart,'personal note/bookmark handlers missing');
 const notes=app.slice(noteStart,bookmarkStart);
 assert.ok(notes.includes('saved.notes')&&!notes.includes('requireAdmin'),'personal note flow unexpectedly guarded or changed');
-const bookmarkEnd=app.indexOf('\\nfunction ',bookmarkStart+1);
+const bookmarkEnd=app.indexOf('\nfunction ',bookmarkStart+1);
 const bookmarks=app.slice(bookmarkStart,bookmarkEnd>bookmarkStart?bookmarkEnd:app.length);
 assert.ok(bookmarks.includes('saved.bookmarks')&&!bookmarks.includes('requireAdmin'),'bookmark flow unexpectedly guarded or changed');
 console.log('ROLE AUTHORIZATION SOURCE CONTRACT PASSED. This is a source-level regression test, not a browser/device authentication test.');
