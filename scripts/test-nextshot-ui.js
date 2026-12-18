@@ -104,6 +104,10 @@ async function seedBookRecoveryCase(page,mode){
     await page.evaluate(()=>window.modal('Back test','<p>temporary dialog</p>',''));
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back consumes an open modal');
     assert.equal(await page.locator('#modalRoot').isHidden(),true,'Back closes modal without leaving the page');
+    await page.locator('#nxFeedCards .nx-feed-card [data-action="learn"]').first().click();
+    assert.equal(await page.locator('.nx-feed-sheet').count(),1,'student action opens Cinema Feed sheet');
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back dismisses Cinema Feed sheet');
+    assert.equal(await page.locator('.nx-feed-sheet').count(),0,'Cinema Feed sheet closes without navigating away');
     await page.evaluate(()=>window.dispatchEvent(new CustomEvent('nextshot:open-image',{detail:{src:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22100%22%3E%3Crect width=%22200%22 height=%22100%22 fill=%22%23ddd%22/%3E%3C/svg%3E',alt:'Test diagram',caption:'Test caption'}})));
     assert.equal(await page.locator('.nx-image-viewer').isVisible(),true,'image event opens full-screen viewer');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back closes image viewer before page navigation');
@@ -121,6 +125,9 @@ async function seedBookRecoveryCase(page,mode){
     await page.locator('#nxFeedCards .nx-feed-card.has-source-media .nx-scene-composition').first().click();
     assert.equal(await page.locator('.nx-image-viewer').isVisible(),true,'tapping a real Cinema Feed image opens the viewer');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back closes a tapped feed image');
+    await page.evaluate(()=>{window.__nextshotMinimized=false;window.Capacitor={Plugins:{App:{minimizeApp:()=>{window.__nextshotMinimized=true;return Promise.resolve();}}}};});
+    assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back at Home delegates to Android minimize');
+    assert.equal(await page.evaluate(()=>window.__nextshotMinimized),true,'Home Back backgrounds the app instead of force-exiting it');
 
     await page.locator('#nxLanguageToggle').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'en','language cycle to English');
