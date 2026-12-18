@@ -23,6 +23,36 @@ const server = http.createServer((req,res)=>{
 });
 const errors=[];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function seedBookRecoveryCase(page,mode){
+  await page.evaluate(async mode=>{
+    const storeKey='gjuha-filmike-v1',assetDbName='gjuha-filmike-assets-v1',assetId='nextshot-recovery-test-asset',stagingId='__import_staging__:'+assetId;
+    const previous=JSON.parse(localStorage.getItem(storeKey)||'{}');
+    previous.books=[{id:'recovery-previous-book',name:'PREVIOUS RECOVERY BOOK',status:'draft',chapters:[]}];
+    const next=JSON.parse(JSON.stringify(previous));
+    next.books=[{id:'recovery-next-book',name:'RECOVERED IMPORT BOOK',status:'draft',chapters:[]}];
+    const previousSerialized=JSON.stringify(previous),serialized=JSON.stringify(next);
+    localStorage.setItem(storeKey,previousSerialized);
+    const stateDb=await new Promise((resolve,reject)=>{const req=indexedDB.open('GjuhaFilmikeDB',1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    await new Promise((resolve,reject)=>{const tx=stateDb.transaction('state','readwrite');tx.objectStore('state').put(previous,'app');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+    stateDb.close();
+    const assetDb=await new Promise((resolve,reject)=>{const req=indexedDB.open(assetDbName,1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    await new Promise((resolve,reject)=>{const tx=assetDb.transaction('assets','readwrite'),assets=tx.objectStore('assets');assets.delete(assetId);assets.delete(stagingId);if(mode==='final')assets.put({name:'recovery.bin',type:'application/octet-stream',size:1,blob:new Blob(['x'])},assetId);if(mode==='staged')assets.put({name:'recovery.bin',type:'application/octet-stream',size:1,blob:new Blob(['x'])},stagingId);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+    assetDb.close();
+    localStorage.setItem('nextshot-book-import-journal-v1',JSON.stringify({version:1,previousSerialized,serialized,stagingIds:[stagingId],assetIds:[assetId],previousAssetIds:[]}));
+  },mode);
+  await page.reload({waitUntil:'networkidle'});
+  await page.waitForSelector('#nxLanguageToggle');
+  const state=await page.evaluate(()=>JSON.parse(localStorage.getItem('gjuha-filmike-v1')||'{}'));
+  assert.equal(state.books?.[0]?.id,mode==='rollback'?'recovery-previous-book':'recovery-next-book','book import recovery restores or completes the correct metadata for '+mode+' state');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nextshot-book-import-journal-v1')),null,'book import recovery clears the journal after '+mode+' recovery');
+  const assets=await page.evaluate(async()=>{
+    const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('gjuha-filmike-assets-v1',1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    const values=await new Promise((resolve,reject)=>{const tx=db.transaction('assets','readonly'),store=tx.objectStore('assets'),a=store.get('nextshot-recovery-test-asset'),s=store.get('__import_staging__:nextshot-recovery-test-asset');tx.oncomplete=()=>resolve({final:!!a.result,staging:!!s.result});tx.onerror=()=>reject(tx.error);});
+    db.close();return values;
+  });
+  assert.equal(assets.final,mode!=='rollback','asset promotion outcome is correct for '+mode+' state');
+  assert.equal(assets.staging,false,'staging assets are cleaned after '+mode+' recovery');
+}
 (async()=>{
   await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
   const browser=await chromium.launch({headless:true});
@@ -35,6 +65,12 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     assert.ok(await page.locator('#nxFeedCards .nx-feed-card').count()>0,'Cinema Feed renders local film concepts');
     await page.waitForFunction(()=>document.querySelectorAll('#nxFeedCards .nx-feed-card.has-source-media').length>0,{timeout:12000});
     assert.ok(await page.locator('#nxFeedCards .nx-feed-card.has-source-media').count()>0,'Cinema Feed reuses illustrations from the offline Albanian source book');
+
+    // Simulate restart after each durable boundary of the book-import journal.
+    await seedBookRecoveryCase(page,'final');
+    await seedBookRecoveryCase(page,'staged');
+    await seedBookRecoveryCase(page,'rollback');
+
     assert.equal(await page.locator('#nxMinimizeChat').isHidden(),true,'minimize control is hidden until a conversation opens');
     await page.locator('#nxPrompt').focus();
     assert.equal(await page.locator('#nxMinimizeChat').isVisible(),true,'conversation overlay exposes minimize');
