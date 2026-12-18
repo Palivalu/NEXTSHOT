@@ -33,9 +33,10 @@
    if(menu.classList.contains('open')){menu.classList.remove('open');$('#nxMore').setAttribute('aria-expanded','false');return true;}
    const active=document.activeElement;
    if(active&&active!==document.body&&(/^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)||active.isContentEditable)){active.blur();return true;}
-   const state=window.history.state;
-   if(state&&state.view&&state.view!=='home'&&window.history.length>1&&!backPending){
-    backPending=true;window.history.back();setTimeout(()=>{backPending=false;},700);return true;
+   const state=window.history.state,active=document.querySelector('.view.active'),activeName=active?.id?.replace(/View$/,'').replace(/^nx/,'').replace(/^./,c=>c.toLowerCase())||'home',current=state?.view||activeName;
+   if(current!=='home'){
+    if(window.history.length>1&&!backPending){backPending=true;window.history.back();setTimeout(()=>{backPending=false;},700);return true;}
+    if(typeof window.showView==='function'){window.showView('home');return true;}
    }
    const app=window.Capacitor?.Plugins?.App;
    if(app?.minimizeApp){app.minimizeApp().catch(err=>console.warn('Could not minimize NEXTSHOT',err));return true;}
@@ -82,7 +83,8 @@
    if(!touchStart)return;
    if(e.touches.length===2&&touchStart.mode==='pinch'){
     e.preventDefault();const c=touchCenter(e.touches),factor=touchDistance(e.touches)/Math.max(1,touchStart.distance),next=Math.max(1,Math.min(4,touchStart.scale*factor)),ratio=next/touchStart.scale;
-    imageX=touchStart.x*ratio+(c.x-touchStart.cx)*(1-ratio);imageY=touchStart.y*ratio+(c.y-touchStart.cy)*(1-ratio);imageScale=next;clampImage();applyImageTransform();
+    const bounds=stage.getBoundingClientRect(),focusX=c.x-(bounds.left+bounds.width/2),focusY=c.y-(bounds.top+bounds.height/2);
+    imageX=touchStart.x*ratio+focusX*(1-ratio);imageY=touchStart.y*ratio+focusY*(1-ratio);imageScale=next;clampImage();applyImageTransform();
    }else if(e.touches.length===1&&touchStart.mode==='pan'&&imageScale>1){
     e.preventDefault();imageX=touchStart.baseX+e.touches[0].clientX-touchStart.x;imageY=touchStart.baseY+e.touches[0].clientY-touchStart.y;clampImage();applyImageTransform();
    }
@@ -90,10 +92,10 @@
   stage.addEventListener('touchend',e=>{
    if(!touchStart)return;
    if(touchStart.mode==='dismiss'&&e.changedTouches.length){const dy=e.changedTouches[0].clientY-touchStart.y,dx=e.changedTouches[0].clientX-touchStart.x;if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.25)closeViewer();}
-   if(e.changedTouches.length===1&&e.touches.length===0){const p=pointOf(e.changedTouches[0]),now=Date.now();if(now-lastTapAt<320&&lastTapPoint&&Math.hypot(p.x-lastTapPoint.x,p.y-lastTapPoint.y)<32){if(imageScale>1)resetImage();else{imageScale=2;imageX=0;imageY=0;applyImageTransform();}lastTapAt=0;lastTapPoint=null;}else{lastTapAt=now;lastTapPoint=p;}}
+   if(e.changedTouches.length===1&&e.touches.length===0){const p=pointOf(e.changedTouches[0]),now=Date.now();if(now-lastTapAt<320&&lastTapPoint&&Math.hypot(p.x-lastTapPoint.x,p.y-lastTapPoint.y)<32){if(imageScale>1)resetImage();else{const bounds=stage.getBoundingClientRect(),focusX=p.x-(bounds.left+bounds.width/2),focusY=p.y-(bounds.top+bounds.height/2);imageScale=2;imageX=-focusX;imageY=-focusY;clampImage();applyImageTransform();}lastTapAt=0;lastTapPoint=null;}else{lastTapAt=now;lastTapPoint=p;}}
    touchStart=null;
   },{passive:true});
-  viewerImg.addEventListener('dblclick',e=>{e.preventDefault();if(imageScale>1)resetImage();else{imageScale=2;imageX=0;imageY=0;applyImageTransform();}});
+  viewerImg.addEventListener('dblclick',e=>{e.preventDefault();if(imageScale>1)resetImage();else{const bounds=stage.getBoundingClientRect(),focusX=e.clientX-(bounds.left+bounds.width/2),focusY=e.clientY-(bounds.top+bounds.height/2);imageScale=2;imageX=-focusX;imageY=-focusY;clampImage();applyImageTransform();}});
   window.addEventListener('nextshot:open-image',e=>openImageViewer(e.detail));
   document.addEventListener('click',e=>{
    const img=e.target.closest('img');if(!img||img.closest('.nx-image-viewer')||img.closest('[data-no-zoom]')||img.closest('button,a[download]'))return;
