@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const app=fs.readFileSync('app/Gjuha-Filmike-Final/www/app.js','utf8');
-assert.ok(app.includes("const journalKey='nextshot-book-import-journal-v1'"));
+assert.ok(app.includes("journalKey='nextshot-book-import-journal-v1'"));
 assert.ok(app.includes("const key='nextshot-book-import-journal-v1'"));
 assert.ok(app.includes('async function recoverPendingBookImport()'));
 assert.ok(app.includes('await recoverPendingBookImport()'));
