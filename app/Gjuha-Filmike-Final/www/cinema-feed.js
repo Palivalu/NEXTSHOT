@@ -55,7 +55,6 @@ const openChat=()=>{if(!findTranscript())return;feed.append(transcript);transcri
 $('#nxMinimizeChat').addEventListener('click',closeChat);
 const prompt=$('#nxPrompt');prompt.addEventListener('focus',()=>{if(!document.body.classList.contains('nx-chat-open'))openChat()});
 new MutationObserver(()=>{if(findTranscript()&&!transcript.classList.contains('nx-feed-transcript')&&document.body.classList.contains('nx-chat-open'))feed.append(transcript)}).observe(home,{childList:true,subtree:true});
-const syncConversationFeedContext=()=>{if(!restoreFeedContext())persistFeedContext();};
 // The chat shell creates #nxTranscript during its own initialization. Observe the stable
 // home container rather than a possibly-not-yet-created transcript node; a null observer
 // target would abort the rest of Cinema Feed initialization on slower devices.
