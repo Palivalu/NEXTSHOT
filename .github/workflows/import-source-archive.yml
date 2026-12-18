@@ -171,6 +171,8 @@ jobs:
           set -euo pipefail
           npm install
           npm run build
+          npx playwright install --with-deps chromium
+          npm run test:ui
           if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
           node <<'NODE'
@@ -210,8 +212,6 @@ jobs:
           print("Installed NEXTSHOT launcher icon in all legacy Android density buckets plus adaptive icon.")
           PY
 
-      # First device-test APK is not gated on the optional browser suite.
-      # The UI suite remains available via npm run test:ui and will be run separately.
 
       - name: Test non-destructive book backup migration
         run: node scripts/test-book-backup-migration.js
