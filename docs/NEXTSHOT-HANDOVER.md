@@ -106,7 +106,8 @@ Statuses used below:
 - **PARTIAL:** audio support and caption/alt-text/credit/rights fields need complete UI and device acceptance.
 - **CI-VERIFIED:** migration fixtures cover identifiers, nested hierarchy, ordering, media bytes/checksums and structured credits.
 - **LOCAL FOUNDATION:** local draft/publish states exist; this is not secure, server-backed canonical publishing.
-- **PARTIAL:** backup/export/import safety work exists, but real user-data round-trip and crash/quota recovery are not proven.
+- **IN SOURCE:** the general app-data backup now excludes the book catalogue/media payload and explicitly warns before replacing local edits, notes, projects and learning data; restore preserves the existing book catalogue and its IndexedDB media. The dedicated book backup remains the only path for restoring books and their media together.
+- **PARTIAL:** real user-data round-trip, interrupted general restore and crash/quota recovery are not yet proven.
 
 ### C. Learning and teaching
 - **CI-VERIFIED:** learning graph v1 schema, fixture and validator exist.
