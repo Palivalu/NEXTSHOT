@@ -48,7 +48,7 @@ AI4 listed 42 German media basenames as unmatched after suffix normalization.
 
 Direct comparison against the Albanian package found:
 
-- **40 image basenames have corresponding Albanian-package assets** after normalizing the German `_de` suffix. The visual pairs were checked; several intentionally contain localized labels or small presentation differences.
+- **39 image basenames have corresponding Albanian-package assets** after normalizing the German `_de` suffix. The visual pairs were checked; several intentionally contain localized labels or small presentation differences.
 - `distance_de.mp4` has a corresponding `distance.mp4` in the Albanian package. Both are H.264, 1918×962, 21 seconds. The existing Albanian-package version uses English technical labels; the German-labelled variant is not needed to fill a missing asset.
 - `distance_de.mp4` is not referenced by the German HTML content.
 - `logo.svg` and `slogan.svg` are used by the German Info/branding page, not as missing glossary teaching media; no Albanian content dependency requires importing them.
