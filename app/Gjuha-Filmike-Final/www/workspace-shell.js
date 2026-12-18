@@ -61,7 +61,7 @@
   const resetImage=()=>{imageScale=1;imageX=0;imageY=0;applyImageTransform();};
   const openImageViewer=detail=>{
    if(!detail?.src)return;
-   const lang=localStorage.getItem('nextshot-interface-language')||'sq',copy={sq:{label:'Shikuesi i fotografisë',close:'Mbyll fotografinë',hint:'Pinch për të zmadhuar · Double-tap për 2×'},en:{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap for 2×'},mk:{label:'Прегледувач на слики',close:'Затвори ја сликата',hint:'Стисни за зумирање · Двоен допир за 2×'}}[lang]||{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap for 2×'};
+   const lang=localStorage.getItem('nextshot-interface-language')||'sq',copy={sq:{label:'Shikuesi i fotografisë',close:'Mbyll fotografinë',hint:'Pinch për zmadhim · Double-tap 2× · Rrëshqit poshtë për mbyllje'},en:{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap 2× · Swipe down to close'},mk:{label:'Прегледувач на слики',close:'Затвори ја сликата',hint:'Стисни за зумирање · Двоен допир 2× · Повлечи надолу за затворање'}}[lang]||{label:'Image viewer',close:'Close image',hint:'Pinch to zoom · Double-tap for 2×'};
    viewer.setAttribute('aria-label',copy.label);viewer.querySelector('.nx-image-close').setAttribute('aria-label',copy.close);viewer.querySelector('.nx-image-hint').textContent=copy.hint;
    const src=String(detail.src);if(!/^(https?:|blob:|data:image\/)/i.test(src))return;
    imageTrigger=detail.trigger||null;viewerImg.alt=detail.alt||'Ilustrim NEXTSHOT';viewerImg.src=src;
@@ -93,7 +93,7 @@
   stage.addEventListener('touchend',e=>{
    if(!touchStart)return;
    if(touchStart.mode==='dismiss'&&e.changedTouches.length){const dy=e.changedTouches[0].clientY-touchStart.y,dx=e.changedTouches[0].clientX-touchStart.x;if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.25)closeViewer();}
-   if(touchStart.mode==='dismiss'&&e.changedTouches.length===1&&e.touches.length===0){const p=pointOf(e.changedTouches[0]),moved=Math.hypot(p.x-touchStart.x,p.y-touchStart.y),now=Date.now();if(moved<12){if(now-lastTapAt<320&&lastTapPoint&&Math.hypot(p.x-lastTapPoint.x,p.y-lastTapPoint.y)<32){if(imageScale>1)resetImage();else{const bounds=stage.getBoundingClientRect(),focusX=p.x-(bounds.left+bounds.width/2),focusY=p.y-(bounds.top+bounds.height/2);imageScale=2;imageX=-focusX;imageY=-focusY;clampImage();applyImageTransform();}lastTapAt=0;lastTapPoint=null;}else{lastTapAt=now;lastTapPoint=p;}}else{lastTapAt=0;lastTapPoint=null;}}
+   if(touchStart.mode!=='pinch'&&e.changedTouches.length===1&&e.touches.length===0){const p=pointOf(e.changedTouches[0]),moved=Math.hypot(p.x-touchStart.x,p.y-touchStart.y),now=Date.now();if(moved<12){if(now-lastTapAt<320&&lastTapPoint&&Math.hypot(p.x-lastTapPoint.x,p.y-lastTapPoint.y)<32){if(imageScale>1)resetImage();else{const bounds=stage.getBoundingClientRect(),focusX=p.x-(bounds.left+bounds.width/2),focusY=p.y-(bounds.top+bounds.height/2);imageScale=2;imageX=-focusX;imageY=-focusY;clampImage();applyImageTransform();}lastTapAt=0;lastTapPoint=null;}else{lastTapAt=now;lastTapPoint=p;}}else{lastTapAt=0;lastTapPoint=null;}}
    touchStart=null;
   },{passive:true});
   viewerImg.addEventListener('dblclick',e=>{e.preventDefault();if(imageScale>1)resetImage();else{const bounds=stage.getBoundingClientRect(),focusX=e.clientX-(bounds.left+bounds.width/2),focusY=e.clientY-(bounds.top+bounds.height/2);imageScale=2;imageX=-focusX;imageY=-focusY;clampImage();applyImageTransform();}});
