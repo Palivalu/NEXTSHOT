@@ -112,6 +112,8 @@ jobs:
           node scripts/test-platform-search.js
           node scripts/test-book-publication.js
           node scripts/test-book-backup-transaction.js
+          node scripts/test-role-authorization-runtime.js
+          node scripts/test-book-media-import-recovery.js
           node scripts/test-learning-graph.js
           node scripts/validate-learning-graph.js platform-data/fixtures/learning-graph-v1.valid.json
           node scripts/test-learning-ui.js
