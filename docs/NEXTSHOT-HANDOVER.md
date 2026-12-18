@@ -1,6 +1,6 @@
 # NEXTSHOT — Master Handover and Continuity Record
 
-**Updated:** 2026-12-16  
+**Updated:** 2026-12-18  
 **Identity:** NEXTSHOT  
 **Tagline:** FILM KNOWLEDGE. FOR LIFE.  
 **Working branch:** `development`  
@@ -2778,17 +2778,18 @@ Implementation batch reference: Cinema Feed source, styles, app entry point and 
 
 # 17. Consolidated contributor audits, current-state reconciliation and close-out — 18 December 2026
 
-**Purpose:** This is the current operational checkpoint. It consolidates the three independent read-only contributor/auditor reports supplied by the user, checks their claims against the live repository state, records the changes made after the reports' audited snapshot, and establishes one ordered continuation path. It does not replace the original 36-step roadmap or the BigBang work packages.
+**Purpose:** This is the operational checkpoint. Four independent AI review teams were asked to inspect NEXTSHOT. Teams A–C had limited repository access and supplied mainly conceptual or partial review; Team D supplied the most substantive audit and patch proposal. Their findings are reference input, not authority: claims are accepted only after checking the live repository. This section does not replace the original 36-step roadmap or the BigBang work packages.
 
 ## 17.1 Live repository state checked for this close-out
 
 - Repository: `Palivalu/NEXTSHOT`.
 - Active working branch: `development`.
-- Verified HEAD before this documentation close-out: `fdd6fd62ab680e398417169ca893837852319edf` — `Add locale-aware content fallback foundation`.
-- Latest GitHub Actions run: **#344 / run ID `50198600202` — success** on that exact HEAD.
+- Live `development` HEAD at this update: `c1867d6131be9263db02008f9d38235b88ef0209` — `Reconcile contributor audits and close out current NEXTSHOT work`. The preceding application-code HEAD is `fdd6fd62ab680e398417169ca893837852319edf`.
+- Latest development GitHub Actions run: **#345 / run ID `50200000954` — success** on `c1867d6`. It completed archive verification, migrations, content/media checks, Android debug build, APK identity/package verification and artifact uploads. It did **not** run the Playwright UI suite.
 - The successful job completed source archive reconstruction, platform migrations, educational-content/offline-media validation, non-destructive book-backup migration tests, Android APK build, APK identity/packaged-web-asset verification and artifact upload.
 - The workflow is evidence of a successful CI build and its stated automated checks. It is **not** evidence of physical Android-device testing, airplane-mode acceptance, Play Store readiness, or a locally downloaded and independently inspected APK. The artifact has not been downloaded and verified in the current working environment; do not present a download link until that happens.
-- NEXTSHOT `main` was read and remains at `cfc7912532833673206c74264e1f539cc88da118`; this work does not change it.
+- NEXTSHOT `main` remains at `cfc7912532833673206c74264e1f539cc88da118`. Comparison: `development` is 429 commits ahead and 4 behind `main` (diverged); do not merge or reconcile automatically.
+- A separate `release/nextshot-rc1` branch now exists at `86924263bdf210416fbf0b0931aea70e023f7f44`, three commits ahead of `development` and not behind. It contains an offline-precache fix and a release-aware workflow. Its successful Actions run **#346 / run ID `50204104689`** ran on predecessor commit `62d31e764be18e2cfbab637c19c9d0e79dd6a1d1`; the workflow validator passed and the Android build/package checks passed. The subsequent workflow-generated commit `8692426` updated the final imported manifest. This branch has not been merged into `development`.
 - No open pull requests were returned for the NEXTSHOT repository. The original `Palivalu/GjuhaFilmike` PR #3 remains **open and draft**; it was not merged or modified.
 - The only files currently present under `docs/` in the live NEXTSHOT tree are `NEXTSHOT-HANDOVER.md` and `category-labels.sq.json`. The historical reports and roadmap documents listed below have been consolidated as titled sections/appendices inside this master handover; they are not separate files in the current tree. Use this file as the canonical continuity document unless a later commit deliberately splits it out.
 
@@ -2796,7 +2797,7 @@ Implementation batch reference: Cinema Feed source, styles, app entry point and 
 
 The three reports are useful as independent review input, not as a new source of product authority. Their detailed findings were made against the older source snapshot `ded499b9c5be1319b7b81996be0d3405cd27e2d7`. Every finding must therefore be classified against the current branch, not copied forward as if it described today's code.
 
-### Audit A — product, code and offline integrity
+### Audit A — product, code and offline integrity (cross-checked against both active branches)
 
 Accepted findings:
 - Offline shell dependencies must be explicitly precached and validated.
@@ -2807,7 +2808,8 @@ Accepted findings:
 - A passing build is not equivalent to release acceptance.
 
 Reconciled against current `development`:
-- **Addressed in source/CI:** shell scripts/styles, Cinema Feed script and course catalogue were added to the precache manifest; a validator checks local script/link dependencies and verifies manifest files exist; the validator is part of CI.
+- **Development branch: NOT FIXED at this snapshot.** `precache-manifest.json` has 1,496 entries but omits four required local files: `./chatgpt-shell.js`, `./chatgpt-shell.css`, `./cinema-feed.js` and `./2025-course-catalogue-v1.json`. The validator `scripts/validate-precache-completeness.js` exists, but `.github/workflows/import-source-archive.yml` on `development` does not invoke it. Its current check only verifies that already-listed manifest paths exist.
+- **Release candidate branch: FIX PRESENT AND CI-VALIDATED.** `release/nextshot-rc1` has a 1,500-entry manifest containing all four files; its workflow invokes `node scripts/validate-precache-completeness.js "$WEB"`. Run `50204104689` completed successfully on the release branch's pre-import parent and passed the validator, APK build and package checks. The fix still needs to be brought back to `development` deliberately; do not assume the branches are synchronized.
 - **Addressed in source/CI:** destructive `store.clear()` import behavior was replaced by staged asset import, an import journal and startup recovery for interrupted book/media imports. This reduces risk but does not make LocalStorage and IndexedDB one fully atomic database transaction.
 - **Addressed in source:** operation-level `requireAdmin(action)` guards were added to multiple admin views, book/editor mutations, import/export and learning-graph operations. This is client-side role enforcement, not a secure authentication boundary.
 - **Still open:** real Android Back/keyboard-inset behavior, physical-device matrix, airplane-mode reload and media playback, real-user backup/restore round-trip, robust quota/error recovery, secure institutional identity and server-side authorization.
@@ -2853,7 +2855,7 @@ The following items are accepted as implemented at the source/CI level, subject 
 1. The NEXTSHOT repository has a protected working convention: development-only changes; stable `main` and the original GjuhaFilmike source/PR remain untouched.
 2. The original source archive is retained and reconstructed/verified by CI.
 3. The existing Albanian glossary, checklist, category and media foundation is preserved in the imported app.
-4. Offline shell dependencies now have explicit precache entries and a CI completeness validator.
+4. Offline shell completeness is branch-specific: missing on `development` at `c1867d6`; corrected and CI-validated on `release/nextshot-rc1` (1,500 entries).
 5. Book/media import now stages assets and uses a recovery journal rather than clearing the whole asset store.
 6. Multiple admin mutation paths have operation-level client-side role guards.
 7. Locale-aware content fallback infrastructure exists; full MK/EN translation does not.
@@ -2903,19 +2905,21 @@ The programme shells and shared structural elements can be prepared now; authore
 - Genuine source-grounded generative AI tutoring/analysis with transparent provenance and appropriate privacy controls.
 - Full Book II and subsequent book content, authored and reviewed rather than merely listed in the catalogue.
 
-## 17.5 Roadmap accounting — preserve all 36 steps
+## 17.5 Roadmap accounting — preserve all 36 steps, but do not treat them as 36 remaining tasks
 
-The original 36 steps in the embedded `docs/MASTER-ROADMAP.md` section remain intact and **none is marked complete by this audit reconciliation**. The categories below are execution status summaries, not replacements for the numbered acceptance criteria:
+The original 36-step register is a historical scope map. Its checkboxes were never maintained as a live implementation ledger, so the unchecked boxes do **not** mean that all 36 items remain undone. The current implementation evidence and the 100-item acceptance register in Section 18 supersede that old checkbox state. Preserve the original wording and numbering; use this reconciliation for current status:
 
-| Steps | Scope | Current close-out status |
+| Steps | Scope | Current evidence-based status |
 |---|---|---|
-| 1–6 | Home, navigation, search and mobile shell | Partial foundation; final unified UX and device acceptance open |
-| 7–15 | Existing content, books, media, backups, QA and Albanian editorial review | Significant preserved/automated baseline; full functional, rights and device acceptance open |
-| 16–18 | Secure identity, courses and student work/assessment | Local role/prototype foundation only; institutional implementation open |
-| 19–28 | Book II research and Generative Cinematography curriculum | Planning/research scope; no claim of a complete authored book |
-| 29–36 | Shared textbook system, activities, reading tools, rights, publishing and catalogue | Some local foundations exist; complete editorial/publishing/release acceptance open |
+| 1–6 | Home, navigation, search and mobile shell | Most core destinations, NEXTSHOT shell, navigation, search entry and role-aware composer exist in source. Dynamic identity behavior, full-screen translation, keyboard/safe-area behavior and Android acceptance remain partial/unverified. |
+| 7–9 | Categories, glossary, illustrations and media | 426 terms, 35 checks, 11 supplements, 27 category nodes, 136 placements and 113 linked pages are present and checked by CI. Local media path validation exists. Offline shell precache is still broken on `development` but fixed on the release candidate branch. Rights and device/offline acceptance remain open. |
+| 10–13 | Book lifecycle, hierarchy, media and backup | Local editor/reader, nested book structures, draft/publish foundations, media metadata and staged backup/migration recovery exist. Full user-data round-trip and transactional recovery are not release-proven. |
+| 14–15 | Device QA and Albanian editorial QA | Not complete: physical device/accessibility testing and full human proofreading of all 426 entries remain open. |
+| 16–18 | Secure identity, courses, student work and assessment | Local role and student/professor prototypes exist; secure institutional identity, cohorts, submissions, grading and cross-device sync are not implemented. |
+| 19–28 | Book II — Generative Cinematography / AI Filmmaking | No complete authored Book II. Research, curriculum design, rights and practical learning materials remain open. |
+| 29–36 | Shared book system, activities, reading tools, rights, publishing and catalogue | Significant local foundations exist: structured books, media blocks, activities, notes, learning graph, Q&A and local graph publication. Canonical server publishing, complete learning/assessment, full rights review and release gate remain open. |
 
-Do not delete, renumber, compress or silently close any of the 36 original checklist items. The 20 BigBang work packages and the nine academic workspace areas expand the product scope; they do not replace the 36-step roadmap.
+Do not delete or renumber the original 36 points. Do not count a point as fully complete merely because a UI, schema or local prototype exists. The 20 BigBang work packages, nine academic workspaces and Section 18 acceptance register expand the scope; they do not erase the 36-point history.
 
 ## 17.6 Execution order from this checkpoint
 
@@ -2934,3 +2938,193 @@ Do not delete, renumber, compress or silently close any of the 36 original check
 
 A future session must start by reading this master file, inspecting the live `development` HEAD and the latest Actions run, then continuing at the first unfinished item in Section 17.6. Do not restart the project, ask the user to repeat the BigBang, or treat contributor recommendations as completed work. Do not merge PR #3 or touch `main` without explicit user approval.
 
+
+
+# 18. Master acceptance register and current position — 18 December 2026
+
+**This is the live status register.** It replaces the old assumption that the 36 unchecked roadmap boxes are 36 unfinished tasks. The 36 original points remain preserved above as historical scope. NEXTSHOT is already a substantial working application; the remaining work is a mix of release hardening, completion of local prototypes, academic content, and future institutional services.
+
+## 18.1 Status language
+
+- **VERIFIED-CI** — the relevant source/content/build check passed in the named GitHub Actions run. This is not physical-device acceptance.
+- **IMPLEMENTED-SOURCE** — implementation exists in the current source and/or has explicit automated test assertions, but the relevant end-to-end suite has not run in the latest workflow.
+- **LOCAL-PROTOTYPE** — usable same-device/local functionality exists; it is not a secure or multi-user institutional service.
+- **PARTIAL** — foundation exists, but one or more acceptance conditions are missing.
+- **OPEN** — not implemented or not yet proven.
+- **BRANCH-SPLIT** — a fix exists on `release/nextshot-rc1` but not on `development`.
+
+A checkbox in an old roadmap, a test assertion, a mock-up or a successful APK build is not by itself proof of a finished product feature.
+
+## 18.2 Live repository and build facts
+
+- `development`: `c1867d6131be9263db02008f9d38235b88ef0209` (`c1867d6`).
+- `main`: `cfc7912532833673206c74264e1f539cc88da118`; development is 429 ahead / 4 behind. Do not merge.
+- `release/nextshot-rc1`: `86924263bdf210416fbf0b0931aea70e023f7f44`; 3 commits ahead of development, 0 behind.
+- Latest development run: [Actions #345](https://github.com/Palivalu/NEXTSHOT/actions/runs/50200000954) — success on `c1867d6`.
+- Release-branch validation/build: [Actions run 50204104689](https://github.com/Palivalu/NEXTSHOT/actions/runs/50204104689) — success on release predecessor `62d31e7`; the workflow-generated follow-up commit is `8692426`.
+- Development APK artifact: `NEXTSHOT-1.2.2-APK`, 15,283,411 bytes, artifact digest `sha256:75bceb333ecaa1757eeaa3fe34ad8fa54df8badbb7f91b1b23afcebad5f357eb`. It is a debug APK, not a signed production release.
+- Android user-visible label is `NEXTSHOT`. The legacy application ID `mk.gjuha.filmike` is deliberately retained for upgrade compatibility; do not change it casually.
+- The current development tree has 1,602 tracked paths. `docs/NEXTSHOT-HANDOVER.md` is the single narrative continuity file; `docs/category-labels.sq.json` is supporting product data. No separate master roadmap/checkpoint files exist at the current tip; their unique content is consolidated into this handover.
+- The current development workflow did not run `npm run test:ui` / `scripts/test-nextshot-ui.js`. The E2E script contains broad assertions, but they are not a passing CI result until actually executed.
+
+## 18.3 The 100-point acceptance register
+
+### A. Repository, continuity and governance
+
+- **G01 — VERIFIED-CI:** NEXTSHOT repository and development branch are established.
+- **G02 — VERIFIED-CI:** Original `Palivalu/GjuhaFilmike` source archive is retained and archive integrity is checked by CI.
+- **G03 — VERIFIED:** NEXTSHOT `main` remains untouched.
+- **G04 — VERIFIED:** Original GjuhaFilmike PR #3 remains open/draft and has not been merged.
+- **G05 — VERIFIED:** Current development HEAD and latest successful run are recorded above.
+- **G06 — PARTIAL:** Release candidate branch exists and has been independently compared; its fix has not been reconciled into development.
+- **G07 — VERIFIED:** One master handover is the continuity source; historical roadmaps and audit records are embedded here.
+- **G08 — VERIFIED:** Source archives, migration scripts, schemas, fixtures and product evidence remain preserved.
+- **G09 — OPEN:** Reconcile the 429-ahead / 4-behind branch divergence only through a reviewed plan; no automatic merge.
+- **G10 — OPEN:** Port the verified release-branch precache correction into development and rerun development CI.
+
+### B. NEXTSHOT identity, shell and navigation
+
+- **UX01 — VERIFIED-CI:** User-visible application title/label is NEXTSHOT.
+- **UX02 — IMPLEMENTED-SOURCE:** Conversation-first top header and menu shell exist.
+- **UX03 — IMPLEMENTED-SOURCE:** Drawer navigation routes to Home, Learning, Reference, Analysis, Library, Studio, Profile and other views.
+- **UX04 — IMPLEMENTED-SOURCE:** Student plus menu exposes four personal study actions.
+- **UX05 — IMPLEMENTED-SOURCE:** Professor/admin plus menu exposes five authoring actions, including idea/project, book, Q&A, lesson and exercise.
+- **UX06 — LOCAL-PROTOTYPE:** Local role switching changes the available quick actions; it is not secure authentication.
+- **UX07 — LOCAL-PROTOTYPE:** Conversation history, reopen, per-conversation deletion and clear-history behavior are implemented locally.
+- **UX08 — IMPLEMENTED-SOURCE:** Minimize closes the contextual conversation and returns to the feed without a floating bubble.
+- **UX09 — PARTIAL:** Search/retrieval opens local source material; complete cross-corpus search and every result route need acceptance coverage.
+- **UX10 — OPEN:** Verify Android keyboard, status/navigation bars, safe areas, back behavior, tablet/landscape and touch targets on real devices.
+
+### C. Book I, glossary, categories and reference content
+
+- **CT01 — VERIFIED-CI:** Albanian content index contains 426 glossary entries.
+- **CT02 — VERIFIED-CI:** Content index contains 35 checklists (18 Check and 17 MCheck).
+- **CT03 — VERIFIED-CI:** 11 supplemental classifications are preserved and are not additional glossary entries.
+- **CT04 — VERIFIED-CI:** Category map contains 27 category nodes.
+- **CT05 — VERIFIED-CI:** Category map contains 136 placements.
+- **CT06 — VERIFIED-CI:** Those placements resolve to 113 unique linked pages.
+- **CT07 — VERIFIED-CI:** Current workflow runs local media-path validation against the packaged legacy material.
+- **CT08 — IMPLEMENTED-SOURCE:** Cinema Feed cards draw from local indexed terms and use packaged source illustrations/fallbacks.
+- **CT09 — PARTIAL:** Search has local glossary, book and published Q&A pathways; coverage and source-opening behavior require the E2E run.
+- **CT10 — OPEN:** Complete human terminology, sentence-level, attribution and rights review for all 426 entries.
+
+### D. Structured books, editor, reader and publishing
+
+- **BK01 — LOCAL-PROTOTYPE:** Local book editor and reader foundations exist.
+- **BK02 — LOCAL-PROTOTYPE:** Nested parts/chapters/subchapters and content ordering are supported in the existing book model.
+- **BK03 — LOCAL-PROTOTYPE:** Text, image, video and PDF content blocks are supported.
+- **BK04 — PARTIAL:** Audio block support exists; full playback/caption/device acceptance remains open.
+- **BK05 — PARTIAL:** Caption, alt-text, credit and rights metadata fields exist; editorial completeness and accessible rendering need review.
+- **BK06 — LOCAL-PROTOTYPE:** Draft/published visibility exists locally; this is not server-backed canonical publishing.
+- **BK07 — VERIFIED-CI:** Migration fixtures test identifiers, nested hierarchy, order, media bytes/checksums and structured credits.
+- **BK08 — VERIFIED-CI:** Staged media import and import journal/recovery checks replace the earlier destructive clear-store behavior.
+- **BK09 — PARTIAL:** Backup transaction/safety test scripts exist and CI runs them; real user-data export/import round-trip remains unproven.
+- **BK10 — OPEN:** Make whole-app restore recoverable/transactional across LocalStorage and IndexedDB and prove crash/quota recovery on real data.
+
+### E. Learning graph, activities and learning paths
+
+- **LR01 — VERIFIED-CI:** Learning graph v1 schema and validator exist.
+- **LR02 — VERIFIED-CI:** A valid graph fixture is included and validated.
+- **LR03 — LOCAL-PROTOTYPE:** Initial graph links shot size and framing concepts to the book/reference corpus.
+- **LR04 — LOCAL-PROTOTYPE:** A practical analysis activity and local learner evidence are present.
+- **LR05 — LOCAL-PROTOTYPE:** Prerequisite-based next-activity logic exists in the first vertical slice.
+- **LR06 — LOCAL-PROTOTYPE:** Local teacher review and reasoned override controls exist.
+- **LR07 — LOCAL-PROTOTYPE:** Local-admin authoring supports concepts, activities, source links and prerequisite relationships.
+- **LR08 — VERIFIED-CI:** Graph validation checks duplicate/missing identifiers and prerequisite cycles.
+- **LR09 — LOCAL-PROTOTYPE:** Draft import/export, local approval, immutable graph snapshots and rollback-from-history foundations exist.
+- **LR10 — OPEN:** Build production mastery, explainable recommendation, secure learner history and server-backed teacher review across all programmes.
+
+### F. Academic programmes, Film Analysis and Theatre Analysis
+
+- **AC01 — IMPLEMENTED-SOURCE:** Seven programme spaces exist: Film Directing, Theatre Directing, Film Editing, Screenwriting/Dramaturgy, Acting, Cinematography and Production.
+- **AC02 — IMPLEMENTED-SOURCE:** Shared academic subsection structure and resource-navigation foundations exist.
+- **AC03 — IMPLEMENTED-SOURCE:** Film Analysis is a separate workspace.
+- **AC04 — IMPLEMENTED-SOURCE:** Theatre Analysis is a separate workspace and is not merged into Film Analysis.
+- **AC05 — IMPLEMENTED-SOURCE:** Programme resource routes connect to learning, reference, books and analysis.
+- **AC06 — VERIFIED-CI:** 2025 source extraction for Film Directing and Acting is represented in the generated catalogue.
+- **AC07 — VERIFIED-CI:** Both 2025 programme tables validate 56 rows, 40 required/capstone rows, 16 elective placeholders and 240 ECTS.
+- **AC08 — VERIFIED-CI:** Accreditation source register validates seven programme source records and publication safeguards.
+- **AC09 — OPEN:** Verify final official source documents and add current approved material for the other five programmes.
+- **AC10 — OPEN:** Complete programme-specific outcomes, assessment, faculty-only/student visibility rules and accreditation evidence; do not publish internal extracts as approved curricula.
+ 
+### G. Professor/admin and student workflows
+
+- **PS01 — IMPLEMENTED-SOURCE:** Professor/admin quick actions are separated from student quick actions.
+- **PS02 — LOCAL-PROTOTYPE:** New idea/project entry point is wired to the local Studio project editor.
+- **PS03 — LOCAL-PROTOTYPE:** New-book action opens local book authoring.
+- **PS04 — LOCAL-PROTOTYPE:** Q&A authoring supports draft/published state and requires a source before publication.
+- **PS05 — LOCAL-PROTOTYPE:** Lesson/concept and exercise/activity authoring entry points exist.
+- **PS06 — LOCAL-PROTOTYPE:** Student personal notes are stored locally and are not official shared material.
+- **PS07 — LOCAL-PROTOTYPE:** Saved materials and continue-learning entry points exist.
+- **PS08 — IMPLEMENTED-SOURCE:** Student quick actions include reference search.
+- **PS09 — LOCAL-PROTOTYPE:** Student document area supports common document/image formats with local storage safeguards.
+- **PS10 — OPEN:** Complete dashboards, class groups, enrollment, assignment submission, feedback, rubrics and grading with secure permissions.
+
+### H. Studio and practical filmmaking
+
+- **ST01 — IMPLEMENTED-SOURCE:** Studio project workspace exists.
+- **ST02 — LOCAL-PROTOTYPE:** Local project creation is wired.
+- **ST03 — LOCAL-PROTOTYPE:** Project listing/search/filter foundations exist.
+- **ST04 — PARTIAL:** Local persistence exists; complete edit/delete/backup/export behavior requires end-to-end verification.
+- **ST05 — OPEN:** Connect Studio projects to programme competencies, book passages and learning activities.
+- **ST06 — OPEN:** Add complete screenwriting, directing, cinematography, editing, acting, sound and production workflows.
+- **ST07 — OPEN:** Add production documentation, shot plans, project files and exportable project records.
+- **ST08 — OPEN:** Verify Studio persistence and operation offline on Android.
+- **ST09 — OPEN:** Define student-private versus professor-reviewed/shared project states.
+- **ST10 — OPEN:** Add collaboration only after secure identity and permission architecture exists.
+
+### I. Offline media, backup and source rights
+
+- **OF01 — VERIFIED:** Development manifest contains 1,496 entries.
+- **OF02 — BRANCH-SPLIT:** Development manifest omits the four required shell/data files listed in Audit A.
+- **OF03 — VERIFIED:** `scripts/validate-precache-completeness.js` exists in development.
+- **OF04 — VERIFIED:** Development workflow does not currently call that validator.
+- **OF05 — VERIFIED-CI:** Release candidate manifest contains 1,500 entries including all four missing files.
+- **OF06 — VERIFIED-CI:** Release candidate workflow invokes the completeness validator; run `50204104689` succeeded.
+- **OF07 — OPEN:** Port the release correction into development and verify a new development run.
+- **OF08 — PARTIAL:** Historical audit counted 998 local media files; re-count against the exact current release artifact.
+- **OF09 — PARTIAL:** Historical audit checked 1,270 local HTML references; current CI validates local legacy media paths, but full exact-APK reconciliation remains.
+- **OF10 — OPEN:** Perform airplane-mode install/reload/media playback, rights/licence review and real-device storage/recovery testing.
+
+### J. Language, AI, institutional services and release
+
+- **LA01 — IMPLEMENTED-SOURCE:** SQ/EN/MK interface language framework exists.
+- **LA02 — PARTIAL:** Language switching and programme catalogue localization foundations exist; refresh of every active screen is not yet accepted.
+- **LA03 — OPEN:** Complete all interface strings, errors, empty states, descriptions and programme details in SQ/EN/MK.
+- **LA04 — VERIFIED:** Albanian remains the only complete canonical learning-content corpus.
+- **LA05 — OPEN:** Build human-reviewed Macedonian and English content packs; never present SQ as translated content.
+- **LA06 — LOCAL-PROTOTYPE:** Current assistant is local indexed retrieval with source links, not generative AI.
+- **LA07 — OPEN:** Build a privacy-aware, source-grounded AI tutor/analysis service with provenance and teacher controls.
+- **LA08 — OPEN:** Implement secure server-side identity, roles, audit trails and institutional access.
+- **LA09 — OPEN:** Implement courses, cohorts, enrollments, submissions, grades, secure publishing and cross-device sync.
+- **LA10 — OPEN:** Complete Book II and the remaining eleven-volume curriculum with reviewed authored content.
+- **RL01 — VERIFIED-CI:** Development run `50200000954` produced a debug APK at version 1.2.2 / versionCode 4.
+- **RL02 — VERIFIED-CI:** APK package ID remains `mk.gjuha.filmike` for upgrade compatibility.
+- **RL03 — VERIFIED-CI:** APK identity checks confirm NEXTSHOT branding and packaged shell assets.
+- **RL04 — VERIFIED:** Development APK artifact is available in Actions; artifact size and digest are recorded in 18.2.
+- **RL05 — OPEN:** Add and run the Playwright UI suite in CI; the latest workflow explicitly leaves it separate.
+- **RL06 — OPEN:** Install and test on real Android phone/tablet hardware.
+- **RL07 — OPEN:** Verify offline launch, media playback, history, student/professor journeys and backup/restore in airplane mode.
+- **RL08 — OPEN:** Complete accessibility, keyboard, safe-area, touch-target, screen-reader and reduced-motion acceptance.
+- **RL09 — OPEN:** Produce and verify a signed production/release APK when release gates pass.
+- **RL10 — OPEN:** Final academic, language, editorial, rights, security, privacy and technical release approval.
+
+## 18.4 Academic scope clarification
+
+The academic map consists of **seven programme spaces plus two separate analysis workspaces**. Film Analysis and Theatre Analysis are distinct teaching/analysis areas, not additional programme records in the current seven-record accreditation register. Theatre Directing remains a full programme space. Programme shells can be prepared in advance, but course descriptions, outcomes, ECTS, assessment and accreditation claims must come from verified official faculty sources. The 2025 Film Directing and Acting extracts remain internal/unapproved for public curriculum claims until their source status is confirmed.
+
+## 18.5 Current position — where NEXTSHOT actually stands
+
+NEXTSHOT is **past the initial rebuild and core platform-foundation stage**. It has a large preserved Albanian educational corpus, a redesigned NEXTSHOT application shell, a conversation/feed interface, role-specific local actions, programme and analysis workspaces, local book and Studio foundations, a validated learning-graph prototype, accreditation data structures, migration safety work and a successful Android debug build.
+
+It is **not yet a release-accepted institutional platform**. The immediate blockers are concrete:
+1. Bring the four-file offline precache correction and validator invocation from `release/nextshot-rc1` into `development`.
+2. Run the complete Playwright E2E suite in CI and fix every failure; the test file exists but the latest workflow does not run it.
+3. Verify the final UI, plus actions, analysis/programme journeys, keyboard and safe areas on Android hardware.
+4. Complete real user-data book/media backup and restore testing, including interrupted import and quota/error recovery.
+5. Reconcile the German source/media/rights evidence and complete SQ editorial review; then pilot MK/EN content.
+6. Complete the academic workspace content from approved sources, with clear faculty-only versus student visibility.
+7. Build secure institutional identity, classes, assignment/submission and server-backed publishing only after the local model and migration boundaries are accepted.
+8. Complete Studio workflows, source-grounded AI and the remaining book catalogue as deliberate product work, not as fake empty promises.
+
+**Next session rule:** read this master handover, inspect the live development and release branch heads and their latest Actions runs, then continue at item 1 above. Do not restart from the old 36-point list, do not ask the user to repeat settled decisions, do not create another roadmap, and do not touch NEXTSHOT `main` or the original GjuhaFilmike repository/PR #3 without explicit approval.
