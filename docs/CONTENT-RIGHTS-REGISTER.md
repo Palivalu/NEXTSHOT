@@ -31,7 +31,7 @@ The source page also records individual image credits, including works attribute
 ## 3. Media inventory
 
 The current source branch contains:
-- **998** image/video/media-type files across the repository tree (including legacy book media and app artwork);
+- **998** image/video/media-type files across the repository tree (including legacy book media and app artwork). Every file is listed with its path, Git blob hash, size, type, asset group and current rights-review status in [CONTENT-ASSET-INVENTORY.csv](CONTENT-ASSET-INVENTORY.csv);
 - **1,484** files in the legacy content directory;
 - source audit records **995** graphic/video files in the legacy package and **1,270** local HTML media references.
 
