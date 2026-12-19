@@ -93,6 +93,7 @@ Latest main tree after the handover archive: **1,572 files** (1,612 tree entries
 - Complete dependency/SBOM and packaged APK security/privacy audit.
 - Verify all permissions, SDKs, network calls, storage and data-retention behaviour on the actual release build.
 - Add/enable branch rules that prevent force-push and deletion of `main`, while preserving the agreed direct-to-main workflow if desired.
+- CI now runs only for pushes to `main` and pull requests targeting `main`; the obsolete development auto-commit/import path and transfer-staging trigger were removed. The workflow uses a read-only repository token, a per-ref concurrency group, and reconstructs from the retained hash-verified source ZIP if the imported app tree is missing.
 - Keep CI green on every main change. The current main branch is not protected by a GitHub branch-protection rule.
 
 ### P3 — finish the educational product
