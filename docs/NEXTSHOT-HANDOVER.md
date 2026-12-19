@@ -11,11 +11,11 @@
 >
 > - **Production branch:** main. Approved, reviewed and CI-passing work is promoted here; no force-push or history rewrite.
 > - **Working branch:** development. Focused branches are used for isolated changes and pull requests.
-> - **Legal/product branch:** legal/product-identity-privacy-v1. It now identifies PRIAM, Tetova and the contact email artidramatik@gmail.com; the privacy, About and rights-request pages are updated.
+> - **Legal promotion:** PR #3 was merged into main at merge commit a026c1e3d31a62499c2ab6ea6f28e07e42774dd4. The current main HEAD after cleanup is b3fde0cf2563ce9062dabe7a59844304c77179ec. PRIAM, Tetova and artidramatik@gmail.com are used in the privacy, About and rights-request pages.
 > - **Copyright register:** docs/CONTENT-RIGHTS-REGISTER.md. The Book I authors, source publisher and available image credits are recorded. This is an attribution/source inventory, NOT a licence clearance.
 > - **Critical release blocker:** the repository does not contain written permission covering redistribution of the complete Gjuha Filmike Book I or complete clearance for all embedded photos, illustrations, covers and video. Do not publish an APK containing uncleared Book I material until permission is documented or the material is removed/replaced.
-> - **Technical evidence:** the latest legal-branch CI run #440 (50414567385) passed its content/offline validation, browser UI tests, Android identity checks, backup migration test, APK build and APK package verification. It produced a debug APK, not a signed production release. This run predates the latest PRIAM/rights-register/workflow edits; a new main-targeted PR run is required.
-> - **Privacy/security:** the inspected app.js uses local data stores and local content fetches; this is a targeted code inspection, not a complete APK/SDK/network security audit. The professor PIN is not secure authentication.
+> - **Latest main verification:** run #50418058669 is validating the merged and cleaned main branch. Source/archive, content/offline checks, web build, browser UI tests, Android identity and backup migration have passed; APK build, packaged-permission audit and artifact upload are still running. The workflow produces a debug APK, not a signed production release.
+> - **Privacy/security:** the inspected app.js, workspace-shell.js and cinema-feed.js use local data stores and local content fetches; no remote API, analytics or tracking call was found in those scripts. The APK declares INTERNET and an app-scoped AndroidX dynamic-receiver protection permission. This is not a complete SDK/SBOM audit. The professor PIN is not secure authentication.
 > - **Physical-device acceptance:** Android installation, upgrade, airplane-mode, accessibility and real-device backup/restore tests remain open.
 > - **Deployment:** not approved yet. Main promotion and public release are separate decisions; the copyright and device/release gates must pass first.
 >
