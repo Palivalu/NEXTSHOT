@@ -72,7 +72,7 @@ body.nx-drawer-open .nx-drawer-scrim{opacity:1;visibility:visible}
 @media(prefers-reduced-motion:reduce){.nx-drawer,.nx-drawer-scrim{transition:none}}
 
 /* Conversation learning surface */
-.nx-transcript{max-width:700px;margin:20px auto 40px;display:flex;flex-direction:column;gap:18px}
+.nx-transcript{max-width:700px;margin:20px auto 40px;display:flex;flex-direction:column;gap:18px;max-height:calc(100dvh - 190px);overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:thin;padding:0 2px 14px}
 .nx-message{max-width:100%;font-size:15px;line-height:1.65}
 .nx-user-message{align-self:flex-end;max-width:88%;background:#f1f1f1;border-radius:22px;padding:12px 17px;white-space:pre-wrap;overflow-wrap:anywhere}
 .nx-assistant-message{align-self:stretch;padding:6px 2px 12px}
@@ -631,3 +631,5 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  .nx-composer{min-height:60px!important}
  .main-content{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
 }
+
+.nx-archived-chats{max-height:min(28vh,220px);border-top:1px solid var(--nx-border,#30343b);padding-top:5px}.nx-recent-chat-row .nx-delete-chat{flex:0 0 30px;width:30px;height:30px;border-radius:50%;font-size:19px;line-height:1;opacity:.72}.nx-recent-chat-row .nx-delete-chat:focus-visible{outline:2px solid var(--nx-accent,#d8aa68);outline-offset:2px}
