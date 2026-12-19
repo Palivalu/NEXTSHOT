@@ -283,3 +283,58 @@ input::placeholder,textarea::placeholder{color:#92949d!important}
 .modal,.modal *{color-scheme:dark}
 .toast{background:#25282e!important;color:#fff!important;border-color:#41444c!important}
 @media(prefers-color-scheme:light){html,body,.app-shell,.main-content,.view:not(#homeView){background-color:#101113!important;color:#f2f2f2!important}}
+
+
+/* NEXTSHOT QA fixes — enforce the chosen dark appearance independently of OS theme. */
+:root,html,body,.app-shell,.main-content,.view,.reader-content,.book-reader-page,
+.book-reader-layout,.chapter-workspace,.admin-view,.nx-transcript{
+  color-scheme:dark!important;
+  background-color:#101113!important;
+  color:#f2f2f2;
+}
+.nx-composer-wrap{
+  background:linear-gradient(180deg,rgba(16,17,19,0),rgba(16,17,19,.96) 28%,#101113 100%)!important;
+}
+.nx-composer{
+  background:#191b1f!important;
+  border:1px solid #42454d!important;
+}
+.nx-composer textarea{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  width:100%!important;
+  min-height:42px!important;
+  max-height:220px!important;
+  resize:none!important;
+  overflow-y:hidden;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:#f2f2f2!important;
+  font:inherit!important;
+  font-size:15px!important;
+  line-height:1.5!important;
+  padding:10px 2px!important;
+  white-space:pre-wrap!important;
+}
+.nx-composer textarea::placeholder{color:#a1a1aa!important}
+.nx-more-menu,.nx-more-menu button,.nx-plus-menu,.nx-plus-menu button,
+.nx-drawer,.nx-history-search,.nx-suggestion,.nx-answer-result,
+.nx-no-match,.nx-user-message,.nx-programme-card,.nx-doc-row,
+.nx-analysis-panel,.nx-course-row,.nx-studio-panel,.nx-studio-project-card{
+  background-color:#191b1f!important;
+  color:#f2f2f2!important;
+  border-color:#34373e!important;
+}
+.nx-more-menu button:active,.nx-plus-menu button:active{background:#2a2d33!important}
+.nx-home-welcome h1,.nx-home-welcome p,.nx-suggestion,.nx-suggestion b,
+.nx-answer-copy,.nx-answer-result b,.nx-drawer-item,.nx-more-menu button,
+.nx-plus-menu button{color:#f2f2f2!important}
+.nx-home-welcome p,.nx-suggestion span,.nx-answer-result small{color:#a1a1aa!important}
+.nx-transcript{padding-bottom:130px}
+.nx-composer-wrap{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+input,textarea,select{color-scheme:dark!important}
+@media(prefers-color-scheme:light){
+  html,body,.app-shell,.main-content,.view,.nx-composer-wrap{color-scheme:dark!important}
+}
