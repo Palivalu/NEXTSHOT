@@ -203,14 +203,14 @@ jobs:
               "android:windowBackground": "#101113",
           }
           for name in names:
-              pattern = re.compile(r'(<style\\b(?=[^>]*\\bname=["\\']' + re.escape(name) + r'["\\'])[^>]*>)(.*?)(</style>)', re.S)
+              pattern = re.compile(r'(<style\b(?=[^>]*\bname=["\']' + re.escape(name) + r'["\'])[^>]*>)(.*?)(</style>)', re.S)
               match = pattern.search(source)
               if not match:
                   raise SystemExit(f"Required Android theme not found: {name}")
               body = match.group(2)
               for key, value in items.items():
-                  body = re.sub(r'<item\\s+name=["\\']' + re.escape(key) + r'["\\'][^>]*>.*?</item>', '', body, flags=re.S)
-                  body += f'\\n        <item name="{key}">{value}</item>'
+                  body = re.sub(r'<item\s+name=["\']' + re.escape(key) + r'["\'][^>]*>.*?</item>', '', body, flags=re.S)
+                  body += f'\n        <item name="{key}">{value}</item>'
               source = source[:match.start(2)] + body + source[match.end(2):]
           styles.write_text(source)
           print("Applied NEXTSHOT dark status bar, navigation bar and native window backgrounds.")
