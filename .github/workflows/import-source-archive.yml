@@ -1,10 +1,10 @@
-name: Import verified Gjuha Filmike source and build NEXTSHOT
+name: Validate and build NEXTSHOT
 
 # Re-run source verification, media-editor regression tests and NEXTSHOT Android build.
 
 on:
   push:
-    branches: [development, main]
+    branches: [main]
     paths:
       - ".github/workflows/**"
       - "app/**"
@@ -14,9 +14,8 @@ on:
       - "README.md"
       - "source-archives/**"
       - "android-res-overrides/**"
-      - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
   pull_request:
-    branches: [development, main]
+    branches: [main]
     paths:
       - ".github/workflows/**"
       - "app/**"
@@ -26,13 +25,12 @@ on:
       - "README.md"
       - "source-archives/**"
       - "android-res-overrides/**"
-      - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: nextshot-source-import
+  group: nextshot-source-import-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -61,27 +59,19 @@ jobs:
           set -euxo pipefail
           mkdir -p /tmp/nextshot-source source-archives app docs
 
+          test -f source-archives/Gjuha-Filmike-Final.zip
+          actual=$(git hash-object source-archives/Gjuha-Filmike-Final.zip)
+          test "$actual" = "46beb8bd81577fcb3715426a0a4e2f7865db98a6"
+          unzip -tq source-archives/Gjuha-Filmike-Final.zip
+
           if [ -f app/Gjuha-Filmike-Final/package.json ] && [ -f app/Gjuha-Filmike-Final/www/index.html ]; then
             echo "Existing imported application found; validating retained source archive."
-            if [ -f source-archives/Gjuha-Filmike-Final.zip ]; then
-              actual=$(git hash-object source-archives/Gjuha-Filmike-Final.zip)
-              test "$actual" = "46beb8bd81577fcb3715426a0a4e2f7865db98a6"
-              unzip -tq source-archives/Gjuha-Filmike-Final.zip
-            fi
           else
-            echo "No imported application found; reconstructing from staged transfer chunks."
-            test -f transfer-staging/Gjuha-Filmike-Final.zip.b64.00
-            cat transfer-staging/Gjuha-Filmike-Final.zip.b64.* | tr -d '\r\n' | base64 -d > /tmp/nextshot-source/Gjuha-Filmike-Final.zip
-            actual=$(git hash-object /tmp/nextshot-source/Gjuha-Filmike-Final.zip)
-            test "$actual" = "46beb8bd81577fcb3715426a0a4e2f7865db98a6"
-            unzip -tq /tmp/nextshot-source/Gjuha-Filmike-Final.zip
-            cp /tmp/nextshot-source/Gjuha-Filmike-Final.zip source-archives/
-            unzip -q /tmp/nextshot-source/Gjuha-Filmike-Final.zip -d app
+            echo "Application tree missing; reconstructing from the retained, hash-verified source archive."
+            unzip -q source-archives/Gjuha-Filmike-Final.zip -d app
             test -f app/Gjuha-Filmike-Final/package.json
             test -f app/Gjuha-Filmike-Final/www/index.html
           fi
-
-          rm -rf transfer-staging
       - name: Apply platform migration scripts
         shell: bash
         run: |
@@ -159,24 +149,6 @@ jobs:
           console.log('Verified 426 glossary entries, 35 checklists, 11 supplements, 27 categories, 136 placements, 113 unique pages.');
           console.log('Offline precache entries: '+precache.length+'; all local precache paths resolve.');
           NODE
-
-      - name: Commit complete imported application
-        if: github.event_name == 'push' && github.ref == 'refs/heads/development'
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git status --short | sed -n '1,80p'
-          if ! git diff --cached --quiet; then
-            git commit -m "Import verified NEXTSHOT application and offline media"
-            git fetch origin development
-            git rebase origin/development
-            git push origin HEAD:development
-          else
-            echo "Imported application already matches the committed development branch; no new commit required."
-          fi
 
       - name: Install Node dependencies
         working-directory: app/Gjuha-Filmike-Final
