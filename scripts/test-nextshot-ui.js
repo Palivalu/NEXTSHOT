@@ -102,6 +102,11 @@ async function seedBookRecoveryCase(page,mode){
     assert.ok(expandedHeight>42,'composer expands vertically while typing');
     assert.equal(await page.locator('#nxTranscript .nx-message').count(),messagesBeforeEnter,'Enter does not submit a conversation');
     await composer.fill('');
+    // Focusing the composer intentionally opens the feed conversation overlay.
+    // Close it before exercising the underlying Cinema Feed controls; otherwise
+    // the test clicks through a real, visible modal layer rather than the feed.
+    if (await page.locator('#nxMinimizeChat').isVisible()) await page.locator('#nxMinimizeChat').click();
+    assert.equal(await page.locator('#nxTranscript').evaluate(el=>el.classList.contains('nx-feed-transcript')),false,'minimizing the conversation releases the Cinema Feed controls');
     assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 17, 19)','application remains dark regardless of system theme');
     assert.equal(await page.locator('.nx-drawer-brand span').innerText(),'NEXTSHOT','Albanian in-app drawer name');
     await page.locator('#nxMenu').click();
