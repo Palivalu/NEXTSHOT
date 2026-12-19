@@ -8,7 +8,7 @@
     "android:add": "npx cap add android",
     "android:sync": "npx cap sync android",
     "android:open": "npx cap open android",
-    "test:ui": "node ../../scripts/test-nextshot-ui.js"
+    "test:ui": "node ../../scripts/test-student-reading-progress.js && node ../../scripts/test-backup-safety.js && node ../../scripts/test-nextshot-ui.js"
   },
   "dependencies": {
     "@capacitor/android": "8.7.1",
