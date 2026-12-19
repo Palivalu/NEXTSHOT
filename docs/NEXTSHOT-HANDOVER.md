@@ -315,7 +315,7 @@ All CI steps passed, including source reconstruction, platform migration, educat
 ### Verified build artifact
 
 - Artifact: `NEXTSHOT-1.2.2-APK`, ID `17282237577`.
-- Extracted APK: `app-debug.apk`, 22,? bytes (see artifact; APK SHA-256 below).
+- Extracted APK: `app-debug.apk`, 22,299,870 bytes (see artifact; APK SHA-256 below).
 - APK SHA-256: `41c610c9b68a037d4b8c032d467f165d60016c483dc25f746284bf9750efea78`.
 - Build remains **debug-signed**, versionName `1.2.2`, versionCode `4`; suitable for private testing only, not public production distribution.
 - Source artifact ID: `17282148013`.
