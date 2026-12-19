@@ -178,10 +178,10 @@ jobs:
           let source = fs.readFileSync(gradle, 'utf8');
           if (!/applicationId\s+['"]mk\.gjuha\.filmike['"]/.test(source)) throw new Error('Android applicationId changed; refusing to produce a non-upgradeable APK.');
           if (!/versionCode\s*(?:=\s*)?\d+/.test(source) || !/versionName\s*(?:=\s*)?['"][^'"]+['"]/.test(source)) throw new Error('Could not locate Android versionCode/versionName in generated Gradle config.');
-          source = source.replace(/versionCode\s*(?:=\s*)?\d+/, 'versionCode 4');
-          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.2'");
+          source = source.replace(/versionCode\s*(?:=\s*)?\d+/, 'versionCode 5');
+          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.3'");
           fs.writeFileSync(gradle, source);
-          console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 4; versionName 1.2.2');
+          console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 5; versionName 1.2.3');
           NODE
           mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable android/app/src/main/res/values
           cp ../../android-res-overrides/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/
@@ -189,6 +189,32 @@ jobs:
           cp ../../android-res-overrides/drawable/ic_launcher_foreground.xml android/app/src/main/res/drawable/
           cp ../../android-res-overrides/values/ic_launcher_background.xml android/app/src/main/res/values/
           cp ../../android-res-overrides/values/strings.xml android/app/src/main/res/values/strings.xml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          styles = Path("android/app/src/main/res/values/styles.xml")
+          source = styles.read_text()
+          names = ["AppTheme", "AppTheme.NoActionBar", "AppTheme.NoActionBarLaunch"]
+          items = {
+              "android:statusBarColor": "#101113",
+              "android:navigationBarColor": "#101113",
+              "android:windowLightStatusBar": "false",
+              "android:windowLightNavigationBar": "false",
+              "android:windowBackground": "#101113",
+          }
+          for name in names:
+              pattern = re.compile(r'(<style\\b(?=[^>]*\\bname=["\\']' + re.escape(name) + r'["\\'])[^>]*>)(.*?)(</style>)', re.S)
+              match = pattern.search(source)
+              if not match:
+                  raise SystemExit(f"Required Android theme not found: {name}")
+              body = match.group(2)
+              for key, value in items.items():
+                  body = re.sub(r'<item\\s+name=["\\']' + re.escape(key) + r'["\\'][^>]*>.*?</item>', '', body, flags=re.S)
+                  body += f'\\n        <item name="{key}">{value}</item>'
+              source = source[:match.start(2)] + body + source[match.end(2):]
+          styles.write_text(source)
+          print("Applied NEXTSHOT dark status bar, navigation bar and native window backgrounds.")
+          PY
           python3 -m venv /tmp/nextshot-icon-venv
           /tmp/nextshot-icon-venv/bin/pip install --quiet pillow
           /tmp/nextshot-icon-venv/bin/python - <<'PY'
@@ -230,7 +256,7 @@ jobs:
             }
           done
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
-          "$AAPT" dump badging "$APK" | grep -F "package: name='mk.gjuha.filmike' versionCode='4' versionName='1.2.2'"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='mk.gjuha.filmike' versionCode='5' versionName='1.2.3'"
           sha256sum "$APK"
           echo "Verified package identity, increasing version code, and exact tested web assets."
 
@@ -253,7 +279,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXTSHOT-1.2.2-APK
+          name: NEXTSHOT-1.2.3-APK
           path: app/Gjuha-Filmike-Final/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
