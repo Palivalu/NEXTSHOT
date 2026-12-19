@@ -14,10 +14,10 @@ const capacitor=JSON.parse(fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final
 const manifest=JSON.parse(fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/manifest.webmanifest'),'utf8'));
 const icon=fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/icons/icon.svg'),'utf8');
 if(manifest.name!=='NEXTSHOT'||manifest.short_name!=='NEXTSHOT')throw new Error('Installable app manifest must use NEXTSHOT identity');
-if(!icon.includes('aria-label="NEXTSHOT"')||!icon.includes('#203c32'))throw new Error('NEXTSHOT icon artwork is missing');
+if(!icon.includes('aria-label="NEXTSHOT"')||!icon.includes('#0f1115')&&icon.includes('#d8aa68'))throw new Error('NEXTSHOT icon artwork is missing');
 const adaptiveIcon=fs.readFileSync(path.resolve('android-res-overrides/mipmap-anydpi-v26/ic_launcher.xml'),'utf8');
 const iconForeground=fs.readFileSync(path.resolve('android-res-overrides/drawable/ic_launcher_foreground.xml'),'utf8');
-if(!adaptiveIcon.includes('@drawable/ic_launcher_foreground')||!iconForeground.includes('#F4F0E7'))throw new Error('NEXTSHOT Android adaptive launcher icon is incomplete');
+if(!adaptiveIcon.includes('@drawable/ic_launcher_foreground')||!iconForeground.includes('#D8AA68'))throw new Error('NEXTSHOT Android adaptive launcher icon is incomplete');
 const nativeStrings=fs.readFileSync(path.resolve('android-res-overrides/values/strings.xml'),'utf8');
 if(!nativeStrings.includes('<string name="app_name">NEXTSHOT</string>'))throw new Error('Native Android launcher label must be NEXTSHOT');
 const appJs=fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/app.js'),'utf8');
