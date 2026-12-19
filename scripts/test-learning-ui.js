@@ -38,7 +38,7 @@ if(!html.includes('id="learningView"')||!html.includes('id="learningContent"'))t
 if(!html.includes('<b>NEXTSHOT</b>')||!html.includes('FILM KNOWLEDGE · FOR LIFE'))throw new Error('NEXTSHOT product identity is missing from the header');
 if(!html.includes('NEXTSHOT / HAPËSIRA E DIJES FILMIKE')||!html.includes('Njohuri për të'))throw new Error('NEXTSHOT platform homepage hero is missing');
 for(const view of ['learning','glossary','checks','library'])if(!html.includes('data-go="'+view+'"')&&!html.includes('data-view="'+view+'"'))throw new Error('Primary platform destination missing: '+view);
-if(!html.includes('KOLEKSIONI THEMELUES I NEXTSHOT')||!html.includes('Gjuha Filmike'))throw new Error('Gjuha Filmike is not represented as the first NEXTSHOT collection');
+if(!html.includes('LIBRI I · BIBLIOTEKA NEXTSHOT')||!html.includes('Gjuha Filmike'))throw new Error('Gjuha Filmike is not identified as Book I in the NEXTSHOT Library');
 if(!html.includes('data-view="learning"')||!html.includes('<small>Mësimi</small>'))throw new Error('Mobile primary navigation does not expose learning');
 if(!css.includes('.nextshot-hero')||!css.includes('.nextshot-tools-grid')||!css.includes('@media(max-width:760px)'))throw new Error('NEXTSHOT responsive homepage styles are missing');
 if(!css.includes('env(safe-area-inset-top')||!css.includes('Android edge-to-edge'))throw new Error('NEXTSHOT header does not protect the brand from Android status-bar overlap');
