@@ -271,20 +271,7 @@ jobs:
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
           PERMISSIONS="$("$AAPT" dump permissions "$APK")"
           printf '%s\n' "$PERMISSIONS"
-          UNEXPECTED=$(printf '%s\n' "$PERMISSIONS" | sed -n "s/.*name='\\([^']*\\)'.*/\\1/p" | grep -Ev '^android\\.permission\\.(INTERNET|ACCESS_NETWORK_STATE)
-          path: app/Gjuha-Filmike-Final/android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Package application source
-        run: zip -qr NEXTSHOT-application-source.zip app android-res-overrides docs platform-data scripts source-archives README.md
-      - uses: actions/upload-artifact@v4
-        with:
-          name: NEXTSHOT-application-source
-          path: NEXTSHOT-application-source.zip
-          if-no-files-found: error
-          retention-days: 30
- || true)
+          UNEXPECTED=$(printf '%s\n' "$PERMISSIONS" | sed -n "s/.*name='\([^']*\)'.*/\1/p" | grep -Ev '^android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)$' || true)
           if [ -n "$UNEXPECTED" ]; then
             echo "Unexpected Android permissions found:"
             printf '%s\n' "$UNEXPECTED"
