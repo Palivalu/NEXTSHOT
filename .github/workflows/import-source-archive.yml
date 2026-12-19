@@ -4,7 +4,7 @@ name: Import verified Gjuha Filmike source and build NEXTSHOT
 
 on:
   push:
-    branches: [development]
+    branches: [development, main]
     paths:
       - ".github/workflows/**"
       - "app/**"
@@ -16,7 +16,7 @@ on:
       - "android-res-overrides/**"
       - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
   pull_request:
-    branches: [development]
+    branches: [development, main]
     paths:
       - ".github/workflows/**"
       - "app/**"
@@ -41,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: development
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -161,6 +161,7 @@ jobs:
           NODE
 
       - name: Commit complete imported application
+        if: github.event_name == 'push' && github.ref == 'refs/heads/development'
         shell: bash
         run: |
           set -euo pipefail
