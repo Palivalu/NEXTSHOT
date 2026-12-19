@@ -20,7 +20,7 @@ NEXTSHOT është produkt më vete: koncepti dhe drejtimi i platformës, arkitekt
 
 Versioni aktual ruan të dhënat e përdoruesit lokalisht në pajisje dhe nuk ofron llogari cloud ose sinkronizim ndërmjet pajisjeve. Kopjet rezervë mund të përmbajnë të dhëna personale. Modaliteti/PIN-i lokal i profesorit nuk është autentikim institucional ose mekanizëm sigurie për dosje studentësh.
 
-Politika e veçantë gjendet te www/privacy-policy.html. Ajo është draft i zbatimit dhe nuk duhet konsideruar gati për publikim derisa të identifikohet kontrolluesi real i të dhënave dhe kontakti i tij, të përfundojë auditimi i plotë i aplikacionit/SDK-ve/Android permissions/hosting dhe të miratohet njoftimi për mënyrën konkrete të përdorimit.
+Politika e veçantë gjendet te www/privacy-policy.html. Operatori i deklaruar është PRIAM, Tetovë; kontakti është artidramatik@gmail.com. Para përdorimit publik, njoftimi duhet kontrolluar kundrejt konfigurimit përfundimtar të APK-së, shërbimeve të shpërndarjes dhe mënyrës reale të përdorimit.
 
 ## Zhvillimi
 
