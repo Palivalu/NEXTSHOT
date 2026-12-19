@@ -28,9 +28,9 @@ The canonical content layer remains the book system and its complete hierarchy. 
 
 ## Current implementation status
 
-The application already contains the Albanian source corpus, category hierarchy, retained media, NEXTSHOT conversation/feed shell, academic programme spaces, separate Film and Theatre Analysis workspaces, local book editor/reader foundations, local learning-graph and teacher-review prototypes, student/professor quick actions, and Studio project foundations. The development branch has produced Android debug APKs. These are real existing foundations, not a blank rebuild; see the master handover for the evidence-based status of each area.
+The application already contains the Albanian source corpus, category hierarchy, retained media, NEXTSHOT conversation/feed shell, academic programme spaces, separate Film and Theatre Analysis workspaces, local book editor/reader foundations, local learning-graph and teacher-review prototypes, student/professor quick actions, and Studio project foundations. The main branch has produced Android debug APKs. These are real existing foundations, not a blank rebuild; see the master handover for the evidence-based status of each area.
 
-Important boundaries: local roles are not secure authentication; local publishing is not server-backed canonical publishing; local learning evidence is not a secure institutional student record; current source-indexed retrieval is not generative AI; and CI success is not physical-device or airplane-mode acceptance. The development branch now includes the offline precache manifest and CI completeness validation; physical-device airplane-mode acceptance remains open. The UI suite, real-data backup/restore, Android device QA, academic content completion, secure institutional services and signed release remain open.
+Important boundaries: local roles are not secure authentication; local publishing is not server-backed canonical publishing; local learning evidence is not a secure institutional student record; current source-indexed retrieval is not generative AI; and CI success is not physical-device or airplane-mode acceptance. The main branch includes the offline precache manifest and CI completeness validation; physical-device airplane-mode acceptance remains open. The UI suite, real-data backup/restore, Android device QA, academic content completion, secure institutional services and signed release remain open.
 
 ## Product identity and trust\n\nThe app uses neutral `workspace-shell` assets, NEXTSHOT package metadata, NEXTSHOT backup download names, and backward-compatible import of legacy backup formats. The About screen explains source attribution, local data, the limits of local professor mode and the non-accredited status of programme placeholders. The original application directory and storage identifiers are retained for compatibility.\n\n## Android development build
 
@@ -41,6 +41,6 @@ Open [GitHub Actions](https://github.com/Palivalu/NEXTSHOT/actions), select the 
 - Preserve existing content, IDs, hierarchy, media, credits and working functions.
 - Keep essential approved learning media inside the app/offline package; external links are supplementary.
 - Track rights and attribution; discoverability is not permission to republish.
-- Develop and test on `development` or a focused working branch; promote approved, passing work to `main`.
-- Do not force-push or overwrite `main`. Keep unresolved rights, privacy, device and release blockers explicit.
+- Work directly on `main`; commit small, reviewed changes and wait for CI to pass.
+- Do not force-push, rewrite history or create parallel development branches without a specific risk-based reason. Keep unresolved rights, privacy, device and release blockers explicit.
 - Mark features as implemented, partial, planned or unverified based on evidence, not documentation alone.
