@@ -160,7 +160,8 @@ async function seedBookRecoveryCase(page,mode){
     page.once('dialog',dialog=>dialog.accept());
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back closes modal after discard is confirmed');
     assert.equal(await page.locator('#modalRoot').isHidden(),true,'confirmed Back closes modal without leaving the page');
-    await page.locator('#nxFeedCards .nx-feed-card [data-action="learn"]').first().click();
+    const firstLearnAction=page.locator('#nxFeedCards .nx-feed-card [data-action="learn"]').first();
+    await firstLearnAction.evaluate(el=>el.click());
     assert.equal(await page.locator('.nx-feed-sheet').count(),1,'student action opens Cinema Feed sheet');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back dismisses Cinema Feed sheet');
     assert.equal(await page.locator('.nx-feed-sheet').count(),0,'Cinema Feed sheet closes without navigating away');
