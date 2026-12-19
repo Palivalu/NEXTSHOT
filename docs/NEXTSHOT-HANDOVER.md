@@ -295,3 +295,39 @@ The APK was downloaded from the successful Actions artifact and its ZIP contents
 2. Obtain written rights permission for the book and every applicable third-party media group, or replace/remove uncleared content before any public distribution.
 3. Generate and review an SBOM and licence notices for the exact release candidate; perform the final packaged network/privacy/security review.
 4. Only after all release gates pass, prepare a production-signed build with a versionCode greater than 4 and publish NEXTSHOT 1.0.0.
+
+
+## 12. Latest main verification — 19 December 2026
+
+The final identity + student-progress build passed GitHub Actions **run [#50422993447](https://github.com/Palivalu/NEXTSHOT/actions/runs/50422993447)** on main commit `3c942f1761c4940cfdabfe172da3dfc55e760e41`.
+
+All CI steps passed, including source reconstruction, platform migration, educational content/offline media validation, web build, the expanded test command, Playwright browser UI tests, Android identity synchronisation, non-destructive book backup migration, APK build, packaged web-asset/identity verification, Android permission audit and artifact packaging.
+
+### Changes included in this verified build
+
+- Canonical platform identity is `NEXTSHOT` in the content-index metadata and the static drawer fallback. “Gjuha Filmike” remains identified as Book I, not the platform name.
+- Added student-only chapter completion and recursive book reading progress, scoped to each published book version.
+- Added local persistence and app-backup export/import support for reading progress.
+- Added regression checks for reading progress and backup safety to the normal `npm run test:ui` CI command.
+- Added source assertions for the static NEXTSHOT brand fallback.
+- Existing book, glossary, checklist, media, migration and offline data remain preserved.
+
+### Verified build artifact
+
+- Artifact: `NEXTSHOT-1.2.2-APK`, ID `17282237577`.
+- Extracted APK: `app-debug.apk`, 22,? bytes (see artifact; APK SHA-256 below).
+- APK SHA-256: `41c610c9b68a037d4b8c032d467f165d60016c483dc25f746284bf9750efea78`.
+- Build remains **debug-signed**, versionName `1.2.2`, versionCode `4`; suitable for private testing only, not public production distribution.
+- Source artifact ID: `17282148013`.
+
+### Release gate status — unchanged external blockers
+
+- **Content inventory and offline media:** PASS — 426 glossary entries, 35 checklists (18 Check / 17 MCheck), 27 categories, 136 category placements, 113 unique category pages, 11 supplemental classifications, 998 local media files, 1,270 local media references, zero remote media references, 1,503 precache entries, zero missing files/references.
+- **CI and browser tests:** PASS on run #50422993447.
+- **Packaged Android identity and permissions:** PASS in CI.
+- **Third-party rights and redistribution permissions:** BLOCKED until written permission is obtained or uncleared material is replaced/removed.
+- **Physical device acceptance and upgrade/restore test:** NOT VERIFIED; requires installation and testing on an actual Android device.
+- **Full SBOM:** PARTIAL — npm SPDX SBOM covers 96 packages; Android/Gradle dependency inventory remains to be added. The local Gradle dependency report could not be generated because the wrapper distribution was not available offline.
+- **Production signing and NEXTSHOT 1.0.0:** NOT DONE. Do not distribute this debug APK publicly or represent it as the production release.
+
+The debug APK is a private QA build. Before replacing an existing installation, export a backup; debug signing keys can differ between CI runs, so an in-place update may not be accepted by Android. Keep the existing app until the backup and restore test is complete.
