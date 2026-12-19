@@ -2,45 +2,55 @@
 
 **FILM KNOWLEDGE. FOR LIFE.**
 
-An offline-first film-education and professional reference platform. Gjuha Filmike is the first established educational collection within NEXTSHOT.
+NEXTSHOT is an offline-first film-education and lifelong professional reference platform. It connects learning, a canonical library, film/theatre analysis and practical studio work.
+
+**Product identity:** NEXTSHOT is the platform and Android app. **Gjuha Filmike is Book I** in the NEXTSHOT Library — the first book entered into the platform. It is not the platform name or the name of the whole library.
 
 **Approved homepage sentence:** “Njohuri, mjete dhe metoda për të kuptuar, analizuar dhe realizuar filma.”
 
-## Product purpose
+## Product areas
 
-- **Education** — structured learning, courses, exercises and teacher workflows.
-- **Pocket reference** — a permanent filmmaking reference students can keep after graduation.
-- **Studio practice** — practical resources, examples, workflows and tools.
+- **Education** — programmes, courses, learning paths, lessons, exercises and teacher workflows.
+- **Pocket / Library** — books, chapters, glossary, categories, checklists, saved references and personal notes.
+- **Analysis** — separate Film Analysis and Theatre Analysis workspaces.
+- **Studio** — ideas, projects and practical film/theatre workspaces.
 
-The canonical content layer remains the book system and its complete hierarchy. A connected learning layer will add knowledge relationships, competencies, prerequisites, activities and explainable recommendations; it must not replace or flatten the books.
+The canonical content layer is the book system and its complete hierarchy. A connected learning layer may add knowledge relationships, competencies, prerequisites, activities and explainable recommendations; it must not replace or flatten the books.
 
-## Repository and safety
+## Repository and working rules
 
-- Production / approved branch: [`main`](https://github.com/Palivalu/NEXTSHOT/tree/main). Only reviewed and verified work belongs here.
-- Active development and testing: [`development`](https://github.com/Palivalu/NEXTSHOT/tree/development).
-- Original source: [`Palivalu/GjuhaFilmike`](https://github.com/Palivalu/GjuhaFilmike), preserved separately.
-- Imported application: `app/Gjuha-Filmike-Final/`.
-- Retained source archive: `source-archives/Gjuha-Filmike-Final.zip`.
+- **Single active working base:** [`main`](https://github.com/Palivalu/NEXTSHOT/tree/main). All implementation, cleanup, tests, documentation and release preparation continue directly on `main`.
+- **Original source repository:** [`Palivalu/GjuhaFilmike`](https://github.com/Palivalu/GjuhaFilmike), retained for provenance and source comparison.
+- **Application source directory:** `app/Gjuha-Filmike-Final/` (internal legacy path retained for build compatibility; the product identity shown to users is NEXTSHOT).
+- **Retained source archive:** `source-archives/Gjuha-Filmike-Final.zip` (provenance and reproducibility; not a licence or permission to redistribute).
+- **Master handover:** [`docs/NEXTSHOT-HANDOVER.md`](docs/NEXTSHOT-HANDOVER.md). Read it before continuing work.
+- **Rights register:** [`docs/CONTENT-RIGHTS-REGISTER.md`](docs/CONTENT-RIGHTS-REGISTER.md).
 
-**Copyright clearance register:** [`docs/CONTENT-RIGHTS-REGISTER.md`](docs/CONTENT-RIGHTS-REGISTER.md). It records Book I's authors/publisher/credits, the media inventory and the unresolved redistribution permissions. Do not treat attribution or a green build as copyright clearance.
+The original 36-point roadmap and earlier session history are preserved in [the historical handover archive](docs/archive/NEXTSHOT-HANDOVER-HISTORY-2026-12-19.md). The master handover records current completion status and next actions. Do not create parallel roadmaps or checkpoints.
 
-**Single source of project continuity:** read [`docs/NEXTSHOT-HANDOVER.md`](docs/NEXTSHOT-HANDOVER.md). It is the clean current starting point: product structure, settled decisions, verified implementation, honest gaps, cleanup rules and the next execution order. The old 36-step roadmap is historical scope, not a list of 36 remaining tasks. Do not maintain parallel roadmaps or checkpoints.
+## Existing implementation
 
-## Current implementation status
+The application contains the Albanian Book I corpus, category hierarchy, retained media, NEXTSHOT conversation/workspace shell, academic programme-space foundations, separate Film and Theatre Analysis workspaces, local book editor/reader foundations, local learning-graph and teacher-review prototypes, student/professor quick actions, and Studio project foundations.
 
-The application already contains the Albanian source corpus, category hierarchy, retained media, NEXTSHOT conversation/feed shell, academic programme spaces, separate Film and Theatre Analysis workspaces, local book editor/reader foundations, local learning-graph and teacher-review prototypes, student/professor quick actions, and Studio project foundations. The main branch has produced Android debug APKs. These are real existing foundations, not a blank rebuild; see the master handover for the evidence-based status of each area.
+These are existing foundations, not proof that every workflow or academic programme is complete. The current offline build has local/source-grounded search and retrieval, **not** a connected generative AI model or cloud AI tutor. Local role selection/PIN is not secure institutional authentication.
 
-Important boundaries: local roles are not secure authentication; local publishing is not server-backed canonical publishing; local learning evidence is not a secure institutional student record; current source-indexed retrieval is not generative AI; and CI success is not physical-device or airplane-mode acceptance. The main branch includes the offline precache manifest and CI completeness validation; physical-device airplane-mode acceptance remains open. The UI suite, real-data backup/restore, Android device QA, academic content completion, secure institutional services and signed release remain open.
+## Current release status
 
-## Product identity and trust\n\nThe app uses neutral `workspace-shell` assets, NEXTSHOT package metadata, NEXTSHOT backup download names, and backward-compatible import of legacy backup formats. The About screen explains source attribution, local data, the limits of local professor mode and the non-accredited status of programme placeholders. The original application directory and storage identifiers are retained for compatibility.\n\n## Android development build
+The latest verified build recorded in the handover is an Android **debug** build. It is not a production-signed release and is not NEXTSHOT 1.0.0. Physical-device acceptance, backup/restore testing, full SBOM/security/privacy review, academic/content completion and rights clearance remain release gates.
 
-Open [GitHub Actions](https://github.com/Palivalu/NEXTSHOT/actions), select the latest successful build and download the APK artifact. This is a debug test build, not a production-signed release. Install and test on an Android device; CI success alone is not device QA.
+**Book I and media rights are not fully cleared for public redistribution.** Attribution and educational purpose do not replace permission. Do not publish an APK containing uncleared protected material. See the rights register and master handover.
 
-## Working rules
+## Android development build
 
-- Preserve existing content, IDs, hierarchy, media, credits and working functions.
-- Keep essential approved learning media inside the app/offline package; external links are supplementary.
-- Track rights and attribution; discoverability is not permission to republish.
-- Work directly on `main`; commit small, reviewed changes and wait for CI to pass.
-- Do not force-push, rewrite history or create parallel development branches without a specific risk-based reason. Keep unresolved rights, privacy, device and release blockers explicit.
-- Mark features as implemented, partial, planned or unverified based on evidence, not documentation alone.
+Open [GitHub Actions](https://github.com/Palivalu/NEXTSHOT/actions), select the latest successful main-branch build and download its APK artifact for testing. Actions artifacts may expire. CI success alone does not prove physical-device acceptance or production readiness.
+
+## Working principles
+
+- Work directly on `main`; commit small, descriptive changes and wait for CI.
+- Preserve existing content, IDs, hierarchy, media, credits, rights records, migrations and tests.
+- Keep essential authorised learning media inside the offline package; external links are supplementary.
+- Keep NEXTSHOT as the user-facing product name; use Gjuha Filmike only for Book I and genuine source/provenance references.
+- Preserve the Android application ID and local storage identifiers unless a tested migration is prepared.
+- Do not force-push, rewrite main history or revive stale development/release branches without a documented reason.
+- Remove only verified dead code/prototypes after dependency checks. Do not delete source archives, Book I credits, legacy licence notices or the 36-point historical roadmap.
+- Describe features as implemented, partial, planned or unverified based on evidence.
