@@ -1,10 +1,28 @@
 # NEXTSHOT — Master Handover
 
-**Last refreshed:** 18 December 2026  
+**Last refreshed:** 19 December 2026  
 **Purpose:** One clean starting point for the next work session. This document describes the product we have now, what is genuinely complete, what is still unfinished, and exactly where work resumes. It replaces the accumulated session logs and duplicated historical appendices previously stored in this file.
 
 ---
 
+> ## Current operating status — 19 December 2026
+>
+> This status supersedes older branch and legal-readiness statements in the historical notes below.
+>
+> - **Production branch:** main. Approved, reviewed and CI-passing work is promoted here; no force-push or history rewrite.
+> - **Working branch:** development. Focused branches are used for isolated changes and pull requests.
+> - **Legal/product branch:** legal/product-identity-privacy-v1. It now identifies PRIAM, Tetova and the contact email artidramatik@gmail.com; the privacy, About and rights-request pages are updated.
+> - **Copyright register:** docs/CONTENT-RIGHTS-REGISTER.md. The Book I authors, source publisher and available image credits are recorded. This is an attribution/source inventory, NOT a licence clearance.
+> - **Critical release blocker:** the repository does not contain written permission covering redistribution of the complete Gjuha Filmike Book I or complete clearance for all embedded photos, illustrations, covers and video. Do not publish an APK containing uncleared Book I material until permission is documented or the material is removed/replaced.
+> - **Technical evidence:** the latest legal-branch CI run #440 (50414567385) passed its content/offline validation, browser UI tests, Android identity checks, backup migration test, APK build and APK package verification. It produced a debug APK, not a signed production release. This run predates the latest PRIAM/rights-register/workflow edits; a new main-targeted PR run is required.
+> - **Privacy/security:** the inspected app.js uses local data stores and local content fetches; this is a targeted code inspection, not a complete APK/SDK/network security audit. The professor PIN is not secure authentication.
+> - **Physical-device acceptance:** Android installation, upgrade, airplane-mode, accessibility and real-device backup/restore tests remain open.
+> - **Deployment:** not approved yet. Main promotion and public release are separate decisions; the copyright and device/release gates must pass first.
+>
+> Previous status blocks and branch instructions later in this document are historical checkpoints. Use this section and the current GitHub branch/Actions state as the authority.
+>
+> ---
+>
 ## 1. Where we are
 
 NEXTSHOT is **past the initial rebuild and foundation stage**. We have an existing Android application with a substantial Albanian film-education corpus, a redesigned NEXTSHOT interface, academic programme and analysis workspaces, local book/learning/Studio foundations, offline media infrastructure, migration safeguards and successful Android debug builds.
@@ -145,14 +163,14 @@ Statuses used below:
 - **IN SOURCE:** the existing Playwright UI regression suite is now wired into development CI, including Chromium installation; automated CI result is pending.
 - **OPEN:** physical Android, airplane-mode, accessibility, signed release and production acceptance remain.
 
-## 5. Current repository truth — 18 December 2026
+## 5. Historical repository checkpoint — superseded 19 December 2026
 
 Repository: [Palivalu/NEXTSHOT](https://github.com/Palivalu/NEXTSHOT)  
 Active working branch: [development](https://github.com/Palivalu/NEXTSHOT/tree/development)  
 Single continuity document: this file.
 
 - **development:** offline manifest, precache validator and Playwright UI regression integration have been committed after the clean handover refresh. The exact current HEAD is the latest commit on this branch.
-- **main:** `cfc7912532833673206c74264e1f539cc88da118`. It remains protected and untouched. Development and main are diverged (429 commits ahead, 4 behind at the last comparison).
+- **main at that historical checkpoint:** `cfc7912532833673206c74264e1f539cc88da118`. This is no longer the production policy; see the current operating status at the top of this document.
 - **release/nextshot-rc1:** `86924263bdf210416fbf0b0931aea70e023f7f44`. This branch contains the verified offline-precache/workflow correction, but now diverges from development (release is 3 commits ahead and 1 behind). Do not merge the whole branch blindly; port and review the two relevant file changes.
 - **Latest successful development application build before the handover-only commit:** [Actions run 50200000954](https://github.com/Palivalu/NEXTSHOT/actions/runs/50200000954), on `c1867d6`.
 - **Release candidate validation/build:** [Actions run 50204104689](https://github.com/Palivalu/NEXTSHOT/actions/runs/50204104689), successful on the release branch's pre-import parent. The follow-up workflow commit is `8692426`.
@@ -245,7 +263,7 @@ Four external AI teams were asked to review the project. Teams A–C had limited
 - Start by reading this document and checking the live `development` HEAD and latest Actions run.
 - Continue from Priority 1 above. Do not restart from the 36-point list.
 - Work on `development` only.
-- Never modify/merge `main` without explicit approval.
+- Promote reviewed, CI-passing changes to `main`; never force-push or rewrite its history.
 - Never merge the original GjuhaFilmike PR #3 or overwrite the original repository.
 - Preserve working functions and canonical content. Refactor only after dependency and regression checks.
 - Do not claim a feature is complete because a mock-up, schema or local prototype exists.
@@ -738,7 +756,7 @@ The North Macedonia Copyright and Related Rights Law treats individual written, 
 - [ ] Complete the source-text, cover-art, image/video and software licence register; resolve permissions before commercial/public distribution.
 - [ ] Complete final APK/AAB string, metadata, package, permission, network and dependency licence scans.
 
-**Current conclusion:** NEXTSHOT's visible product identity is updated and the inspected local data architecture is privacy-minimising by design, but it is not yet accurate to call the app legally certified, fully privacy-compliant or free of all third-party rights obligations. The correct approach is to assert authorship of the work actually created by the NEXTSHOT team, preserve lawful source credits, and clear every inherited asset and dependency before public release.
+**Historical conclusion (updated by the current operating status above):** NEXTSHOT's visible product identity is updated and the inspected local data architecture is privacy-minimising by design, but it is not accurate to call the app legally certified, fully privacy-compliant or free of all third-party rights obligations. The correct approach is to assert authorship of the work actually created by the NEXTSHOT team, preserve lawful source credits, and clear every inherited asset and dependency before public release.
 
 
 ---
@@ -766,18 +784,18 @@ A dedicated implementation branch legal/product-identity-privacy-v1 was created 
 4. If used institutionally or with minors, approve controller/processor roles, lawful basis, notices, access controls, retention/deletion and any required agreements before entering student records.
 5. Keep all third-party source and software notices; complete the content/media rights register before redistributing uncleared source material.
 
-**Status:** product identity and a separate privacy-policy implementation have been drafted. This is not a declaration of legal certification or final privacy compliance. The branch is not merged to development pending review and the missing controller details.
+**Historical status:** the first draft was not merged. The current operator information and rights register are recorded at the top of this document. This remains no declaration of legal certification or final privacy compliance.
 
 
 ---
 
-## 18. Private operator, Book I positioning and rights-notice procedure — 19 December 2026
+## 18. Historical legal implementation checkpoint — superseded by current operating status
 
 User confirmed NEXTSHOT is operated privately, not as a faculty/university-controlled product. User also clarified “Gjuha Filmike” is Book I in the NEXTSHOT library, the first book entered into the platform, not the name or founding identity of the platform.
 
 Changes prepared on legal/product-identity-privacy-v1:
 - Reframed all product-facing descriptions accordingly: NEXTSHOT is the platform; Gjuha Filmike is Book I.
-- Privacy policy now describes a private natural-person operator as the intended controller, subject to inserting the operator's legal name and a reliable correspondence/service address and dedicated email.
+- The first privacy-policy draft described a private natural-person operator. This was subsequently corrected to identify the operator as PRIAM, Tetova, with the supplied contact email.
 - Added a standalone rights-and-content-requests page with a good-faith notice process. It asks a claimant to identify themselves, the protected work/right, the exact material location, their authority and the accuracy of the notice.
 - Procedure: review credible notices promptly; temporarily restrict access while checking where appropriate; remove or replace material without delay if authorization is absent or infringement is confirmed; keep only minimum evidence needed to handle the claim and protect legal rights.
 - Clarifies educational intent and attribution are not substitutes for permission; no advance admission of infringement or waiver of legal rights.
@@ -792,3 +810,13 @@ Still required before external release:
 4. Have a North Macedonian IP/privacy lawyer review the final public terms and any institutional/minor use.
 
 No home address or personal contact was invented. The PR remains a draft and is not merged.
+
+
+## 19. Production branch policy and copyright clearance — 19 December 2026
+
+- main is the production branch. It receives approved, reviewed and passing work; development remains the working branch.
+- The legal implementation branch is being prepared for promotion to main through a main-targeted pull request. Do not merge the full product tree until its main-targeted CI passes and the diff is reviewed.
+- PRIAM and Tetova are the operator/location details supplied for the product. Do not infer or invent a legal form or street address.
+- Book I is Gjuha Filmike. The source attribution identifies Katharina Barkowsky, Kerstin Hüsemann, Johannes Rose and Olaf Schneider as authors, Schöningh Verlag as publisher, and additional language/illustration credits. It is not to be represented as wholly original NEXTSHOT content.
+- The content-rights register documents the current evidence and explicitly marks complete Book I redistribution permission and all-media clearance as unresolved. This is a hard public-release blocker.
+- Latest successful build run #440 is evidence for the source state at commit 3cebbae757abe1af9602d73c8295d7f003d7dda0 only. The subsequent legal and workflow edits require fresh CI.
