@@ -10,7 +10,7 @@ NEXTSHOT është produkt më vete: koncepti dhe drejtimi i platformës, arkitekt
 
 ## Çfarë përfshin
 
-- 426 zëra të fjalorit dhe 35 lista kontrolli në koleksionin themelues.
+- 426 zëra të fjalorit dhe 35 lista kontrolli në Librin I të bibliotekës NEXTSHOT.
 - Referencë, bibliotekë, shënime dhe ruajtje lokale.
 - Mësim, programe akademike, analiza filmi/teatri dhe Studio projektesh.
 - Ndërfaqe responsive dhe paketim Android me Capacitor.
