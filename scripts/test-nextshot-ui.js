@@ -62,6 +62,8 @@ async function seedBookRecoveryCase(page,mode){
     page.on('pageerror',e=>errors.push(e.stack||String(e)));
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     await page.waitForSelector('#nxLanguageToggle');
+    const sourceIndex = await page.evaluate(async () => (await fetch('/content-index.json')).json());
+    assert.equal(sourceIndex.appName, 'NEXTSHOT', 'content index metadata uses the platform name, not the Book I title');
     await page.waitForSelector('#nxCinemaFeed');
     assert.ok(await page.locator('#nxFeedCards .nx-feed-card').count()>0,'Cinema Feed renders local film concepts');
     await page.waitForFunction(()=>document.querySelectorAll('#nxFeedCards .nx-feed-card.has-source-media').length>0,{timeout:12000});
