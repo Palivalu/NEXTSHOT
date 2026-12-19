@@ -271,7 +271,30 @@ jobs:
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
           PERMISSIONS="$("$AAPT" dump permissions "$APK")"
           printf '%s\n' "$PERMISSIONS"
-          UNEXPECTED=$(printf '%s\n' "$PERMISSIONS" | sed -n "s/.*name='\([^']*\)'.*/\1/p" | grep -Ev '^android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)$' || true)
+          UNEXPECTED=$(printf '%s\n' "$PERMISSIONS" | sed -n "s/.*name='\([^']*\)'.*/\1/p" | grep -Ev '^(android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)|mk\.gjuha\.filmike\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)
+          if [ -n "$UNEXPECTED" ]; then
+            echo "Unexpected Android permissions found:"
+            printf '%s\n' "$UNEXPECTED"
+            exit 1
+          fi
+          echo "Android permission audit passed: INTERNET/ACCESS_NETWORK_STATE plus the app-scoped AndroidX dynamic-receiver protection permission only."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXTSHOT-1.2.2-APK
+          path: app/Gjuha-Filmike-Final/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Package application source
+        run: zip -qr NEXTSHOT-application-source.zip app android-res-overrides docs platform-data scripts source-archives README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXTSHOT-application-source
+          path: NEXTSHOT-application-source.zip
+          if-no-files-found: error
+          retention-days: 30
+ || true)
           if [ -n "$UNEXPECTED" ]; then
             echo "Unexpected Android permissions found:"
             printf '%s\n' "$UNEXPECTED"
