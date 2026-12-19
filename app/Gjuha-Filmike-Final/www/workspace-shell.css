@@ -252,3 +252,34 @@ body.nx-image-viewer-open{overflow:hidden!important;overscroll-behavior:none}
 @media(prefers-reduced-motion:no-preference){.nx-image-close{transition:background .15s ease}.nx-image-close:active{background:rgba(90,90,90,.9)}}
 
 .nx-feed-card.has-source-media .nx-scene-composition{cursor:zoom-in;pointer-events:auto}.nx-feed-card.has-source-media .nx-scene-composition:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:4px}
+
+
+/* NEXTSHOT enforced dark appearance — independent of Android system theme. */
+:root{color-scheme:dark!important;--nx-bg:#101113;--nx-panel:#191b1f;--nx-panel-raised:#22252b;--nx-text:#f2f2f2;--nx-muted:#a1a1aa;--nx-line:#34373e;--nx-accent:#e2a857}
+html,body,.app-shell,.main-content,.view:not(#homeView),#main{background-color:#101113!important;color:#f2f2f2!important;color-scheme:dark!important}
+body{background:#101113!important}
+.nx-topbar{background:rgba(16,17,19,.94)!important}
+.nx-drawer,.nx-more-menu,.nx-plus-menu,.nx-more-menu button,.nx-plus-menu button,.nx-composer,.nx-doc-upload,.nx-doc-row,.nx-doc-note,.nx-programme-card,.nx-programme-section,.nx-programme-back,.nx-analysis-intro,.nx-analysis-steps li,.nx-course-semester,.nx-programme-resource-actions button,.learning-explore-actions button,.nx-doc-backup-actions button,.feature-card,.term-card,.list-card,.account-card,.settings-group,.studio-project-card,.modal,.modal-content,.reader-content,.search-bar,.quick-search,.nx-history-search,.nx-answer-result,.nx-no-match,.nx-suggestion{background-color:#191b1f!important;color:#f2f2f2!important;border-color:#34373e!important}
+.nx-drawer-item,.nx-more-menu button,.nx-plus-menu button,.nx-recent-chat,.nx-composer .nx-add,.nx-icon,.nx-composer textarea{color:#f2f2f2!important}
+.nx-drawer-item:active,.nx-drawer-item.active,.nx-more-menu button:active,.nx-plus-menu button:active,.nx-recent-chat[aria-current=page],.nx-recent-chat:active,.nx-analysis-tabs button.active{background:#2a2d33!important;color:#fff!important}
+.nx-drawer-search,.nx-profile{border-color:#34373e!important}
+.nx-drawer-section,.nx-drawer-brand small,.nx-profile small,.nx-top-sub,.nx-view-title,.nx-answer-label,.nx-history-empty,.nx-doc-row small,.nx-doc-note,.nx-programme-card small,.nx-programme-section p,.nx-programme-section li,.nx-analysis-intro p,.nx-analysis-steps li small,.nx-course-row small,.nx-recent-chat span{color:#a1a1aa!important}
+.nx-home-welcome h1,.page-intro h1,.reader-heading h1,.book-editor-head h1,.nx-answer-copy,.nx-answer-result b{color:#f2f2f2!important}
+.nx-home-welcome p,.nx-suggestion span,.nx-answer-result small,.eyebrow,.platform-kicker{color:#a1a1aa!important}
+.nx-composer-wrap{background:linear-gradient(transparent,rgba(16,17,19,.98) 28%)!important}
+.nx-composer{background:rgba(25,27,31,.96)!important;border-color:#42454d!important;box-shadow:0 4px 18px rgba(0,0,0,.35)!important}
+.nx-composer textarea{display:block;flex:1;min-width:0;width:100%;min-height:42px;max-height:180px;resize:none;overflow-y:auto;border:0;outline:0;background:transparent!important;color:#f2f2f2!important;font:inherit;font-size:15px;line-height:1.5;padding:10px 2px;white-space:pre-wrap}
+.nx-composer textarea::placeholder{color:#a1a1aa!important}
+.nx-composer .nx-send{background:#f2f2f2!important;color:#101113!important;flex:none}
+.nx-composer .nx-add{background:#30333a!important;color:#fff!important;flex:none}
+.nx-user-message{background:#30333a!important;color:#fff!important}
+.nx-plus-menu{box-shadow:0 14px 44px rgba(0,0,0,.55)!important}
+.nx-language{background:#202329!important}
+.nx-language button:active{background:#34373e!important}
+.nx-doc-row button,.nx-analysis-tabs,.nx-programme-status{background:#292c32!important;color:#eee!important;border-color:#42454d!important}
+input,textarea,select{color-scheme:dark!important}
+input:not([type=checkbox]):not([type=radio]),textarea,select{background-color:#191b1f;color:#f2f2f2;border-color:#3b3e46}
+input::placeholder,textarea::placeholder{color:#92949d!important}
+.modal,.modal *{color-scheme:dark}
+.toast{background:#25282e!important;color:#fff!important;border-color:#41444c!important}
+@media(prefers-color-scheme:light){html,body,.app-shell,.main-content,.view:not(#homeView){background-color:#101113!important;color:#f2f2f2!important}}
