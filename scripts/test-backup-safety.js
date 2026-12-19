@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 const fs=require('node:fs');
-const app=fs.readFileSync('app/Gjuha-Filmike-Final/www/app.js','utf8');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const app=fs.readFileSync(path.join(root,'app/Gjuha-Filmike-Final/www/app.js'),'utf8');
 const required=[
  'function validateAppBackup(x)',
  "!['nextshot-app-backup-v1','gjuha-filmike-backup-v1'].includes(x.format)",
