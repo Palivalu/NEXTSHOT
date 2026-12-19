@@ -96,7 +96,7 @@ async function seedBookRecoveryCase(page,mode){
     const composer=page.locator('#nxPrompt');
     await composer.fill('Rreshti i parë');
     await composer.press('Enter');
-    assert.equal(await composer.inputValue(),'Rreshti i parë\\n','Enter inserts a newline instead of submitting');
+    assert.equal(await composer.inputValue(),'Rreshti i parë\n','Enter inserts a newline instead of submitting');
     const expandedHeight=await composer.evaluate(el=>parseFloat(getComputedStyle(el).height));
     assert.ok(expandedHeight>42,'composer expands vertically while typing');
     assert.equal(await page.locator('#nxTranscript .nx-message').count(),0,'Enter does not submit a conversation');
