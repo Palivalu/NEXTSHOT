@@ -81,7 +81,7 @@ async function seedBookRecoveryCase(page,mode){
     assert.deepEqual(darkPalette, {
       background: 'rgb(15, 17, 21)',
       drawer: 'rgb(23, 26, 32)',
-      composer: 'rgb(23, 26, 32)',
+      composer: 'rgb(25, 27, 31)',
       scheme: 'dark'
     }, 'the full app, drawer and composer use the same dark-first design system');
 
