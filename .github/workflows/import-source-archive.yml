@@ -178,10 +178,10 @@ jobs:
           let source = fs.readFileSync(gradle, 'utf8');
           if (!/applicationId\s+['"]mk\.gjuha\.filmike['"]/.test(source)) throw new Error('Android applicationId changed; refusing to produce a non-upgradeable APK.');
           if (!/versionCode\s*(?:=\s*)?\d+/.test(source) || !/versionName\s*(?:=\s*)?['"][^'"]+['"]/.test(source)) throw new Error('Could not locate Android versionCode/versionName in generated Gradle config.');
-          source = source.replace(/versionCode\s*(?:=\s*)?\d+/, 'versionCode 5');
-          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.3'");
+          source = source.replace(/versionCode\s*(?:=\s*)?\d+/, 'versionCode 6');
+          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.4'");
           fs.writeFileSync(gradle, source);
-          console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 5; versionName 1.2.3');
+          console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 6; versionName 1.2.3');
           NODE
           mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable android/app/src/main/res/values
           cp ../../android-res-overrides/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/
@@ -196,11 +196,11 @@ jobs:
           source = styles.read_text()
           names = ["AppTheme", "AppTheme.NoActionBar", "AppTheme.NoActionBarLaunch"]
           items = {
-              "android:statusBarColor": "#101113",
-              "android:navigationBarColor": "#101113",
+              "android:statusBarColor": "#0f1115",
+              "android:navigationBarColor": "#0f1115",
               "android:windowLightStatusBar": "false",
               "android:windowLightNavigationBar": "false",
-              "android:windowBackground": "#101113",
+              "android:windowBackground": "#0f1115",
           }
           for name in names:
               pattern = re.compile(r'(<style\b(?=[^>]*\bname=["\']' + re.escape(name) + r'["\'])[^>]*>)(.*?)(</style>)', re.S)
@@ -279,7 +279,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXTSHOT-1.2.3-APK
+          name: NEXTSHOT-1.2.4-APK
           path: app/Gjuha-Filmike-Final/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30

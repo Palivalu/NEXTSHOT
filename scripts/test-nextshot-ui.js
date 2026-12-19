@@ -16,7 +16,7 @@ const appCss = fs.readFileSync(path.join(root, 'app.css'), 'utf8');
 const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 assert.ok(workspaceCss.includes('--nx-bg:#0f1115') && workspaceCss.includes('--nx-panel:#171a20') && workspaceCss.includes('--nx-panel-raised:#1e232b'), 'dark theme defines a layered charcoal palette');
 assert.ok(!appCss.includes('fonts.googleapis.com'), 'offline app does not depend on remote Google Fonts');
-assert.ok(serviceWorker.includes("const CACHE='nextshot-v5';"), 'dark UI and offline stylesheet changes invalidate the previous service-worker cache');
+assert.ok(serviceWorker.includes("const CACHE='nextshot-v6';"), 'dark UI and offline stylesheet changes invalidate the previous service-worker cache');
 
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.mp4':'video/mp4'};
 const server = http.createServer((req,res)=>{
@@ -300,11 +300,21 @@ async function seedBookRecoveryCase(page,mode){
 
     await goDrawer('glossary');
     assert.match(await page.locator('#glossaryView').getAttribute('class'),/active/,'glossary drawer navigation');
+    await page.locator('#glossarySearch').fill('kuader ajror');
+    await page.waitForFunction(()=>document.querySelector('#termList')?.innerText.toLocaleLowerCase().includes('kuadër ajror'),{timeout:5000});
+    assert.match(await page.locator('#termList').innerText(),/kuadër ajror/i,'glossary search finds Albanian diacritics when omitted');
+    await page.locator('#termList [data-open]').first().click();
+    await page.waitForFunction(()=>{const frame=document.querySelector('#contentFrame');return !!frame?.contentDocument?.body&&getComputedStyle(frame.contentDocument.body).backgroundColor==='rgb(15, 17, 21)'},{timeout:7000});
+    assert.equal(await page.frameLocator('#contentFrame').locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(15, 17, 21)','legacy source reader follows the app dark theme');
+    await page.locator('#readerBack').click();
     await page.locator('#glossarySearch').fill('kamera');
     assert.notEqual(await page.locator('#glossaryResultCount').innerText(),'','glossary search renders');
     await page.locator('#glossaryView [data-go="categories"]').click();
     assert.match(await page.locator('#categoriesView').getAttribute('class'),/active/,'category navigation');
     assert.notEqual(await page.locator('#categoryTree').innerHTML(),'','category tree renders');
+    await page.locator('#categorySearch').fill('kuader');
+    await page.waitForFunction(()=>document.querySelector('#categoryTree')?.innerText.toLocaleLowerCase().includes('kuadër'),{timeout:5000});
+    assert.match(await page.locator('#categoryTree').innerText(),/kuadër/i,'category search is accent-insensitive');
 
     await goDrawer('checks');
     assert.match(await page.locator('#nxAnalysisView').getAttribute('class'),/active/,'separate analysis view opens');

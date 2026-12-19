@@ -3,8 +3,8 @@
   "short_name": "NEXTSHOT",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#101113",
-  "theme_color": "#101113",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
   "lang": "sq",
   "icons": [
     {

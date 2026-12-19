@@ -23,7 +23,7 @@ if(!nativeStrings.includes('<string name="app_name">NEXTSHOT</string>'))throw ne
 const appJs=fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/app.js'),'utf8');
 const appHtml=fs.readFileSync(path.resolve('app/Gjuha-Filmike-Final/www/index.html'),'utf8');
 if(!appHtml.includes('id="studioProjectList"')||!appJs.includes('function editStudioProject')||!appJs.includes('data-studio-delete')||!appJs.includes("if(name==='studio')renderStudioProjects()"))throw new Error('NEXTSHOT Studio project workspace is incomplete');
-if(!appHtml.includes('<title>NEXTSHOT — Film Knowledge for Life</title>')||!appHtml.includes('content="#101113"'))throw new Error('NEXTSHOT browser title and dark theme metadata are incomplete');
+if(!appHtml.includes('<title>NEXTSHOT — Film Knowledge for Life</title>')||!appHtml.includes('content="#0f1115"'))throw new Error('NEXTSHOT browser title and dark theme metadata are incomplete');
 if(!appJs.includes('saved.studioProjects')||!appJs.includes('createdAt:existing?.createdAt'))throw new Error('Studio projects must persist locally with creation/update metadata');
 if(!css.includes('padding-top: 32px !important')||!css.includes('min-height: 108px !important'))throw new Error('Android header must reserve status-bar space');
 if(capacitor.appName!=='NEXTSHOT')throw new Error('Android launcher label must be NEXTSHOT');
