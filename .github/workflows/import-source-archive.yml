@@ -178,10 +178,10 @@ jobs:
           let source = fs.readFileSync(gradle, 'utf8');
           if (!/applicationId\s+['"]mk\.gjuha\.filmike['"]/.test(source)) throw new Error('Android applicationId changed; refusing to produce a non-upgradeable APK.');
           if (!/versionCode\s*(?:=\s*)?\d+/.test(source) || !/versionName\s*(?:=\s*)?['"][^'"]+['"]/.test(source)) throw new Error('Could not locate Android versionCode/versionName in generated Gradle config.');
-          source = source.replace(/versionCode\s*(?:=\s*)?\d+/, 'versionCode 7');
-          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.5'");
+          source = source.replace(/versionCode\s*(?:=\s*)?\d+/, 'versionCode 8');
+          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.6'");
           fs.writeFileSync(gradle, source);
-          console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 7; versionName 1.2.4');
+          console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 8; versionName 1.2.6');
           NODE
           mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable android/app/src/main/res/values
           cp ../../android-res-overrides/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/
@@ -266,7 +266,7 @@ jobs:
             }
           done
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
-          "$AAPT" dump badging "$APK" | grep -F "package: name='mk.gjuha.filmike' versionCode='7' versionName='1.2.5'"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='mk.gjuha.filmike' versionCode='8' versionName='1.2.6'"
           sha256sum "$APK"
           echo "Verified package identity, increasing version code, and exact tested web assets."
 
@@ -289,7 +289,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXTSHOT-1.2.5-APK
+          name: NEXTSHOT-1.2.6-APK
           path: app/Gjuha-Filmike-Final/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
