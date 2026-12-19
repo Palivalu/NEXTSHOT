@@ -253,3 +253,45 @@ Do not spend time deleting files simply because their names are old. Remove only
 ---
 
 **Current decision (19 December 2026):** NEXTSHOT development and release preparation continue directly on `main`. The product identity is NEXTSHOT; Gjuha Filmike is Book I. CI run [#50420547628](https://github.com/Palivalu/NEXTSHOT/actions/runs/50420547628) passed on `7ac6d3b673a429041f1c8fe86d04a572d6b9be1d` and produced the debug artifact `NEXTSHOT-1.2.2-APK` (not a production-signed release). NEXTSHOT 1.0.0 is not yet released. Public distribution remains blocked by rights clearance and the remaining product, device, security, privacy and signed-release gates.
+
+
+## 11. Latest verification — 19 December 2026 (authoritative update)
+
+The subsequent main-branch CI run **[#50421215659](https://github.com/Palivalu/NEXTSHOT/actions/runs/50421215659)** completed successfully on commit `01c71a8d5287c2d3c27c1eb3049f90662fc014c0`.
+
+All workflow steps passed:
+- source archive reconstruction and platform migration;
+- educational content and offline media validation;
+- web application build;
+- NEXTSHOT browser UI tests;
+- Android identity synchronisation;
+- non-destructive book backup migration test;
+- Android APK build;
+- APK identity and packaged web-asset verification;
+- packaged Android permission audit;
+- artifact and source archive packaging.
+
+Artifacts from that run:
+- **APK artifact:** `NEXTSHOT-1.2.2-APK`, artifact ID `17282320772`, 15,305,191 bytes, SHA-256 of the APK file: `65731ae210c90b65e86da691eda4450d0ed71818e9737487a3c5c31cc7368ff7`.
+- **Source artifact:** `NEXTSHOT-application-source`, artifact ID `17281843108`.
+- Actions artifacts expire; retain a durable release copy separately. The APK is a **debug build**, version 1.2.2 / versionCode 4 as recorded by the project. It is for controlled testing, not a production-signed NEXTSHOT 1.0.0 release.
+
+The APK was downloaded from the successful Actions artifact and its ZIP contents were checked: it contains `app-debug.apk` (22,298,942 bytes). The APK SHA-256 above was calculated from that extracted file. No production signing or physical-device test has been claimed.
+
+### Updated completion status
+
+- **CI / web build / browser UI / Android debug packaging:** PASS on the exact commit above.
+- **Offline media path and packaged permissions checks:** PASS in CI; this is not a copyright clearance.
+- **Brand identity and Book I distinction:** implementation and regression checks are present; a complete source-tree text audit has not been independently established by GitHub code search in this session.
+- **Rights clearance:** BLOCKED — the register still lacks complete permissions for Book I text and embedded third-party media.
+- **Physical Android acceptance:** NOT YET VERIFIED — requires testing on an actual device, including upgrade and restore.
+- **SBOM / transitive dependency licence audit:** NOT YET VERIFIED.
+- **Production privacy and network audit:** NOT YET VERIFIED for the final signed release package.
+- **Production signing and NEXTSHOT 1.0.0 release:** NOT DONE; do not promote the debug APK to production.
+
+### Immediate next actions
+
+1. Install the debug APK on a test Android device and execute the physical acceptance checklist in Gate 3; record device model, Android version and pass/fail outcomes.
+2. Obtain written rights permission for the book and every applicable third-party media group, or replace/remove uncleared content before any public distribution.
+3. Generate and review an SBOM and licence notices for the exact release candidate; perform the final packaged network/privacy/security review.
+4. Only after all release gates pass, prepare a production-signed build with a versionCode greater than 4 and publish NEXTSHOT 1.0.0.
