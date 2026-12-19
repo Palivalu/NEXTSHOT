@@ -22,6 +22,8 @@ The canonical content layer remains the book system and its complete hierarchy. 
 - Imported application: `app/Gjuha-Filmike-Final/`.
 - Retained source archive: `source-archives/Gjuha-Filmike-Final.zip`.
 
+**Copyright clearance register:** [`docs/CONTENT-RIGHTS-REGISTER.md`](docs/CONTENT-RIGHTS-REGISTER.md). It records Book I's authors/publisher/credits, the media inventory and the unresolved redistribution permissions. Do not treat attribution or a green build as copyright clearance.
+
 **Single source of project continuity:** read [`docs/NEXTSHOT-HANDOVER.md`](docs/NEXTSHOT-HANDOVER.md). It is the clean current starting point: product structure, settled decisions, verified implementation, honest gaps, cleanup rules and the next execution order. The old 36-step roadmap is historical scope, not a list of 36 remaining tasks. Do not maintain parallel roadmaps or checkpoints.
 
 ## Current implementation status
