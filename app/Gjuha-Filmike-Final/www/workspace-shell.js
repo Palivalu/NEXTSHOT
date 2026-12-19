@@ -10,8 +10,14 @@
   const menu=make('div','nx-more-menu',`<button data-nx-action="newchat">Bisedë e re</button><button data-nx-action="account">Profili dhe cilësimet</button><button data-nx-action="backup">Eksporto kopjen rezervë</button><button data-nx-action="admin" id="nxRoleAction">Hyr si admin</button>`);
   const plusMenu=make('div','nx-plus-menu',`<div class="nx-plus-heading" id="nxPlusHeading">Veprime të shpejta</div><div id="nxPlusActions"></div>`);
   const plusScrim=make('div','nx-plus-scrim');
-  const composer=make('div','nx-composer-wrap',`<form class="nx-composer" id="nxComposer"><button type="button" class="nx-add" id="nxAdd" aria-label="Hap hapësirat">＋</button><input id="nxPrompt" autocomplete="off" placeholder="Pyet për filmin ose kërko një term…"><button class="nx-send" type="submit" aria-label="Kërko">↑</button></form>`);
+  const composer=make('div','nx-composer-wrap',`<form class="nx-composer" id="nxComposer"><button type="button" class="nx-add" id="nxAdd" aria-label="Hap hapësirat">＋</button><textarea id="nxPrompt" rows="1" autocomplete="off" enterkeyhint="enter" placeholder="Pyet për filmin ose kërko një term…" aria-label="Shkruaj mesazhin"></textarea><button class="nx-send" type="submit" aria-label="Kërko">↑</button></form>`);
   document.body.append(top,scrim,drawer,menu,plusScrim,plusMenu,composer);
+  const promptArea=$('#nxPrompt');
+  const resizePrompt=()=>{promptArea.style.height='auto';promptArea.style.height=Math.min(promptArea.scrollHeight,180)+'px';promptArea.style.overflowY=promptArea.scrollHeight>180?'auto':'hidden';};
+  promptArea.addEventListener('input',resizePrompt);
+  promptArea.addEventListener('focus',resizePrompt);
+  window.addEventListener('nextshot:composer-reset',()=>{promptArea.style.height='auto';promptArea.style.overflowY='hidden';});
+  resizePrompt();
   const close=()=>{document.body.classList.remove('nx-drawer-open');$('#nxMenu').setAttribute('aria-expanded','false');};$('#nxMenu').setAttribute('aria-controls','nxDrawer');drawer.id='nxDrawer';$('#nxAdd').setAttribute('aria-haspopup','menu');$('#nxAdd').setAttribute('aria-controls','nxPlusActions');$('#nxMore').setAttribute('aria-haspopup','menu');
   $('#nxMenu').setAttribute('aria-expanded','false');$('#nxMenu').addEventListener('click',()=>{const opened=document.body.classList.toggle('nx-drawer-open');$('#nxMenu').setAttribute('aria-expanded',String(opened));});
   scrim.addEventListener('click',close);
@@ -221,7 +227,7 @@
     for(const item of candidates.sort((a,b)=>b.score-a.score)){const key=item.kind+'|'+item.id;if(!unique.has(key))unique.set(key,item);}
     return [...unique.values()].slice(0,8);
   };
-  const submitQuestion=q=>{const question=q.trim();if(!question)return;if(typeof showView==='function')showView('home');historyItems.push({role:'user',text:question});const results=answerQuery(question);const response=results.length?'Gjeta materiale të lidhura në bibliotekën lokale të NEXTSHOT. Këto janë burimet që mund të hapësh dhe të studiosh. Përgjigjja bazohet te përmbajtja e indeksuar, jo te hamendësime.':'Nuk gjeta një burim të drejtpërdrejtë për këtë pyetje në koleksionin aktual. Mund ta kërkosh me një term tjetër ose të eksplorosh kategoritë e referencës.';historyItems.push({role:'assistant',text:response,results});historyItems=historyItems.slice(-30);try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}persistConversation();welcome?.classList.toggle('nx-welcome-hidden',historyItems.length>0);renderHistory();$('#nxPrompt').value='';};
+  const submitQuestion=q=>{const question=q.trim();if(!question)return;if(typeof showView==='function')showView('home');historyItems.push({role:'user',text:question});const results=answerQuery(question);const response=results.length?'Gjeta materiale të lidhura në bibliotekën lokale të NEXTSHOT. Këto janë burimet që mund të hapësh dhe të studiosh. Përgjigjja bazohet te përmbajtja e indeksuar, jo te hamendësime.':'Nuk gjeta një burim të drejtpërdrejtë për këtë pyetje në koleksionin aktual. Mund ta kërkosh me një term tjetër ose të eksplorosh kategoritë e referencës.';historyItems.push({role:'assistant',text:response,results});historyItems=historyItems.slice(-30);try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}persistConversation();welcome?.classList.toggle('nx-welcome-hidden',historyItems.length>0);renderHistory();$('#nxPrompt').value='';window.dispatchEvent(new Event('nextshot:composer-reset'));};
   $('#nxComposer').addEventListener('submit',e=>{e.preventDefault();submitQuestion($('#nxPrompt').value);});
   
   if(historyItems.length){welcome?.classList.add('nx-welcome-hidden');renderHistory();}
