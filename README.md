@@ -16,8 +16,8 @@ The canonical content layer remains the book system and its complete hierarchy. 
 
 ## Repository and safety
 
-- Active development: [`development`](https://github.com/Palivalu/NEXTSHOT/tree/development).
-- Stable branch: `main` — intentionally untouched.
+- Production / approved branch: [`main`](https://github.com/Palivalu/NEXTSHOT/tree/main). Only reviewed and verified work belongs here.
+- Active development and testing: [`development`](https://github.com/Palivalu/NEXTSHOT/tree/development).
 - Original source: [`Palivalu/GjuhaFilmike`](https://github.com/Palivalu/GjuhaFilmike), preserved separately.
 - Imported application: `app/Gjuha-Filmike-Final/`.
 - Retained source archive: `source-archives/Gjuha-Filmike-Final.zip`.
@@ -39,5 +39,6 @@ Open [GitHub Actions](https://github.com/Palivalu/NEXTSHOT/actions), select the 
 - Preserve existing content, IDs, hierarchy, media, credits and working functions.
 - Keep essential approved learning media inside the app/offline package; external links are supplementary.
 - Track rights and attribution; discoverability is not permission to republish.
-- Work on `development`; do not modify `main` or merge source PRs without explicit approval.
+- Develop and test on `development` or a focused working branch; promote approved, passing work to `main`.
+- Do not force-push or overwrite `main`. Keep unresolved rights, privacy, device and release blockers explicit.
 - Mark features as implemented, partial, planned or unverified based on evidence, not documentation alone.
