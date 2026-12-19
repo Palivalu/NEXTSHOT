@@ -24,7 +24,7 @@ Politika e veçantë gjendet te www/privacy-policy.html. Operatori i deklaruar �
 
 ## Zhvillimi
 
-Dega aktive e punës është development. Ndryshimet e reja duhet të testohen me validuesit, testet UI dhe ndërtimin Android në CI. Mos supozo se një APK debug është version i nënshkruar për publikim.
+`main` është dega e vetme aktive dhe baza e punës. Të gjitha ndryshimet, dokumentacioni, testet dhe përgatitja e release-it vazhdojnë drejtpërdrejt në `main`. Degët historike nuk janë baza e punës dhe nuk duhen riaktivizuar pa arsye të dokumentuar. Çdo ndryshim duhet të kalojë validuesit, testet UI dhe ndërtimin Android në CI. APK-ja debug nuk është version i nënshkruar për publikim.
 
     npm install
     npm run build
