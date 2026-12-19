@@ -9,8 +9,8 @@ const { chromium } = appRequire('playwright');
 
 const root = path.resolve(__dirname, '../app/Gjuha-Filmike-Final/www');
 const workspaceShell = fs.readFileSync(path.join(root, 'workspace-shell.js'), 'utf8');
-assert.match(workspaceShell, /id=\"nxDrawerBrandName\">NEXTSHOT<\\/span>/, 'static drawer fallback uses the canonical NEXTSHOT name');
-assert.doesNotMatch(workspaceShell, /id=\"nxDrawerBrandName\">NEXT SHOT<\\/span>/, 'obsolete spaced product name is not shipped');
+assert.ok(workspaceShell.includes('id="nxDrawerBrandName">NEXTSHOT</span>'), 'static drawer fallback uses the canonical NEXTSHOT name');
+assert.ok(!workspaceShell.includes('id="nxDrawerBrandName">NEXT SHOT</span>'), 'obsolete spaced product name is not shipped');
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.mp4':'video/mp4'};
 const server = http.createServer((req,res)=>{
   let pathname;
