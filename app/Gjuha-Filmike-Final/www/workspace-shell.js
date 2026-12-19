@@ -13,7 +13,7 @@
   const composer=make('div','nx-composer-wrap',`<form class="nx-composer" id="nxComposer"><button type="button" class="nx-add" id="nxAdd" aria-label="Hap hapësirat">＋</button><textarea id="nxPrompt" rows="1" autocomplete="off" enterkeyhint="enter" placeholder="Pyet për filmin ose kërko një term…" aria-label="Shkruaj mesazhin"></textarea><button class="nx-send" type="submit" aria-label="Kërko">↑</button></form>`);
   document.body.append(top,scrim,drawer,menu,plusScrim,plusMenu,composer);
   const promptArea=$('#nxPrompt');
-  const resizePrompt=()=>{promptArea.style.height='auto';promptArea.style.height=Math.min(promptArea.scrollHeight,180)+'px';promptArea.style.overflowY=promptArea.scrollHeight>180?'auto':'hidden';};
+  const resizePrompt=()=>{promptArea.style.height='auto';promptArea.style.height=Math.min(promptArea.scrollHeight,220)+'px';promptArea.style.overflowY=promptArea.scrollHeight>220?'auto':'hidden';};
   promptArea.addEventListener('input',resizePrompt);
   promptArea.addEventListener('focus',resizePrompt);
   // Android IMEs can treat the composer Enter key as a form action. Keep Enter
