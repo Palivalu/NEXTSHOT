@@ -94,12 +94,13 @@ async function seedBookRecoveryCase(page,mode){
     assert.equal(await page.locator('#nxLanguageToggle').getAttribute('aria-label'),'Gjuha: Shqip','Albanian language control label');
     assert.match(await page.title(),/NEXTSHOT — Njohuri filmike për jetën/,'Albanian document title is localized');
     const composer=page.locator('#nxPrompt');
+    const messagesBeforeEnter=await page.locator('#nxTranscript .nx-message').count();
     await composer.fill('Rreshti i parë');
     await composer.press('Enter');
     assert.equal(await composer.inputValue(),'Rreshti i parë\n','Enter inserts a newline instead of submitting');
     const expandedHeight=await composer.evaluate(el=>parseFloat(getComputedStyle(el).height));
     assert.ok(expandedHeight>42,'composer expands vertically while typing');
-    assert.equal(await page.locator('#nxTranscript .nx-message').count(),0,'Enter does not submit a conversation');
+    assert.equal(await page.locator('#nxTranscript .nx-message').count(),messagesBeforeEnter,'Enter does not submit a conversation');
     await composer.fill('');
     assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 17, 19)','application remains dark regardless of system theme');
     assert.equal(await page.locator('.nx-drawer-brand span').innerText(),'NEXTSHOT','Albanian in-app drawer name');
