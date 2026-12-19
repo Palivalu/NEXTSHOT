@@ -187,3 +187,6 @@ html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;over
 .book-version-row>div{display:grid;gap:4px}
 .book-version-row button{flex-shrink:0}
 @media(max-width:520px){.book-version-row{align-items:flex-start;flex-direction:column}.book-version-row button{width:100%}}
+
+/* NEXTSHOT student reading progress */
+.reader-complete-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 13px;border:1px solid var(--line,#d9ddd8);border-radius:999px;background:var(--surface,#fff);color:var(--text,#202420);font:inherit;font-size:13px;cursor:pointer}.reader-complete-btn.is-complete{background:#e8f3eb;border-color:#b9d9c2;color:#245b35}.reader-complete-btn span{font-weight:700}.book-progress-meta{display:block;margin-top:5px;color:var(--muted,#68716a);font-size:12px}
