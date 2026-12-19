@@ -545,10 +545,12 @@ async function seedBookRecoveryCase(page,mode){
     assert.match(await latestAssistant.innerText(),/Nuk gjeta një burim|No direct source|Не е пронајден директен извор/i,'draft-only query returns no direct source');
     // Android Back archives the active thread; each archived thread can be reopened or deleted independently.
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'Back archives the active conversation on Home');
+    await page.locator('#nxMenu').click();
     assert.ok(await page.locator('#nxArchivedChats [data-archived-chat-id]').count()>0,'archived conversation appears in the dedicated Archive section');
     await page.locator('#nxArchivedChats [data-archived-chat-id]').first().click();
     assert.match(await page.locator('#nxTranscript').innerText(),/NEXTSHOTDRAFTONLY/,'archived conversation can be reopened with its messages intact');
     assert.equal(await page.evaluate(()=>window.nextshotHandleBack()),true,'reopened conversation can be archived again');
+    await page.locator('#nxMenu').click();
     page.once('dialog',dialog=>dialog.accept());
     await page.locator('#nxArchivedChats [data-archive-delete]').first().click();
     assert.equal(await page.locator('#nxArchivedChats [data-archive-delete]').count(),0,'the individual archive × deletes only its selected conversation');
