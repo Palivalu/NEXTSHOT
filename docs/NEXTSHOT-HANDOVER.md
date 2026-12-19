@@ -1,127 +1,255 @@
-# NEXTSHOT — Master Handover
+# NEXTSHOT — Master Handover and 1.0 Execution Record
 
-**Last verified:** 19 December 2026  
+**Last updated:** 19 December 2026  
 **Repository:** https://github.com/Palivalu/NEXTSHOT  
-**Purpose:** This is the single current starting point for all NEXTSHOT work. The prior long-form handover, including the original 36-point roadmap and historical session notes, is preserved at [docs/archive/NEXTSHOT-HANDOVER-HISTORY-2026-12-19.md](archive/NEXTSHOT-HANDOVER-HISTORY-2026-12-19.md). Historical statements in that archive are not current instructions.
+**Authoritative branch:** `main`  
+**Product:** NEXTSHOT — FILM KNOWLEDGE. FOR LIFE.  
+**Purpose:** This is the single authoritative handover for every future NEXTSHOT session. Read this document before making changes. Do not create parallel roadmaps, competing checkpoints or a new development branch by default.
+
+The original 36-point roadmap and the earlier detailed session history are preserved in [the historical archive](archive/NEXTSHOT-HANDOVER-HISTORY-2026-12-19.md). That archive is evidence of decisions and past work, not the current operating instruction. This document supersedes contradictory historical branch instructions.
 
 ---
 
-## 1. Authoritative project and branch state
+## 1. Current repository state — source of truth
 
-- **Product:** NEXTSHOT — FILM KNOWLEDGE. FOR LIFE.
-- **Operator details supplied by the owner:** PRIAM, Tetova, North Macedonia; artidramatik@gmail.com. Do not invent a legal suffix or street address.
-- **Production and active working branch:** `main`. Continue approved work directly on `main`; do not return to development-only workflows.
-- **Latest tested application-code baseline:** `4ae2943efae9eb0ad70d05869db9211b1bad8552`. The later commits in this cleanup checkpoint only archive and rewrite handover documentation; use the live `main` branch page for the current HEAD.
-- **`development`:** fast-forwarded to the exact `main` commit on 19 December 2026. It is dormant/compatibility-only, not the working branch.
-- **Pull requests:** #1 German–Albanian editorial review, #2 Android Back/image viewer, and #3 platform/legal promotion are all closed as merged. Their approved work is represented on `main`.
-- **Historical branches:** `content/de-sq-editorial-review`, `fix/android-back-image-viewer`, and `legal/product-identity-privacy-v1` are superseded by the merged work on `main`. `release/nextshot-rc1` is stale and must not be merged: its workflow and precache manifest still reference the removed ChatGPT shell prototype. Branch deletion was not available through the connected GitHub actions; no historical branch was force-rewritten or deleted.
-- **Repository visibility:** public. No visibility change has been made.
+- **Main is the only active working base.** All approved code, UI, content, tests, documentation, cleanup and release preparation are committed directly to `main`.
+- **Latest main commit before this handover update:** `836bb5a6e6d2ceffc71f0dab21acbf57f05ec67f` (NEXTSHOT identity / Book I UI wording). This handover update will itself create the next main commit; use the live GitHub main page for the resulting HEAD.
+- **Latest previously verified main CI:** run [#50419380047](https://github.com/Palivalu/NEXTSHOT/actions/runs/50419380047), successful on the pre-UI-wording main HEAD `70d1d78ea9d7dc7b72a8e0cceae7e9009b1de5ec`. A fresh CI run must validate the UI and handover changes in this commit; do not carry forward the earlier green status as proof for untested changes.
+- **Pull requests:** no open PRs were returned by the repository search on 19 December 2026. Earlier PRs #1 (German–Albanian editorial review), #2 (Android Back/image viewer) and #3 (product identity/privacy) are merged into main.
+- **Working branch policy:** do not resume work on `development`; it is dormant/compatibility-only. Do not create another development stage or parallel branch unless a genuinely risky isolated change requires it and the reason is documented.
+- **Historical branches still exist:** `content/de-sq-editorial-review`, `fix/android-back-image-viewer`, `legal/product-identity-privacy-v1`, `development`, and stale `release/nextshot-rc1`. Their work is superseded by main. In particular, do not merge `release/nextshot-rc1`; it contains obsolete ChatGPT-shell references. Branch deletion was not performed in this cleanup and is not a prerequisite for continuing on main.
+- **Repository visibility:** public. No visibility change was made. The rights status below remains a blocker for public distribution of the affected book/media.
+- **No open PR / no unmerged approved feature branch is required to continue.**
 
-## 2. Latest verified build
+## 2. Product identity and naming rules
 
-- **GitHub Actions:** [run #50418570311](https://github.com/Palivalu/NEXTSHOT/actions/runs/50418570311) — completed successfully on `main` at `4ae2943efae9eb0ad70d05869db9211b1bad8552`.
-- Successful steps include source/archive reconstruction, content and offline checks, migration scripts, web build, Playwright UI tests, Android identity, backup migration, APK build, packaged web-asset comparison, APK permission audit, and both artifact uploads.
-- **Android identity:** application ID `mk.gjuha.filmike` (retained for upgrade compatibility), versionName `1.2.2`, versionCode `4`.
-- **APK:** debug build only; artifact ID `17280357117`, approximately 15.3 MB.  
-- **Source archive artifact:** ID `17279634150`, approximately 92.1 MB. Both artifacts expire on 18 January 2027. Find them under the Actions run's Artifacts section.
-- This is a successfully tested debug build, **not** a signed production release and not evidence of physical-device acceptance.
+NEXTSHOT is the product, platform and Android app name. Use **NEXTSHOT** consistently in user-facing screens, documentation, app display metadata, release names, package artifact names and communications.
 
-## 3. Product definition and agreed structure
+**Gjuha Filmike is Book I in the NEXTSHOT Library** — the first book entered into the platform. It is not the platform name, not a separate product identity and not the name of the overall library or platform. It may appear where it correctly identifies Book I, its source, its original authors/publisher, historical provenance or source files.
 
-NEXTSHOT is an offline-first film-education and lifelong professional reference platform. Gjuha Filmike is **Book I**, not the platform name.
+Do not erase or rename legitimate source references, bibliographic credits, image credits, licence notices, source archives or the actual title of Book I. They are required for provenance and rights review.
 
-- **Education:** programmes, courses, learning paths, lessons, activities, assignments, assessment and teacher feedback.
-- **Pocket / Library:** canonical books, glossary, categories, checklists, examples, bookmarks, saved sources and notes.
-- **Studio:** practical film/theatre workspaces, ideas, projects and professional tools.
-- **Analysis:** Film Analysis and Theatre Analysis remain separate workspaces.
-- **Academic programme spaces:** Film Directing, Theatre Directing, Screenwriting and Dramaturgy, Cinematography, Film Editing, Acting, and Production. Shells may be prepared before content is complete; never invent official course outcomes, ECTS or accreditation claims.
-- **Interface:** NEXTSHOT-branded, conversation-first workspace shell; top navigation and role-aware bottom plus actions. Professor/admin actions include adding ideas/projects, books, Q&A, lessons and exercises. Student actions are personal learning/reference actions.
-- **Role security:** local role selection/PIN is a prototype convenience, not secure institutional authentication.
-- **AI boundary:** the familiar AI-style interface is present, but this offline build has no connected generative AI model. Search and retrieval are local/source-grounded.
+Some internal legacy identifiers are intentionally retained for compatibility:
+- Android application ID: `mk.gjuha.filmike`. Changing this would break normal in-place upgrades for existing installs.
+- Existing source directory: `app/Gjuha-Filmike-Final/`.
+- Existing source archive: `source-archives/Gjuha-Filmike-Final.zip`.
+- Existing local storage / IndexedDB identifiers and migration readers that preserve existing user data.
+
+These are internal implementation or provenance names, not the shipped product identity. Do not change them as cosmetic cleanup without a migration and upgrade test. User-facing branding must say NEXTSHOT.
+
+**Product mission:** an offline-first film-education and lifelong professional reference platform that connects learning, library/reference, analysis and practical studio work.
 
 Approved homepage sentence: **“Njohuri, mjete dhe metoda për të kuptuar, analizuar dhe realizuar filma.”**
 
-Preserve the twelve-volume collection plan from the historical handover. A catalogue entry is not a claim that a volume is already authored.
+## 3. Product structure and agreed experience
 
-## 4. Verified content and repository inventory
+### Main product areas
+- **Education:** programmes, courses, learning paths, lessons, activities, assignments, assessment and teacher feedback.
+- **Pocket / Library:** canonical books, chapters, glossary, categories, checklists, examples, bookmarks, saved sources and personal notes.
+- **Studio:** ideas, projects and practical film/theatre workspaces and tools.
+- **Analysis:** Film Analysis and Theatre Analysis are separate workspaces with their own methods and workflows.
 
-Latest main tree after the handover archive: **1,572 files** (1,612 tree entries including directories).
+### Academic programme spaces
+The planned programme spaces are:
+1. Film Directing
+2. Theatre Directing
+3. Screenwriting and Dramaturgy
+4. Cinematography
+5. Film Editing
+6. Acting
+7. Production
 
+Populate them from verified, current source documents. Do not invent official course outcomes, ECTS, accreditation, semester structures or institutional claims. Keep professor-only material distinct from student-visible material.
+
+### Interface decisions
+- NEXTSHOT-branded, conversation-first workspace; familiar AI-style interaction is an interface pattern, not a claim that a generative AI service is connected.
+- The top area carries the NEXTSHOT identity, navigation/menu and account/session actions.
+- The bottom plus/action control is role-aware.
+- Professor/admin quick actions include adding an idea/project, a new book, a new question-and-answer item, a lesson or an exercise.
+- Student quick actions should support personal learning, notes, saved references and learning activities; do not expose administrative editing actions to students.
+- Preserve the existing responsive layout, keyboard/Back handling, image viewer and navigation behaviour while refining the interface.
+- The main Book I entry should be labelled **“Gjuha Filmike — Libri I”** or equivalent. Do not call it the “founding collection” or use it as the NEXTSHOT platform title.
+- The interface can provide local search and source-grounded retrieval. It does **not** currently include a connected generative AI model, cloud AI tutor or server-side conversational assistant.
+
+### Role and security boundary
+Local professor/student mode and a local PIN are convenience controls only. They are not secure authentication, encryption or institutional access control. Do not store official grades, sensitive student data or confidential institutional records until secure identity, authorization, audit and retention controls exist.
+
+## 4. Current technical architecture
+
+- Web application: HTML, CSS and JavaScript.
+- Android packaging: Capacitor.
+- Local persistence: LocalStorage and IndexedDB, including existing legacy storage identifiers and migration paths.
+- Offline delivery: service-worker/precache manifest and packaged local media.
+- CI: GitHub Actions for validation, UI tests and Android debug build.
+- Do not rewrite to Flutter or replace the architecture without a demonstrated technical need and an approved migration plan.
+- Do not remove local media or externalise essential learning material merely to reduce repository size. Essential licensed material must remain available offline.
+
+## 5. Latest verified inventory and existing implementation
+
+The last recorded source inventory on main reports:
 - 426 glossary entries.
 - 35 checklists (18 Check and 17 MCheck).
 - 11 supplementary classifications.
 - 27 category nodes, 136 category placements and 113 unique linked pages.
-- 998 packaged media assets; detailed inventory: [CONTENT-ASSET-INVENTORY.csv](CONTENT-ASSET-INVENTORY.csv).
-- Rights findings and unresolved permissions: [CONTENT-RIGHTS-REGISTER.md](CONTENT-RIGHTS-REGISTER.md).
-- German–Albanian editorial review and CSV are present on `main`. The UI regression test and workspace-shell/cinema-feed files from PR #2 are also present on `main`; their current blobs were checked against the merged feature branch.
-- The original source ZIP is retained at `source-archives/Gjuha-Filmike-Final.zip` (about 11.8 MB) as a reproducible source archive. No `transfer-staging` directory is present. Do not remove the source archive, legacy source, rights/credit pages, offline media, migration scripts or tests as “leftovers”.
-- The superseded `chatgpt-shell.js/css` prototype is removed from `main`; `workspace-shell.js/css` is the active shell.
-- No generated APK, node_modules directory or Android build output is committed to the main tree; builds are stored as expiring Actions artifacts.
+- 998 media assets recorded in the repository inventory; 1,270 local HTML media references in the historical source audit.
+- Detailed inventory: [CONTENT-ASSET-INVENTORY.csv](CONTENT-ASSET-INVENTORY.csv).
+- Rights status: [CONTENT-RIGHTS-REGISTER.md](CONTENT-RIGHTS-REGISTER.md).
 
-## 5. What is complete versus what is not
+These are recorded inventory values, not a guarantee that every item is editorially complete, accessible or legally cleared. Re-run the relevant validators when content or media changes.
 
-**Automated verification passed:** current source reconstruction, content counts, local precache path checks, migration tests, browser UI E2E, web build, Android debug build, package identity, packaged asset equality and permission allowlist.
+Implemented foundations include:
+- NEXTSHOT application shell and navigation.
+- Book I glossary, category structure, checklists, reader and local library foundations.
+- Local editing/publishing states and structured content/media foundations.
+- Learning graph, activities and programme-space foundations.
+- Separate Film Analysis and Theatre Analysis workspaces.
+- Professor/student quick actions and local Q&A source gate.
+- Studio project foundations.
+- Local notes/documents and backup/recovery protections.
+- Android Back handling and image viewer interactions (including zoom/pan behaviours).
+- German–Albanian editorial comparison and recorded corrections.
+- Offline precache and CI validation.
 
-**Implemented foundations, still requiring real-world acceptance:** local book editor/reader and publication states; structured content/media blocks; local learning graph and activities; programme spaces; separate analysis workspaces; professor/student quick actions; local Q&A source gate; Studio project workflows; local notes/documents; offline-first storage and backup/recovery protections.
+The existence of a foundation or screen does not mean the full workflow, academic content or production security is complete. Mark each area as implemented, partial, planned or unverified based on tests and real use.
 
-**Not yet proven or complete:** complete Book I and embedded-media rights clearance; complete editorial/accessibility review; physical Android acceptance; real-device backup/restore and failure recovery; full dependency/SBOM/security review; secure institutional accounts and role enforcement; complete academic content and faculty/student visibility; fully integrated Studio and analysis workflows; signed production release and store/legal disclosures; generative AI backend.
+## 6. Verified build and release status
 
-## 6. Release blockers — do not describe the app as production-ready
+- Android package identity: `mk.gjuha.filmike` (legacy ID retained for upgrade compatibility).
+- Last documented Android `versionName`: `1.2.2`; `versionCode`: `4`.
+- The successful CI artifacts recorded in the earlier run were a **debug APK**, not a signed production release. Artifact IDs from run #50418570311 were temporary Actions artifacts and expire; do not present them as a permanent release download.
+- A successful CI run validates the pipeline, not physical-device acceptance, legal rights, production security or store readiness.
+- **NEXTSHOT 1.0.0 is the target product release milestone, not an existing release.** Do not label current debug APKs as NEXTSHOT 1.0.
+- Before producing the release, choose the Android release version/versionCode deliberately. The versionCode must be greater than the currently installed build's code; preserve the application ID so existing installations can upgrade.
+- Production APK must be signed with a production key. Keep the signing key and credentials outside the repository and CI logs, with secure backup and controlled access.
 
-1. **Copyright and media rights — hard blocker.** The repository does not contain complete written permission to redistribute all of Gjuha Filmike Book I or every embedded photograph, illustration, cover and video. Author/publisher attribution and educational purpose are not substitutes for permission. Obtain written permissions/licences or remove/replace uncleared material before public APK distribution.
-2. **Public repository exposure.** The repository is currently public while Book I clearance is unresolved. Recommended immediate risk reduction: make the repository private until clearance is complete. This change has not been made; obtain the owner's explicit approval before changing visibility.
-3. **Physical Android testing.** Test fresh install, upgrade from the existing package, airplane mode, Android Back/keyboard/gestures, image viewer, safe areas, accessibility, device rotation and real backup/restore.
-4. **Security and dependency audit.** Produce a complete dependency inventory/SBOM and review transitive packages, SDK behaviour, network access, data storage, retention and deletion. The inspected core scripts are not a full packaged-app security audit.
-5. **Institutional access.** Replace the local role/PIN prototype before storing real student records or operating classes, submissions, assessment and teacher oversight across devices.
-6. **Privacy and distribution.** Publish the privacy policy at a stable HTTPS URL, verify actual release-build data flows, complete Google Play Data Safety/store declarations, and obtain qualified local legal review.
-7. **Production signing.** Create and securely retain the production signing key, define release versioning, and build/test a signed release only after the above gates pass.
+## 7. Legal, copyright and privacy status
 
-## 7. Next real work — ordered execution
+### Book I rights — unresolved release blocker
+The rights register identifies the source publisher and authors of *Gjuha Filmike* and preserves the available image/source credits. It does **not** contain a complete set of written permissions authorising NEXTSHOT to reproduce and publicly distribute the whole book and all embedded media.
 
-### P0 — protect content and establish rights
-- Decide whether to make the public repository private while rights are unresolved.
-- Contact the Book I authors/publisher and relevant image/video rights holders; obtain written scope, territory, duration and distribution permissions.
-- If permission is unavailable, create a removal/replacement plan for every uncleared text/media item while preserving lawful attribution and the platform's original work.
-- Update the rights register with evidence and decision dates. Do not claim clearance until evidence is recorded.
+Before public APK distribution containing Book I:
+1. Obtain written permission/licences covering the intended digital reproduction, offline packaging, territory, duration and public distribution from the relevant rights holders; or
+2. Verify that an existing licence covers the exact use and satisfy all its conditions; or
+3. Remove or replace each uncleared item with original or properly licensed material.
 
-### P1 — real-device acceptance and data safety
-- Install the latest debug APK on physical Android devices; test fresh install and upgrade without losing existing local data.
-- Exercise offline reading/search/media, Android Back, keyboard, image viewer, safe areas, accessibility and language switching.
-- Test book backup separately from general app-data backup; test restore, interrupted restore, low-storage/quota failure and app restart. Verify that student notes/projects and book media are not lost or silently overwritten.
+Book text, publisher-owned cover/artwork and third-party photographs/illustrations/videos may require separate rights. Attribution and educational purpose are not substitutes for permission. A takedown process reduces risk but does not create legal immunity.
 
-### P2 — technical release assurance
-- Complete dependency/SBOM and packaged APK security/privacy audit.
-- Verify all permissions, SDKs, network calls, storage and data-retention behaviour on the actual release build.
-- Add/enable branch rules that prevent force-push and deletion of `main`, while preserving the agreed direct-to-main workflow if desired.
-- CI now runs only for pushes to `main` and pull requests targeting `main`; the obsolete development auto-commit/import path and transfer-staging trigger were removed. The workflow uses a read-only repository token, a per-ref concurrency group, and reconstructs from the retained hash-verified source ZIP if the imported app tree is missing.
-- Keep CI green on every main change. The current main branch is not protected by a GitHub branch-protection rule.
+### Source attribution and project authorship
+Treat the original NEXTSHOT platform structure, new application workflows, original code and demonstrably original project documentation as NEXTSHOT project work, subject to the third-party dependency audit. Do not claim the inherited Book I text, cover, illustrations, photographs or third-party media as newly authored NEXTSHOT material. Preserve author, publisher, photographer and open-source credits.
 
-### P3 — finish the educational product
-- Continue the German-to-Albanian source map and content parity review; keep the German source as a comparison reference, not an automatic import source.
-- Complete the seven programme spaces from verified faculty documents, including Film Directing and Theatre Directing. Maintain faculty-only versus student-visible distinctions.
-- Complete Film Analysis and Theatre Analysis as distinct workflows.
-- Continue Book I editorial review; develop later volumes as real authored/reviewed content, not empty catalogue shells.
-- Complete media alt text, captions, credits, rights fields and accessibility.
-- Connect Studio projects and learning activities to canonical book sources and programme competencies.
-- Preserve the original 36-point roadmap in the archived handover; update its completion status rather than restarting it or losing items.
+### Operator and contact details
+- Declared operator: **PRIAM**.
+- Location supplied for project notices: **Tetovë, North Macedonia**.
+- Contact: **artidramatik@gmail.com**.
+- Do not invent a legal suffix, registered entity status or street/service address. Confirm any legally required identity/address details with the operator and local counsel before public distribution.
 
-### P4 — institutional and AI services
-- Design secure server-side identity, teacher/student roles, classes, enrolment, submissions, assessment, audit trail, sync and retention before institutional deployment.
-- Treat generative AI as a later, separately scoped service: source-grounded retrieval, citations to the canonical library, teacher controls, student permissions, privacy and cost limits. Do not imply the current offline app already has an AI tutor.
+### Privacy
+The privacy policy describes the inspected offline-first version as storing user work locally, with no NEXTSHOT cloud account or cross-device sync in that version. This must be checked against the final APK, all SDKs, hosting, external links and distribution services. Local backups may contain personal data.
 
-### P5 — signed release and deployment
-- Only after rights, physical-device, security, privacy, academic and accessibility gates pass: publish the HTTPS policy, complete store declarations, sign the APK, test upgrade path, and prepare release notes/distribution.
+A private individual can still be a data controller; “private operation” is not automatically an exemption from data-protection law. If a faculty/university later determines purposes and means of student-data processing, its role and responsibilities must be assessed separately.
 
-## 8. Repository working rules
+Before release:
+- Complete the data-flow map and actual release-build network/SDK audit.
+- Verify the legal basis for each purpose and category of personal data.
+- Publish the privacy policy at a stable HTTPS URL.
+- Complete Google Play Data Safety and all store declarations accurately.
+- Review age/minor and education use cases.
+- Obtain local privacy and intellectual-property legal review.
 
-- Work on **`main`**. It is the single source of truth.
-- Keep commits small and descriptive. Run the relevant tests and wait for the main Actions run to finish successfully.
-- Do not force-push, rewrite history, or merge the stale `release/nextshot-rc1` branch.
-- Do not create another development stage or parallel branch unless a genuinely risky isolated change requires it.
-- Do not delete source archives, legacy content, media, author/publisher credits, rights records, migration scripts, tests or the archived roadmap merely to reduce file count.
-- Keep this handover current after material changes: update the main commit, CI run, artifact/release status, completed work, blockers and next actions.
-- The prior handover and original 36-point plan are preserved in [the dated archive](archive/NEXTSHOT-HANDOVER-HISTORY-2026-12-19.md). This current document is authoritative.
+Relevant documents:
+- [About NEXTSHOT](../app/Gjuha-Filmike-Final/www/about-nextshot.html)
+- [Privacy policy](../app/Gjuha-Filmike-Final/www/privacy-policy.html)
+- [Rights and content requests](../app/Gjuha-Filmike-Final/www/rights-and-content-requests.html)
+- [Content rights register](CONTENT-RIGHTS-REGISTER.md)
+
+## 8. NEXTSHOT 1.0 — release gates and exact order
+
+Do not skip a gate or describe a blocker as complete without evidence.
+
+### Gate 0 — repository and identity hygiene
+- Keep `main` as the single working base.
+- Keep user-facing branding consistently NEXTSHOT; Book I alone retains the Gjuha Filmike title.
+- Preserve compatibility identifiers, source credits, licences, archives, migrations and historical roadmap.
+- Keep the master handover and root/app README consistent.
+- Run a repository search for obsolete user-facing labels before release. Do not mass-delete legitimate Book I, source, attribution or compatibility references.
+
+### Gate 1 — rights and content
+- Resolve Book I text, cover, image, illustration and video permissions.
+- Update the rights register with evidence, scope, date and decision.
+- Remove/replace material that cannot be cleared.
+- Finish editorial review, source comparison and Albanian language quality control.
+- Verify every media credit, rights field, alt text/caption and offline file path.
+
+### Gate 2 — product and academic completion
+- Finish and test the full workflows in Education, Library/Pocket, Analysis and Studio.
+- Complete seven academic programme spaces from verified source documents.
+- Maintain distinct Film Analysis and Theatre Analysis workflows.
+- Verify professor/admin versus student capabilities and visibility.
+- Finish Book I as the first library volume; do not imply the other planned volumes are already authored.
+- Preserve and update the original 36-point roadmap status in the historical archive rather than starting another roadmap.
+
+### Gate 3 — physical Android acceptance and data integrity
+On at least one representative physical Android device, record pass/fail evidence for:
+- Fresh install and launch.
+- Upgrade over an existing install without loss of user data.
+- Airplane mode and fully offline reading/search/media.
+- Back button, gestures, keyboard, modals, image viewer, zoom/pan and navigation.
+- Rotation, safe areas, small/large screens and accessibility.
+- Language switching and role-specific quick actions.
+- Export/import backup, restore, interrupted restore, low-storage/quota failure and restart.
+- Confirm books/media, personal notes and projects are not silently lost or overwritten.
+
+### Gate 4 — security and technical assurance
+- Generate and review an SBOM for the exact release source and packaged APK.
+- Audit direct and transitive dependency licences and required notices.
+- Audit APK permissions, SDK behaviour, network calls, storage, backup exposure, data retention and deletion.
+- Verify no secrets, signing keys or private credentials are committed.
+- Replace local PIN/role selection before any institutional deployment involving real student records.
+- Keep CI green for every main commit; record the exact run and artifact.
+
+### Gate 5 — legal, privacy and distribution readiness
+- Finalise controller details and contact channels.
+- Publish and test the stable HTTPS privacy and rights pages.
+- Complete actual data-flow disclosure, Google Play Data Safety and store listing declarations.
+- Obtain local legal review of copyright, privacy, minors/education and distribution.
+- Do not distribute a public build containing uncleared protected content.
+
+### Gate 6 — signed production release
+Only after Gates 1–5 pass:
+1. Freeze the release candidate commit on main.
+2. Set and verify the production version name and monotonically increasing versionCode.
+3. Build the Android release APK.
+4. Sign it using the production signing key; securely back up the key.
+5. Verify APK signature, package ID, version, permissions and checksum.
+6. Test fresh install and upgrade on physical Android devices using the signed APK.
+7. Create GitHub Release **NEXTSHOT 1.0.0** with release notes, signed APK, SHA-256 checksum and source commit.
+8. Provide the APK download link and installation instructions.
+9. Keep the signed release artifact and its checksum available; do not rely on expiring CI artifacts as the only distribution copy.
+
+## 9. Next immediate work queue
+
+The next work must be executed directly on main, in this order:
+1. Review this updated handover and verify the latest main CI run after the current documentation/UI changes.
+2. Run a repository-wide branding/reference audit. Fix obsolete user-facing names, but preserve Book I title, credits, source archive, legal notices, internal storage identifiers and Android package ID.
+3. Resolve rights and permissions for Book I and embedded media; record the evidence or replacement decisions.
+4. Perform the physical Android acceptance and backup/restore tests, recording actual device and outcomes.
+5. Complete SBOM, APK security/privacy audit and the remaining product/academic acceptance criteria.
+6. Complete public policy/store declarations and local legal review.
+7. Only then create the signed NEXTSHOT 1.0.0 production release.
+
+Do not spend time deleting files simply because their names are old. Remove only verified obsolete prototypes, dead code or unused assets after dependency/reference checks. Do not delete the source archive, legacy source material, Book I credits, media, rights register, migrations, tests or the 36-point historical roadmap.
+
+## 10. Repository working rules
+
+- **Work directly on `main`.** It is the single source of truth and the base for all future work.
+- Commit small, descriptive changes directly to main; run the relevant validators and wait for CI to finish.
+- No force-push, history rewrite or reset of main.
+- Do not reactivate old feature branches or merge stale `release/nextshot-rc1`.
+- Do not create a parallel development branch unless a specific high-risk task genuinely requires isolation.
+- Do not treat debug APKs or expired Actions artifacts as production releases.
+- Do not claim legal clearance, full functionality, secure institutional roles or AI capabilities without evidence.
+- Update this handover after material work with the new main commit, CI result, APK/release state, completed items, blockers and next action.
 
 ---
 
-**Current decision:** continue NEXTSHOT development and consolidation directly on `main`. Automated CI is green. Public production distribution remains blocked primarily by Book I/media rights clearance and the remaining device, security, privacy and signed-release gates.
+**Current decision:** NEXTSHOT development and release preparation continue directly on `main`. The product identity is NEXTSHOT; Gjuha Filmike is Book I. Automated CI was green on the previous main HEAD, and must be rechecked after the current updates. NEXTSHOT 1.0.0 is not yet released. Public distribution remains blocked by rights clearance and the remaining product, device, security, privacy and signed-release gates.
