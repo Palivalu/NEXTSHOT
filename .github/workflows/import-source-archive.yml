@@ -178,10 +178,10 @@ jobs:
           let source = fs.readFileSync(gradle, 'utf8');
           if (!/applicationId\s+['"]mk\.gjuha\.filmike['"]/.test(source)) throw new Error('Android applicationId changed; refusing to produce a non-upgradeable APK.');
           if (!/versionCode\s*(?:=\s*)?\d+/.test(source) || !/versionName\s*(?:=\s*)?['"][^'"]+['"]/.test(source)) throw new Error('Could not locate Android versionCode/versionName in generated Gradle config.');
-          source = source.replace(/versionCode\s*(?:=\s*)?\d+/, 'versionCode 6');
-          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.4'");
+          source = source.replace(/versionCode\s*(?:=\s*)?\d+/, 'versionCode 7');
+          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.5'");
           fs.writeFileSync(gradle, source);
-          console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 6; versionName 1.2.4');
+          console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 7; versionName 1.2.4');
           NODE
           mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable android/app/src/main/res/values
           cp ../../android-res-overrides/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/
@@ -220,7 +220,17 @@ jobs:
           /tmp/nextshot-icon-venv/bin/python - <<'PY'
           from pathlib import Path
           from PIL import Image
-          source = Image.open("www/icons/icon-512.png").convert("RGBA")
+          source = Image.new("RGBA", (512, 512), "#0f1115")
+          from PIL import ImageDraw
+          draw = ImageDraw.Draw(source)
+          gold = "#d8aa68"
+          # Distinctive NEXTSHOT filmstrip N; no Android robot or template artwork.
+          draw.rectangle((112, 122, 174, 390), fill=gold)
+          draw.rectangle((338, 122, 400, 390), fill=gold)
+          draw.polygon([(164,122),(230,122),(400,322),(400,390),(334,390),(164,190)], fill=gold)
+          for x in (128,354):
+              for y in (146,198,250,302,354):
+                  draw.rounded_rectangle((x,y,x+30,y+24), radius=5, fill="#0f1115")
           root = Path("android/app/src/main/res")
           for density, size in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)]:
               folder = root / ("mipmap-" + density)
@@ -228,7 +238,7 @@ jobs:
               icon = source.resize((size,size), Image.Resampling.LANCZOS)
               icon.save(folder / "ic_launcher.png", optimize=True)
               icon.save(folder / "ic_launcher_round.png", optimize=True)
-          print("Installed NEXTSHOT launcher icon in all legacy Android density buckets plus adaptive icon.")
+          print("Installed custom NEXTSHOT filmstrip-N launcher icon in every Android density bucket and adaptive icon.")
           PY
 
       - name: Test non-destructive book backup migration
@@ -256,7 +266,7 @@ jobs:
             }
           done
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
-          "$AAPT" dump badging "$APK" | grep -F "package: name='mk.gjuha.filmike' versionCode='6' versionName='1.2.4'"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='mk.gjuha.filmike' versionCode='7' versionName='1.2.5'"
           sha256sum "$APK"
           echo "Verified package identity, increasing version code, and exact tested web assets."
 
@@ -279,7 +289,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NEXTSHOT-1.2.4-APK
+          name: NEXTSHOT-1.2.5-APK
           path: app/Gjuha-Filmike-Final/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
