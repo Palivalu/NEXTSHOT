@@ -8,7 +8,7 @@ const checks=[
  ['category toolbar',html.includes('class="category-toolbar"')],
  ['expand all control',html.includes('data-category-expand')],
  ['collapse all control',html.includes('data-category-collapse')],
- ['category search opens matching branches',js.includes("nodeMatches=!!query&&node.name.toLowerCase().includes(query)")&&js.includes("(query?'open':'')")],
+ ['category search opens matching branches',js.includes("nodeMatches=!!query&&normalizeFilmSearch(node.name).includes(query)")&&js.includes("(query?'open':'')")],
  ['expand handler',js.includes("closest('[data-category-expand]')")],
  ['collapse handler',js.includes("closest('[data-category-collapse]')")],
  ['native document scrolling on Android',/html,body\{[^}]*height:auto!important[^}]*overflow-y:auto!important/.test(css)&&/\.app-shell\{display:block[^}]*height:auto!important[^}]*overflow:visible!important/.test(css)],
