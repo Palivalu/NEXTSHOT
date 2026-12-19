@@ -7,6 +7,7 @@ NEXTSHOT është një platformë offline-first për edukimin filmik, referencën
 NEXTSHOT është produkt më vete: koncepti dhe drejtimi i platformës, arkitektura e hapësirave, ndërfaqja, rrjedhat e punës dhe zhvillimet e reja të softuerit janë pjesë e këtij projekti. Përdorimi i ideve të përgjithshme dhe i konventave të zakonshme të ndërfaqeve nuk nënkupton kopjim të një produkti tjetër.
 
 “Gjuha Filmike” është Libri I në bibliotekën NEXTSHOT, pra libri i parë i futur në platformë. Nuk është emri i platformës dhe as pretendim se çdo pjesë e atij libri është krijuar rishtazi nga NEXTSHOT. Libri ruan burimin, autorët, botuesin, kreditë e figurave dhe njoftimet e licencave që i përkasin materialeve të përfshira. Mos i hiq këto njoftime dhe mos shpërnda materiale të palëve të treta pa bazë të verifikuar ligjore. Për njoftime të arsyetuara mbi të drejtat, shih www/rights-and-content-requests.html.
+Metadata e aplikacionit në `www/content-index.json` duhet ta emërtojë platformën `NEXTSHOT`; titujt individualë të librit dhe termave ruajnë emërtimet e tyre burimore.
 
 ## Çfarë përfshin
 
