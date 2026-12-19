@@ -181,7 +181,7 @@
     historyItems.forEach(m=>{if(!m.id)m.id=messageId();});
     transcript.innerHTML=historyItems.map(m=>m.role==='user'
       ?'<div class="nx-message nx-user-message" data-message-id="'+safe(m.id)+'"><button type="button" class="nx-delete-message" data-message-delete="'+safe(m.id)+'" aria-label="'+deleteLabel+'" title="'+deleteLabel+'">×</button><div>'+safe(m.text)+'</div></div>'
-      :'<article class="nx-message nx-assistant-message" data-message-id="'+safe(m.id)+'"><div class="nx-assistant-message-head"><div class="nx-answer-label"><span class="nx-avatar-small">NX</span><b>NEXTSHOT · REFERENCË OFFLINE</b></div><button type="button" class="nx-delete-message" data-message-delete="'+safe(m.id)+'" aria-label="'+deleteLabel+'" title="'+deleteLabel+'">×</button></div><div class="nx-answer-copy">'+safe(m.responseKey?((chatCopy[lang]||chatCopy.sq)[m.responseKey]||m.text):m.text)+'</div>'+(m.results?.length?'<div class="nx-answer-results">'+m.results.map(x=>'<button class="nx-answer-result" '+(x.kind==='Pyetje dhe përgjigje'?'data-open-qa="'+safe(x.id)+'"':x.kind==='Libër'?'data-openbook="'+safe(x.id)+'"':x.kind==='Kapitull libri'?'data-search-chapter="'+safe(x.id)+'" data-search-book="'+safe(x.bookId)+'"':x.kind==='Përmbajtje libri'?'data-search-block="'+safe(x.id)+'" data-search-chapter="'+safe(x.chapterId)+'" data-search-book="'+safe(x.bookId)+'"':x.kind==='Mësim'?'data-search-learning':'data-open="'+safe(x.id)+'"')+'><b>'+safe(x.title)+'</b><span>'+safe(x.kind)+'</span><small>'+safe(x.snippet)+'</small></button>').join('')+'</div>':'<div class="nx-no-match">'+safe((chatCopy[lang]||chatCopy.sq).noMatch)+'</div>')+'</article>'
+      :'<article class="nx-message nx-assistant-message" data-message-id="'+safe(m.id)+'"><div class="nx-assistant-message-head"><div class="nx-answer-label"><span class="nx-avatar-small">NX</span><b>'+safe((chatCopy[lang]||chatCopy.sq).brand)+'</b></div><button type="button" class="nx-delete-message" data-message-delete="'+safe(m.id)+'" aria-label="'+deleteLabel+'" title="'+deleteLabel+'">×</button></div><div class="nx-answer-copy">'+safe(m.responseKey?(m.text||((chatCopy[lang]||chatCopy.sq)[m.responseKey]||'')):m.text)+'</div>'+(m.results?.length?'<div class="nx-answer-results">'+m.results.map(x=>'<button class="nx-answer-result" '+(x.kind==='Pyetje dhe përgjigje'?'data-open-qa="'+safe(x.id)+'"':x.kind==='Libër'?'data-openbook="'+safe(x.id)+'"':x.kind==='Kapitull libri'?'data-search-chapter="'+safe(x.id)+'" data-search-book="'+safe(x.bookId)+'"':x.kind==='Përmbajtje libri'?'data-search-block="'+safe(x.id)+'" data-search-chapter="'+safe(x.chapterId)+'" data-search-book="'+safe(x.bookId)+'"':x.kind==='Mësim'?'data-search-learning':'data-open="'+safe(x.id)+'"')+'><b>'+safe(x.title)+'</b><span>'+safe(x.kind)+'</span><small>'+safe(x.snippet)+'</small></button>').join('')+'</div>':'<div class="nx-no-match">'+safe((chatCopy[lang]||chatCopy.sq).noMatch)+'</div>')+'</article>'
     ).join('');
     requestAnimationFrame(()=>transcript.scrollTo({top:transcript.scrollHeight,behavior:'smooth'}));
   };
@@ -232,19 +232,20 @@
    const startNewConversation=()=>{persistConversation();activeConversationId='';historyItems=[];try{localStorage.removeItem('nextshot-active-conversation-v1');localStorage.removeItem('nextshot-conversation-v1');}catch{}welcome?.classList.remove('nx-welcome-hidden');renderHistory();renderRecentChats();$('#nxPrompt').focus();};
   renderRecentChats();
   const normalizeSearch=value=>clean(value).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase();
-  const searchStopWords=new Set(['dhe','per','nga','si','eshte','nje','me','ne','te','ka','cfare','the','and','for','from','with','what','how','does','do','is','are','was','were','of','to','in','on','at','by','as','or','but','that','this','it','which','can','could','should','za','vo','od','so','sto','kako']);
+  const searchStopWords=new Set(['dhe','per','nga','si','eshte','nje','me','ne','te','ka','cfare','the','and','for','from','with','what','how','does','do','is','are','was','were','of','to','in','on','at','by','as','or','but','that','this','it','which','can','could','should','za','vo','od','so','sto','kako','a','e','i','o','u','ќе','да','се','на','во','што','како']);
   const answerQuery=q=>{
-    const tokens=[...new Set(normalizeSearch(q).split(/[^\\p{L}\\p{N}]+/u).filter(x=>x.length>2))];
+    const normalized=normalizeSearch(q);
+    const tokens=[...new Set(normalized.split(/[^\\p{L}\\p{N}]+/u).filter(x=>x.length>2&&!searchStopWords.has(x)))];
     if(!tokens.length)return [];
     const terms=typeof allTerms==='function'?allTerms():[];
     const checks=typeof DB!=='undefined'?(DB.checks||[]):[];
     const books=typeof visibleBooks==='function'?visibleBooks():(typeof saved!=='undefined'?(saved.books||[]).filter(x=>x.status==='published'):[]);
-    const qa=(saved.qaEntries||[]).filter(x=>x.status==='published'&&x.source).map(x=>({...x,title:x.question,text:x.answer,_kind:'Pyetje dhe përgjigje'}));
+    const qa=(saved.qaEntries||[]).filter(x=>x.status==='published'&&x.source).map(x=>({...x,title:x.question,text:x.answer}));
     const candidates=[];
     const add=(x,kind,extra={})=>{
       const title=clean(x.title||x.name||'Material pa titull'),body=clean([x.text,x.search,x.summary,x.instructions,x.description,x.content,x.caption,x.altText,x.fileName].filter(Boolean).join(' '));
       const normalizedTitle=normalizeSearch(title),normalizedBody=normalizeSearch(body);
-      const score=tokens.reduce((n,t)=>n+(normalizedTitle.includes(t)?6:0)+(normalizedBody.includes(t)?1:0),0);
+      const score=tokens.reduce((n,t)=>n+(normalizedTitle===t?12:normalizedTitle.includes(t)?7:0)+(normalizedBody.includes(t)?1:0),0)+(normalizedTitle.includes(normalized)?10:0);
       if(score)candidates.push({id:x.id,title,kind,snippet:(body||title).slice(0,230),score,...extra});
     };
     terms.forEach(x=>add(x,x.custom?'Material i shtuar':'Fjalor'));
@@ -268,14 +269,36 @@
     for(const item of [...(graph.concepts||[]),...(graph.activities||[])])add({id:item.id,title:item.title,text:[item.summary,item.instructions].filter(Boolean).join(' ')},'Mësim');
     const unique=new Map();
     for(const item of candidates.sort((a,b)=>b.score-a.score)){const key=item.kind+'|'+item.id;if(!unique.has(key))unique.set(key,item);}
-    return [...unique.values()].slice(0,8);
+    return [...unique.values()].slice(0,6);
   };
   const chatCopy={
-    sq:{found:'Gjeta materiale të lidhura në bibliotekën lokale të NEXTSHOT. Këto janë burimet që mund t’i hapësh dhe t’i studiosh. Përgjigjja bazohet në përmbajtjen e indeksuar, jo në hamendësime.',empty:'Nuk gjeta material të drejtpërdrejtë për këtë pyetje në koleksionin aktual. Provo një term tjetër ose eksploro kategoritë e Referencës Filmike.',brand:'NEXTSHOT · REFERENCË OFFLINE',noMatch:'Nuk u gjet material i drejtpërdrejtë në koleksionin lokal. Provo një term më të shkurtër ose hap Referencën Filmike.'},
-    en:{found:'I found related material in the NEXTSHOT local library. You can open and study these sources. This response is based on indexed content, not guesswork.',empty:'I could not find a direct source for this question in the current collection. Try another term or explore the Film Reference categories.',brand:'NEXTSHOT · OFFLINE REFERENCE',noMatch:'No direct material was found in the local collection. Try a shorter term or open Film Reference.'},
-    mk:{found:'Најдов поврзани материјали во локалната библиотека на NEXTSHOT. Можеш да ги отвориш и проучиш овие извори. Одговорот се заснова на индексирана содржина, не на претпоставки.',empty:'Не најдов директен извор за ова прашање во тековната колекција. Обиди се со друг поим или разгледај ги категориите во Филмската референца.',brand:'NEXTSHOT · ОФЛАЈН РЕФЕРЕНЦА',noMatch:'Не е пронајден директен материјал во локалната колекција. Обиди се со пократок поим или отвори ја Филмската референца.'}
+    sq:{
+      found:'Po, ta shpjegojmë hap pas hapi. Gjeta disa materiale të NEXTSHOT që lidhen me pyetjen tënde. Hapi burimet më poshtë për të lexuar shpjegimin e plotë; pastaj mund ta lidhim konceptin me një shembull ose ushtrim praktik.',
+      empty:'Nuk gjeta ende një burim të përshtatshëm në materialet lokale. Provo ta formulosh pyetjen me një term filmik më konkret, ose më trego nëse po punon me skenar, kamerë, montazh, zë, regji apo analizë filmi.',
+      about:'Unë jam asistenti filmik i NEXTSHOT. Jam këtu për të të ndihmuar të mësosh dhe të kuptosh gjuhën e filmit, jo për të zëvendësuar mësuesin apo praktikën. Mund të kërkoj në fjalor, libra dhe materiale të publikuara brenda aplikacionit; të shpjegoj koncepte, të lidh tema, të sugjeroj ushtrime dhe të të ndihmoj të analizosh një skenë. Përgjigjet e mia bazohen në përmbajtjen që ka NEXTSHOT në pajisje. Nëse diçka nuk gjendet aty, ta them hapur.',
+      brand:'NEXTSHOT · ASISTENTI FILMIK',noMatch:'Nuk u gjet burim i drejtpërdrejtë. Provo një term më konkret ose shiko sugjerimet e studimit.'
+    },
+    en:{
+      found:'Yes — let’s work through it step by step. I found NEXTSHOT materials related to your question. Open a source below for the full explanation; then we can connect the concept to an example or a practical exercise.',
+      empty:'I could not find a suitable source in the local materials yet. Try a more specific film term, or tell me whether you are working on screenwriting, camera, editing, sound, directing or film analysis.',
+      about:'I’m the film-learning assistant inside NEXTSHOT. I’m here to help you understand film language, not replace a teacher or hands-on practice. I can search the glossary, books and published materials in the app; explain concepts, connect topics, suggest exercises and help you analyse a scene. My answers are grounded in the content available on this device. If something is not in the collection, I’ll say so.',
+      brand:'NEXTSHOT · FILM ASSISTANT',noMatch:'No direct source was found. Try a more specific term or explore the study suggestions.'
+    },
+    mk:{
+      found:'Да, да го разгледаме чекор по чекор. Најдов материјали од NEXTSHOT поврзани со твоето прашање. Отвори извор подолу за целосно објаснување; потоа можеме да го поврземе поимот со пример или практична вежба.',
+      empty:'Сè уште не најдов соодветен извор во локалните материјали. Обиди се со поконкретен филмски поим или кажи дали работиш на сценарио, камера, монтажа, звук, режија или анализа на филм.',
+      about:'Јас сум асистентот за филмско учење во NEXTSHOT. Тука сум да ти помогнам да го разбереш филмскиот јазик, а не да ги заменам наставникот или практичната работа. Можам да пребарувам во речникот, книгите и објавените материјали во апликацијата; да објаснувам поими, да поврзувам теми, да предлагам вежби и да помагам при анализа на сцена. Одговорите се засноваат на содржината достапна на овој уред. Ако нешто не е во колекцијата, ќе ти кажам.',
+      brand:'NEXTSHOT · ФИЛМСКИ АСИСТЕНТ',noMatch:'Не е пронајден директен извор. Обиди се со поконкретен поим или разгледај ги предлозите за учење.'
+    }
   };
-  const submitQuestion=q=>{const question=q.trim();if(!question)return;if(typeof showView==='function')showView('home');historyItems.push({id:messageId(),role:'user',text:question});const results=answerQuery(question);const responseKey=results.length?'found':'empty';const response=(chatCopy[localStorage.getItem('nextshot-interface-language')||'sq']||chatCopy.sq)[responseKey];historyItems.push({id:messageId(),role:'assistant',text:response,responseKey,results});historyItems=historyItems.slice(-30);try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}persistConversation();welcome?.classList.toggle('nx-welcome-hidden',historyItems.length>0);renderHistory();$('#nxPrompt').value='';window.dispatchEvent(new Event('nextshot:composer-reset'));};
+  const assistantReply=(question,results,lang)=>{
+    const c=chatCopy[lang]||chatCopy.sq, q=normalizeSearch(question);
+    const about=/(kush je|cfare mund te besh|si mund te me ndihmosh|per cka sherben|what can you do|who are you|how can you help|што можеш да правиш|кој си|како можеш да ми помогнеш)/.test(q);
+    if(about)return {text:c.about,responseKey:'about'};
+    if(results.length)return {text:c.found,responseKey:'found'};
+    return {text:c.empty,responseKey:'empty'};
+  };
+  const submitQuestion=q=>{const question=q.trim();if(!question)return;if(typeof showView==='function')showView('home');historyItems.push({id:messageId(),role:'user',text:question});const results=answerQuery(question),lang=localStorage.getItem('nextshot-interface-language')||'sq',reply=assistantReply(question,results,lang);historyItems.push({id:messageId(),role:'assistant',text:reply.text,responseKey:reply.responseKey,results});historyItems=historyItems.slice(-30);try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}persistConversation();welcome?.classList.toggle('nx-welcome-hidden',historyItems.length>0);renderHistory();$('#nxPrompt').value='';window.dispatchEvent(new Event('nextshot:composer-reset'));};
   $('#nxComposer').addEventListener('submit',e=>{e.preventDefault();submitQuestion($('#nxPrompt').value);});
   
   if(historyItems.length){welcome?.classList.add('nx-welcome-hidden');renderHistory();}
