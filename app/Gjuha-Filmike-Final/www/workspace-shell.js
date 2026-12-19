@@ -174,13 +174,41 @@
   let conversations=loadConversations();
   let activeConversationId=localStorage.getItem('nextshot-active-conversation-v1')||'';
   let historyItems=loadHistory();
-  const renderHistory=()=>{transcript.innerHTML=historyItems.map(m=>m.role==='user'?'<div class="nx-message nx-user-message"><div>'+safe(m.text)+'</div></div>':'<article class="nx-message nx-assistant-message"><div class="nx-answer-label"><span class="nx-avatar-small">NX</span><b>NEXTSHOT · REFERENCË OFFLINE</b></div><div class="nx-answer-copy">'+safe(m.text)+'</div>'+(m.results?.length?'<div class="nx-answer-results">'+m.results.map(x=>'<button class="nx-answer-result" '+(x.kind==='Pyetje dhe përgjigje'?'data-open-qa="'+safe(x.id)+'"':x.kind==='Libër'?'data-openbook="'+safe(x.id)+'"':x.kind==='Kapitull libri'?'data-search-chapter="'+safe(x.id)+'" data-search-book="'+safe(x.bookId)+'"':x.kind==='Përmbajtje libri'?'data-search-block="'+safe(x.id)+'" data-search-chapter="'+safe(x.chapterId)+'" data-search-book="'+safe(x.bookId)+'"':x.kind==='Mësim'?'data-search-learning':'data-open="'+safe(x.id)+'"')+'><b>'+safe(x.title)+'</b><span>'+safe(x.kind)+'</span><small>'+safe(x.snippet)+'</small></button>').join('')+'</div>':'<div class="nx-no-match">Nuk u gjet material i drejtpërdrejtë në koleksionin lokal. Provo një term më të shkurtër ose hap Referencën Filmike.</div>')+'</article>').join('');transcript.scrollTop=transcript.scrollHeight;};
+  const messageId=()=> 'msg-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+  const renderHistory=()=>{
+    const lang=localStorage.getItem('nextshot-interface-language')||'sq';
+    const deleteLabel=({sq:'Fshi këtë mesazh',en:'Delete this message',mk:'Избриши ја оваа порака'})[lang]||'Fshi këtë mesazh';
+    historyItems.forEach(m=>{if(!m.id)m.id=messageId();});
+    transcript.innerHTML=historyItems.map(m=>m.role==='user'
+      ?'<div class="nx-message nx-user-message" data-message-id="'+safe(m.id)+'"><button type="button" class="nx-delete-message" data-message-delete="'+safe(m.id)+'" aria-label="'+deleteLabel+'" title="'+deleteLabel+'">×</button><div>'+safe(m.text)+'</div></div>'
+      :'<article class="nx-message nx-assistant-message" data-message-id="'+safe(m.id)+'"><div class="nx-assistant-message-head"><div class="nx-answer-label"><span class="nx-avatar-small">NX</span><b>NEXTSHOT · REFERENCË OFFLINE</b></div><button type="button" class="nx-delete-message" data-message-delete="'+safe(m.id)+'" aria-label="'+deleteLabel+'" title="'+deleteLabel+'">×</button></div><div class="nx-answer-copy">'+safe(m.text)+'</div>'+(m.results?.length?'<div class="nx-answer-results">'+m.results.map(x=>'<button class="nx-answer-result" '+(x.kind==='Pyetje dhe përgjigje'?'data-open-qa="'+safe(x.id)+'"':x.kind==='Libër'?'data-openbook="'+safe(x.id)+'"':x.kind==='Kapitull libri'?'data-search-chapter="'+safe(x.id)+'" data-search-book="'+safe(x.bookId)+'"':x.kind==='Përmbajtje libri'?'data-search-block="'+safe(x.id)+'" data-search-chapter="'+safe(x.chapterId)+'" data-search-book="'+safe(x.bookId)+'"':x.kind==='Mësim'?'data-search-learning':'data-open="'+safe(x.id)+'"')+'><b>'+safe(x.title)+'</b><span>'+safe(x.kind)+'</span><small>'+safe(x.snippet)+'</small></button>').join('')+'</div>':'<div class="nx-no-match">Nuk u gjet material i drejtpërdrejtë në koleksionin lokal. Provo një term më të shkurtër ose hap Referencën Filmike.</div>')+'</article>'
+    ).join('');
+    requestAnimationFrame(()=>transcript.scrollTo({top:transcript.scrollHeight,behavior:'smooth'}));
+  };
+  transcript.addEventListener('click',e=>{
+    const button=e.target.closest('[data-message-delete]');
+    if(!button)return;
+    const id=button.dataset.messageDelete;
+    historyItems=historyItems.filter(m=>m.id!==id);
+    try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}
+    if(historyItems.length){
+      persistConversation();
+      renderHistory();
+    }else{
+      conversations=conversations.filter(x=>x.id!==activeConversationId);
+      activeConversationId='';
+      try{localStorage.removeItem('nextshot-active-conversation-v1');localStorage.removeItem('nextshot-conversation-v1');localStorage.setItem('nextshot-conversations-v1',JSON.stringify(conversations));}catch{}
+      welcome?.classList.remove('nx-welcome-hidden');
+      renderHistory();
+      renderRecentChats($('#nxHistorySearch')?.value||'');
+    }
+  });
   const persistConversation=()=>{
-    if(!historyItems.some(m=>m.role==='user'))return;
+    if(!historyItems.length)return;
     if(!activeConversationId)activeConversationId='chat-'+(crypto.randomUUID?crypto.randomUUID():Date.now());
-    const first=historyItems.find(m=>m.role==='user');
+    const first=historyItems.find(m=>m.role==='user')||historyItems[0];
     let feedContext=null;try{feedContext=JSON.parse(localStorage.getItem('nextshot-active-feed-context-v1')||'null')}catch{}
-    const item={id:activeConversationId,title:String(first?.text||'Bisedë e re').slice(0,72),items:historyItems,updatedAt:new Date().toISOString(),...(feedContext?.termId?{feedContext}: {})};
+    const previous=conversations.find(x=>x.id===activeConversationId);const item={id:activeConversationId,title:String(first?.text||'Bisedë e re').slice(0,72),items:historyItems,updatedAt:new Date().toISOString(),...(previous?.archived?{archived:true}:{}),...(feedContext?.termId?{feedContext}:previous?.feedContext?{feedContext:previous.feedContext}:{})};
     conversations=[item,...conversations.filter(x=>x.id!==item.id)].sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||'')).slice(0,40);
     try{localStorage.setItem('nextshot-conversations-v1',JSON.stringify(conversations));localStorage.setItem('nextshot-active-conversation-v1',activeConversationId);}catch{}
     window.dispatchEvent(new CustomEvent('nextshot:conversation-persisted',{detail:{id:activeConversationId}}));
@@ -246,7 +274,7 @@
     for(const item of candidates.sort((a,b)=>b.score-a.score)){const key=item.kind+'|'+item.id;if(!unique.has(key))unique.set(key,item);}
     return [...unique.values()].slice(0,8);
   };
-  const submitQuestion=q=>{const question=q.trim();if(!question)return;if(typeof showView==='function')showView('home');historyItems.push({role:'user',text:question});const results=answerQuery(question);const response=results.length?'Gjeta materiale të lidhura në bibliotekën lokale të NEXTSHOT. Këto janë burimet që mund të hapësh dhe të studiosh. Përgjigjja bazohet te përmbajtja e indeksuar, jo te hamendësime.':'Nuk gjeta një burim të drejtpërdrejtë për këtë pyetje në koleksionin aktual. Mund ta kërkosh me një term tjetër ose të eksplorosh kategoritë e referencës.';historyItems.push({role:'assistant',text:response,results});historyItems=historyItems.slice(-30);try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}persistConversation();welcome?.classList.toggle('nx-welcome-hidden',historyItems.length>0);renderHistory();$('#nxPrompt').value='';window.dispatchEvent(new Event('nextshot:composer-reset'));};
+  const submitQuestion=q=>{const question=q.trim();if(!question)return;if(typeof showView==='function')showView('home');historyItems.push({id:messageId(),role:'user',text:question});const results=answerQuery(question);const response=results.length?'Gjeta materiale të lidhura në bibliotekën lokale të NEXTSHOT. Këto janë burimet që mund të hapësh dhe të studiosh. Përgjigjja bazohet te përmbajtja e indeksuar, jo te hamendësime.':'Nuk gjeta një burim të drejtpërdrejtë për këtë pyetje në koleksionin aktual. Mund ta kërkosh me një term tjetër ose të eksplorosh kategoritë e referencës.';historyItems.push({id:messageId(),role:'assistant',text:response,results});historyItems=historyItems.slice(-30);try{localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}persistConversation();welcome?.classList.toggle('nx-welcome-hidden',historyItems.length>0);renderHistory();$('#nxPrompt').value='';window.dispatchEvent(new Event('nextshot:composer-reset'));};
   $('#nxComposer').addEventListener('submit',e=>{e.preventDefault();submitQuestion($('#nxPrompt').value);});
   
   if(historyItems.length){welcome?.classList.add('nx-welcome-hidden');renderHistory();}
