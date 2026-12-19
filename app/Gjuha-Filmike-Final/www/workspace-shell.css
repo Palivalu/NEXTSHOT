@@ -1,18 +1,18 @@
 /* NEXTSHOT conversation-first interface: ChatGPT Android-inspired shell */
-:root{--nx-bg:#fff;--nx-panel:#f7f7f8;--nx-text:#171717;--nx-muted:#777;--nx-line:#e8e8e8;--nx-accent:#2678e8;--nx-radius:24px;color-scheme:light}
+:root{--nx-bg:#0f1115;--nx-panel:#171a20;--nx-panel-raised:#1e232b;--nx-panel-hover:#262c35;--nx-text:#f1f3f5;--nx-muted:#a3abb7;--nx-line:#303741;--nx-accent:#d8aa68;--nx-radius:24px;color-scheme:dark}
 html,body{background:var(--nx-bg)!important;color:var(--nx-text)!important}
-.app-shell{max-width:none!important;min-height:100dvh;background:#fff}
+.app-shell{max-width:none!important;min-height:100dvh;background:var(--nx-bg)}
 .topbar,.new-rail,.bottom-nav{display:none!important}
 .main-content{padding:calc(76px + env(safe-area-inset-top)) 20px 112px!important;max-width:900px!important;margin:0 auto!important}
 .view{padding-top:20px!important;max-width:780px!important}
-.nx-topbar{height:calc(60px + env(safe-area-inset-top));position:fixed;z-index:80;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 16px 0;background:rgba(255,255,255,.94);backdrop-filter:blur(16px)}
+.nx-topbar{height:calc(60px + env(safe-area-inset-top));position:fixed;z-index:80;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 16px 0;background:rgba(15,17,21,.94);backdrop-filter:blur(16px)}
 .nx-top-left,.nx-top-right{display:flex;align-items:center;gap:8px}
 .nx-icon{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#171717;display:grid;place-items:center;font-size:23px}
 .nx-icon:active{background:#eee}
 .nx-view-title{font-size:12px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw;margin-left:10px}.nx-top-title{font-size:17px;font-weight:600;letter-spacing:-.35px}
 .nx-top-sub{font-size:12px;color:#777;margin-left:3px}
 .nx-drawer-scrim{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:100;opacity:0;visibility:hidden;transition:.2s}
-.nx-drawer{position:fixed;z-index:101;inset:0 auto 0 0;width:min(84vw,330px);background:#fff;transform:translateX(-102%);transition:transform .24s ease;padding:env(safe-area-inset-top) 14px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;box-shadow:8px 0 30px rgba(0,0,0,.08);overflow:auto}
+.nx-drawer{position:fixed;z-index:101;inset:0 auto 0 0;width:min(84vw,330px);background:var(--nx-panel);transform:translateX(-102%);transition:transform .24s ease;padding:env(safe-area-inset-top) 14px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;box-shadow:8px 0 30px rgba(0,0,0,.08);overflow:auto}
 body.nx-drawer-open .nx-drawer{transform:translateX(0)}
 body.nx-drawer-open .nx-drawer-scrim{opacity:1;visibility:visible}
 .nx-drawer-brand{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 8px;font-size:20px;font-weight:650;letter-spacing:-.6px}
@@ -337,4 +337,101 @@ input::placeholder,textarea::placeholder{color:#92949d!important}
 input,textarea,select{color-scheme:dark!important}
 @media(prefers-color-scheme:light){
   html,body,.app-shell,.main-content,.view,.nx-composer-wrap{color-scheme:dark!important}
+}
+
+
+/* NEXTSHOT dark-first design system — one palette for every screen and state. */
+:root{
+  --nx-bg:#0f1115;
+  --nx-panel:#171a20;
+  --nx-panel-raised:#1e232b;
+  --nx-panel-hover:#262c35;
+  --nx-text:#f1f3f5;
+  --nx-muted:#a3abb7;
+  --nx-subtle:#87919e;
+  --nx-line:#303741;
+  --nx-accent:#d8aa68;
+  --nx-accent-strong:#e5bd83;
+  --nx-accent-ink:#18140e;
+  color-scheme:dark!important;
+}
+html,body,.app-shell,.main-content,.view:not(#homeView),#main{
+  background-color:var(--nx-bg)!important;
+  color:var(--nx-text)!important;
+  color-scheme:dark!important;
+}
+body,#homeView,#homeView .nx-cinema-feed{background:var(--nx-bg)!important;color:var(--nx-text)!important}
+.nx-topbar{background:rgba(15,17,21,.94)!important;border-bottom:1px solid rgba(255,255,255,.06)}
+.nx-top-left,.nx-top-right{background:rgba(23,26,32,.88)!important;border:1px solid rgba(255,255,255,.07)}
+.nx-top-title,.nx-topbar .nx-icon,.nx-view-title{color:var(--nx-text)!important}
+.nx-icon:active{background:var(--nx-panel-hover)!important}
+.nx-drawer,.nx-more-menu,.nx-plus-menu,.nx-composer,.nx-history-search,
+.nx-suggestion,.nx-answer-result,.nx-no-match,.nx-doc-row,.nx-doc-upload,
+.nx-programme-card,.nx-programme-section,.nx-analysis-intro,.nx-analysis-steps li,
+.nx-course-semester,.feature-card,.term-card,.list-card,.account-card,
+.settings-group,.studio-project-card,.modal,.modal-content,.reader-content,
+.search-bar,.quick-search,.nx-analysis-panel,.nx-course-row,.nx-studio-panel,
+.nx-studio-project-card,.nx-doc-backup-actions button,
+.nx-programme-resource-actions button,.learning-explore-actions button{
+  background-color:var(--nx-panel)!important;
+  color:var(--nx-text)!important;
+  border-color:var(--nx-line)!important;
+}
+.nx-drawer-item,.nx-more-menu button,.nx-plus-menu button,.nx-recent-chat{color:var(--nx-text)!important}
+.nx-more-menu button,.nx-plus-menu button{background:transparent!important}
+.nx-drawer-item:active,.nx-drawer-item.active,
+.nx-more-menu button:active,.nx-plus-menu button:active,
+.nx-recent-chat[aria-current=page],.nx-recent-chat:active,
+.nx-analysis-tabs button.active,.filter-chip.active,.library-tabs button.active{
+  background:var(--nx-panel-hover)!important;color:var(--nx-text)!important;
+}
+.nx-drawer-search,.nx-profile{border-color:var(--nx-line)!important}
+.nx-drawer-section,.nx-drawer-brand small,.nx-profile small,.nx-top-sub,
+.nx-view-title,.nx-answer-label,.nx-history-empty,.nx-doc-row small,
+.nx-doc-note,.nx-programme-card small,.nx-programme-section p,
+.nx-programme-section li,.nx-analysis-intro p,.nx-analysis-steps li small,
+.nx-course-row small,.nx-recent-chat span,.nx-home-welcome p,
+.nx-suggestion span,.nx-answer-result small{color:var(--nx-muted)!important}
+.nx-home-welcome h1,.page-intro h1,.reader-heading h1,
+.book-editor-head h1,.nx-answer-copy,.nx-answer-result b,
+.nx-home-welcome p,.nx-suggestion,.nx-suggestion b{color:var(--nx-text)!important}
+.nx-composer-wrap{
+  background:linear-gradient(180deg,rgba(15,17,21,0),rgba(15,17,21,.2) 36%,rgba(15,17,21,.96) 100%)!important;
+}
+.nx-composer{
+  background:var(--nx-panel)!important;border:1px solid #3a424e!important;
+  box-shadow:0 5px 24px rgba(0,0,0,.34)!important;
+}
+.nx-composer textarea,#nxPrompt{
+  background:transparent!important;color:var(--nx-text)!important;
+  caret-color:var(--nx-accent-strong)!important;
+}
+.nx-composer textarea::placeholder,#nxPrompt::placeholder{color:var(--nx-muted)!important}
+.nx-composer .nx-add{background:var(--nx-panel-hover)!important;color:var(--nx-text)!important}
+.nx-composer .nx-send{background:var(--nx-text)!important;color:var(--nx-bg)!important}
+.nx-user-message{background:var(--nx-panel-hover)!important;color:var(--nx-text)!important}
+.nx-answer-result{background:var(--nx-panel-raised)!important}
+.nx-answer-result span,.nx-answer-result small{color:var(--nx-muted)!important}
+.nx-language,.nx-doc-row button,.nx-analysis-tabs,.nx-programme-status{
+  background:var(--nx-panel-raised)!important;color:var(--nx-text)!important;border-color:var(--nx-line)!important;
+}
+.nx-language button:active{background:var(--nx-panel-hover)!important}
+.primary-btn,.modal-save,.nx-quiz-option.is-correct{
+  background:var(--nx-accent)!important;color:var(--nx-accent-ink)!important;border-color:var(--nx-accent)!important;
+}
+.text-btn,.tool-link,.card-arrow{color:var(--nx-accent-strong)!important}
+input,textarea,select{color-scheme:dark!important}
+input:not([type=checkbox]):not([type=radio]),textarea,select{
+  background-color:var(--nx-panel)!important;color:var(--nx-text)!important;border-color:var(--nx-line)!important;
+}
+#nxPrompt,.nx-composer textarea{background:transparent!important}
+input::placeholder,textarea::placeholder{color:var(--nx-muted)!important}
+button:disabled{opacity:.48;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--nx-accent-strong)!important;outline-offset:3px;
+}
+.toast{background:var(--nx-panel-raised)!important;color:var(--nx-text)!important;border-color:var(--nx-line)!important}
+::selection{background:rgba(216,170,104,.3);color:var(--nx-text)}
+@media(prefers-color-scheme:light){
+  html,body,.app-shell,.main-content,.view,#main{color-scheme:dark!important;background-color:var(--nx-bg)!important;color:var(--nx-text)!important}
 }

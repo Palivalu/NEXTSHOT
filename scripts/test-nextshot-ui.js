@@ -11,6 +11,13 @@ const root = path.resolve(__dirname, '../app/Gjuha-Filmike-Final/www');
 const workspaceShell = fs.readFileSync(path.join(root, 'workspace-shell.js'), 'utf8');
 assert.ok(workspaceShell.includes('id="nxDrawerBrandName">NEXTSHOT</span>'), 'static drawer fallback uses the canonical NEXTSHOT name');
 assert.ok(!workspaceShell.includes('id="nxDrawerBrandName">NEXT SHOT</span>'), 'obsolete spaced product name is not shipped');
+const workspaceCss = fs.readFileSync(path.join(root, 'workspace-shell.css'), 'utf8');
+const appCss = fs.readFileSync(path.join(root, 'app.css'), 'utf8');
+const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+assert.ok(workspaceCss.includes('--nx-bg:#0f1115') && workspaceCss.includes('--nx-panel:#171a20') && workspaceCss.includes('--nx-panel-raised:#1e232b'), 'dark theme defines a layered charcoal palette');
+assert.ok(!appCss.includes('fonts.googleapis.com'), 'offline app does not depend on remote Google Fonts');
+assert.ok(serviceWorker.includes("const CACHE='nextshot-v5';"), 'dark UI and offline stylesheet changes invalidate the previous service-worker cache');
+
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.mp4':'video/mp4'};
 const server = http.createServer((req,res)=>{
   let pathname;
@@ -65,12 +72,33 @@ async function seedBookRecoveryCase(page,mode){
     page.on('pageerror',e=>errors.push(e.stack||String(e)));
     await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
     await page.waitForSelector('#nxLanguageToggle');
+    const darkPalette = await page.evaluate(() => ({
+      background: getComputedStyle(document.body).backgroundColor,
+      drawer: getComputedStyle(document.querySelector('.nx-drawer')).backgroundColor,
+      composer: getComputedStyle(document.querySelector('.nx-composer')).backgroundColor,
+      scheme: getComputedStyle(document.documentElement).colorScheme
+    }));
+    assert.deepEqual(darkPalette, {
+      background: 'rgb(15, 17, 21)',
+      drawer: 'rgb(23, 26, 32)',
+      composer: 'rgb(23, 26, 32)',
+      scheme: 'dark'
+    }, 'the full app, drawer and composer use the same dark-first design system');
+
     const sourceIndex = await page.evaluate(async () => (await fetch('/content-index.json')).json());
     assert.equal(sourceIndex.appName, 'NEXTSHOT', 'content index metadata uses the platform name, not the Book I title');
     await page.waitForSelector('#nxCinemaFeed');
     assert.ok(await page.locator('#nxFeedCards .nx-feed-card').count()>0,'Cinema Feed renders local film concepts');
     await page.waitForFunction(()=>document.querySelectorAll('#nxFeedCards .nx-feed-card.has-source-media').length>0,{timeout:12000});
     assert.ok(await page.locator('#nxFeedCards .nx-feed-card.has-source-media').count()>0,'Cinema Feed reuses illustrations from the offline Albanian source book');
+    const quizCard = page.locator('#nxFeedCards .nx-feed-card').first();
+    const quizTitle = await quizCard.locator('.nx-feed-copy h2').innerText();
+    await quizCard.locator('[data-action="quiz"]').click();
+    await page.waitForSelector('.nx-feed-sheet [data-quiz-correct]');
+    const quizOptions = await page.locator('.nx-feed-sheet [data-quiz-correct]').allInnerTexts();
+    assert.ok(quizOptions.length>=1,'Cinema Feed quiz creates answer choices');
+    assert.ok(!quizOptions.some(option=>option.trim().startsWith(quizTitle+':')),'quiz choices contain clean definitions rather than repeating the term prefix');
+    await page.locator('.nx-feed-sheet .nx-sheet-close').click();
 
     // Simulate restart after each durable boundary of the book-import journal.
     await seedBookRecoveryCase(page,'final');
@@ -81,8 +109,10 @@ async function seedBookRecoveryCase(page,mode){
     await page.locator('#nxPrompt').focus();
     assert.equal(await page.locator('#nxMinimizeChat').isVisible(),true,'conversation overlay exposes minimize');
     assert.match(await page.locator('#nxTranscript').getAttribute('class'),/nx-feed-transcript/,'conversation transcript overlays the feed');
-    await page.locator('#nxPrompt').fill('sistemi 180 gradë');
+    await page.locator('#nxPrompt').fill('kuader ajror');
     await page.locator('#nxComposer').evaluate(el=>el.requestSubmit());
+    await page.waitForFunction(()=>document.querySelectorAll('#nxTranscript .nx-answer-result').length>0,{timeout:5000});
+    assert.match(await page.locator('#nxTranscript').innerText(),/kuadër ajror/i,'local assistant search matches Albanian diacritics when the query omits them');
     await page.waitForFunction(()=>{const id=localStorage.getItem('nextshot-active-conversation-v1');return (JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]').find(x=>x.id===id)?.feedContext?.termId||'').length>0;});
     assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]').some(x=>x.feedContext?.termId)),'conversation stores the current feed concept for later restoration');
     await page.locator('#nxMinimizeChat').click();
@@ -107,7 +137,7 @@ async function seedBookRecoveryCase(page,mode){
     // the test clicks through a real, visible modal layer rather than the feed.
     if (await page.locator('#nxMinimizeChat').isVisible()) await page.locator('#nxMinimizeChat').click();
     assert.equal(await page.locator('#nxTranscript').evaluate(el=>el.classList.contains('nx-feed-transcript')),false,'minimizing the conversation releases the Cinema Feed controls');
-    assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 17, 19)','application remains dark regardless of system theme');
+    assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(15, 17, 21)','application remains dark regardless of system theme');
     assert.equal(await page.locator('.nx-drawer-brand span').innerText(),'NEXTSHOT','Albanian in-app drawer name');
     await page.locator('#nxMenu').click();
     assert.equal(await page.locator('#nxDrawerBrandName').innerText(),'NEXTSHOT','Albanian in-app drawer name');

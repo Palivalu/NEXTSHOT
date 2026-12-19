@@ -167,7 +167,7 @@
   function createStudentNote(){if(typeof modal!=='function')return;modal('Shënim personal','<p>Shënimi ruhet lokalisht në bibliotekën tënde. Nuk ndryshon materialet zyrtare të NEXTSHOT.</p><div class="field"><label>TITULLI</label><input id="nxStudentNoteTitle" maxlength="100" placeholder="Titulli i shënimit"></div><div class="field"><label>SHËNIMI</label><textarea id="nxStudentNoteBody" rows="5" placeholder="Shkruaj idenë, pyetjen ose vërejtjen…"></textarea></div>','<button class="modal-cancel" onclick="closeModal()">Anulo</button><button class="modal-save" id="nxSaveStudentNote">Ruaj shënimin</button>');document.querySelector('#nxSaveStudentNote').onclick=()=>{const title=document.querySelector('#nxStudentNoteTitle').value.trim(),body=document.querySelector('#nxStudentNoteBody').value.trim();if(!title||!body){toast('Plotëso titullin dhe shënimin.');return;}saved.notes=saved.notes||{};saved.notes['note-'+(crypto.randomUUID?crypto.randomUUID():Date.now())]='['+title+'] '+body;persist();closeModal();toast('Shënimi u ruajt në bibliotekën tënde.');};}
   const transcript=make('section','nx-transcript');transcript.id='nxTranscript';let welcome=$('#homeView .nx-home-welcome');if(welcome)welcome.after(transcript);
   const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const clean=v=>String(v||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+  const clean=v=>String(v||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
   const loadHistory=()=>{try{return JSON.parse(localStorage.getItem('nextshot-conversation-v1')||'[]').slice(-30)}catch{return []}};
   const loadConversations=()=>{try{return JSON.parse(localStorage.getItem('nextshot-conversations-v1')||'[]').filter(x=>x&&Array.isArray(x.items))}catch{return []}};
   let conversations=loadConversations();
@@ -199,8 +199,11 @@
   $('#nxRecentChats').addEventListener('click',e=>{const del=e.target.closest('[data-chat-delete]');if(del){const id=del.dataset.chatDelete,lang=activeLang(),confirmText={sq:'Ta fshijmë këtë bisedë?',en:'Delete this conversation?',mk:'Да се избрише овој разговор?'};if(!confirm(confirmText[lang]||confirmText.sq))return;conversations=conversations.filter(x=>x.id!==id);if(activeConversationId===id){activeConversationId='';historyItems=[];try{localStorage.removeItem('nextshot-active-conversation-v1');localStorage.removeItem('nextshot-conversation-v1');}catch{}welcome?.classList.remove('nx-welcome-hidden');renderHistory();}try{localStorage.setItem('nextshot-conversations-v1',JSON.stringify(conversations));}catch{}renderRecentChats($('#nxHistorySearch').value);return;}const b=e.target.closest('[data-chat-id]');if(!b)return;persistConversation();const item=conversations.find(x=>x.id===b.dataset.chatId);if(!item)return;activeConversationId=item.id;historyItems=item.items.slice(-30);try{localStorage.setItem('nextshot-active-conversation-v1',activeConversationId);localStorage.setItem('nextshot-conversation-v1',JSON.stringify(historyItems));}catch{}if(typeof showView==='function')showView('home');welcome?.classList.add('nx-welcome-hidden');renderHistory();renderRecentChats($('#nxHistorySearch').value);close();});
   const startNewConversation=()=>{persistConversation();activeConversationId='';historyItems=[];try{localStorage.removeItem('nextshot-active-conversation-v1');localStorage.removeItem('nextshot-conversation-v1');}catch{}welcome?.classList.remove('nx-welcome-hidden');renderHistory();renderRecentChats();$('#nxPrompt').focus();};
   renderRecentChats();
+  const normalizeSearch=value=>clean(value).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase();
+  const searchStopWords=new Set(['dhe','per','nga','si','eshte','nje','me','ne','te','ka','cfare','the','and','for','from','with','what','how','does','do','is','are','was','were','of','to','in','on','at','by','as','or','but','that','this','it','which','can','could','should','za','vo','od','so','sto','kako']);
   const answerQuery=q=>{
-    const tokens=[...new Set(q.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>2))];
+    const normalizedQuery=normalizeSearch(q);
+    const tokens=[...new Set(normalizedQuery.split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>2&&!searchStopWords.has(x)))];
     if(!tokens.length)return [];
     const terms=typeof allTerms==='function'?allTerms():[];
     const checks=typeof DB!=='undefined'?(DB.checks||[]):[];
@@ -209,8 +212,11 @@
     const candidates=[];
     const add=(x,kind,extra={})=>{
       const title=clean(x.title||x.name||'Material pa titull'),body=clean([x.text,x.search,x.summary,x.instructions,x.description,x.content,x.caption,x.altText,x.fileName].filter(Boolean).join(' '));
-      const hay=(title+' '+body).toLocaleLowerCase();
-      const score=tokens.reduce((n,t)=>n+(title.toLocaleLowerCase().includes(t)?6:0)+(hay.includes(t)?1:0),0);
+      const normalizedTitle=normalizeSearch(title),normalizedBody=normalizeSearch(body);
+      const matched=tokens.filter(t=>normalizedTitle.includes(t)||normalizedBody.includes(t)).length;
+      if(!matched||(tokens.length>1&&matched<Math.ceil(tokens.length*.5)))return;
+      const titleMatches=tokens.filter(t=>normalizedTitle.includes(t)).length;
+      const score=(normalizedTitle.includes(normalizedQuery)?30:0)+(normalizedBody.includes(normalizedQuery)?12:0)+titleMatches*8+matched*2+(matched/tokens.length)*4;
       if(score)candidates.push({id:x.id,title,kind,snippet:(body||title).slice(0,230),score,...extra});
     };
     terms.forEach(x=>add(x,x.custom?'Material i shtuar':'Fjalor'));
