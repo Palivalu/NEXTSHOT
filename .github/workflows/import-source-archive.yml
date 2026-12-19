@@ -1,0 +1,296 @@
+name: Import verified Gjuha Filmike source and build NEXTSHOT
+
+# Re-run source verification, media-editor regression tests and NEXTSHOT Android build.
+
+on:
+  push:
+    branches: [development, main]
+    paths:
+      - ".github/workflows/**"
+      - "app/**"
+      - "scripts/**"
+      - "platform-data/**"
+      - "docs/**"
+      - "README.md"
+      - "source-archives/**"
+      - "android-res-overrides/**"
+      - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
+  pull_request:
+    branches: [development, main]
+    paths:
+      - ".github/workflows/**"
+      - "app/**"
+      - "scripts/**"
+      - "platform-data/**"
+      - "docs/**"
+      - "README.md"
+      - "source-archives/**"
+      - "android-res-overrides/**"
+      - "transfer-staging/Gjuha-Filmike-Final.zip.b64.*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nextshot-source-import
+  cancel-in-progress: true
+
+jobs:
+  import-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+          cmdline-tools-version: latest
+
+      - name: Reconstruct and verify source archive
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/nextshot-source source-archives app docs
+
+          if [ -f app/Gjuha-Filmike-Final/package.json ] && [ -f app/Gjuha-Filmike-Final/www/index.html ]; then
+            echo "Existing imported application found; validating retained source archive."
+            if [ -f source-archives/Gjuha-Filmike-Final.zip ]; then
+              actual=$(git hash-object source-archives/Gjuha-Filmike-Final.zip)
+              test "$actual" = "46beb8bd81577fcb3715426a0a4e2f7865db98a6"
+              unzip -tq source-archives/Gjuha-Filmike-Final.zip
+            fi
+          else
+            echo "No imported application found; reconstructing from staged transfer chunks."
+            test -f transfer-staging/Gjuha-Filmike-Final.zip.b64.00
+            cat transfer-staging/Gjuha-Filmike-Final.zip.b64.* | tr -d '\r\n' | base64 -d > /tmp/nextshot-source/Gjuha-Filmike-Final.zip
+            actual=$(git hash-object /tmp/nextshot-source/Gjuha-Filmike-Final.zip)
+            test "$actual" = "46beb8bd81577fcb3715426a0a4e2f7865db98a6"
+            unzip -tq /tmp/nextshot-source/Gjuha-Filmike-Final.zip
+            cp /tmp/nextshot-source/Gjuha-Filmike-Final.zip source-archives/
+            unzip -q /tmp/nextshot-source/Gjuha-Filmike-Final.zip -d app
+            test -f app/Gjuha-Filmike-Final/package.json
+            test -f app/Gjuha-Filmike-Final/www/index.html
+          fi
+
+          rm -rf transfer-staging
+      - name: Apply platform migration scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          WEB=app/Gjuha-Filmike-Final/www
+          cp platform-data/category-index.sq.json "$WEB/category-index.sq.json"
+          node scripts/build-2025-course-catalogue.js platform-data/accreditation/2025-course-catalogue-v1.csv "$WEB/2025-course-catalogue-v1.json"
+          node scripts/test-2025-course-catalogue.js
+
+          if grep -q 'const BOOK_ASSET_DB=' "$WEB/app.js" && grep -q 'id="bookEditorView"' "$WEB/index.html"; then
+            echo "Application migrations already present; skipping non-idempotent source transformations."
+          else
+            node scripts/apply-category-navigation.js "$WEB"
+            node scripts/apply-book-editor.js "$WEB"
+            node scripts/apply-book-reader.js "$WEB"
+            node scripts/apply-source-completions.js "$WEB"
+            node scripts/apply-media-path-fixes.js "$WEB"
+            node scripts/apply-mobile-experience.js "$WEB"
+            node --check scripts/apply-platform-redesign.js
+            node scripts/apply-platform-redesign.js "$WEB"
+            node scripts/apply-approved-terminology.js "$WEB"
+          fi
+
+          node scripts/apply-book-media-enhancements.js "$WEB"
+          node scripts/test-book-media-enhancements.js
+          node --check "$WEB/app.js"
+          node --check "$WEB/workspace-shell.js"
+
+          node scripts/validate-media-paths.js "$WEB"
+          node scripts/audit-content-media.js "$WEB"
+          node scripts/validate-content-schema.js
+          node scripts/validate-precache-completeness.js "$WEB"
+          node scripts/test-local-book-migration.js "$WEB"
+          node scripts/validate-source-completions.js "$WEB"
+          node scripts/validate-mobile-experience.js "$WEB"
+          node --check "$WEB/app.js"
+          node scripts/validate-platform-redesign.js "$WEB"
+          node scripts/validate-book-editor.js "$WEB"
+          node scripts/test-book-backup-migration.js
+          node scripts/test-backup-safety.js
+          node scripts/test-platform-search.js
+          node scripts/test-book-publication.js
+          node scripts/test-book-backup-transaction.js
+          node scripts/test-role-authorization-runtime.js
+          node scripts/test-book-media-import-recovery.js
+          node scripts/test-learning-graph.js
+          node scripts/validate-learning-graph.js platform-data/fixtures/learning-graph-v1.valid.json
+          node scripts/test-learning-ui.js
+          node scripts/validate-accreditation-register.js
+
+      - name: Verify educational content and offline media
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const www = 'app/Gjuha-Filmike-Final/www';
+          const content = JSON.parse(fs.readFileSync(path.join(www, 'content-index.json'), 'utf8'));
+          const map = JSON.parse(fs.readFileSync(path.join(www, 'category-index.sq.json'), 'utf8'));
+          const counts = {categories:0, placements:0, files:[]};
+          const walk = nodes => nodes.forEach(node => {
+            if (typeof node === 'string') { counts.placements++; counts.files.push(node); }
+            else { counts.categories++; walk(node.children || []); }
+          });
+          walk(map.tree);
+          const unique = new Set(counts.files);
+          if (content.terms.length !== 426) throw new Error('Glossary count mismatch: '+content.terms.length);
+          if (content.checks.length !== 35) throw new Error('Checklist count mismatch: '+content.checks.length);
+          if (content.supplements.length !== 11) throw new Error('Supplement count mismatch: '+content.supplements.length);
+          if (counts.categories !== 27 || counts.placements !== 136 || unique.size !== 113) throw new Error('Category map mismatch: '+JSON.stringify(counts));
+          const precache = JSON.parse(fs.readFileSync(path.join(www, 'precache-manifest.json'), 'utf8'));
+          const missing = precache.filter(item => item.startsWith('./') && !fs.existsSync(path.join(www, item.slice(2))));
+          if (missing.length) throw new Error('Offline precache contains missing files: '+missing.slice(0,20).join(', '));
+          console.log('Verified 426 glossary entries, 35 checklists, 11 supplements, 27 categories, 136 placements, 113 unique pages.');
+          console.log('Offline precache entries: '+precache.length+'; all local precache paths resolve.');
+          NODE
+
+      - name: Commit complete imported application
+        if: github.event_name == 'push' && github.ref == 'refs/heads/development'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | sed -n '1,80p'
+          if ! git diff --cached --quiet; then
+            git commit -m "Import verified NEXTSHOT application and offline media"
+            git fetch origin development
+            git rebase origin/development
+            git push origin HEAD:development
+          else
+            echo "Imported application already matches the committed development branch; no new commit required."
+          fi
+
+      - name: Install Node dependencies
+        working-directory: app/Gjuha-Filmike-Final
+        run: npm install --no-audit --no-fund
+
+      - name: Validate web application build
+        working-directory: app/Gjuha-Filmike-Final
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        working-directory: app/Gjuha-Filmike-Final
+        run: npx playwright install --with-deps chromium
+
+      - name: Run NEXTSHOT browser UI tests
+        working-directory: app/Gjuha-Filmike-Final
+        run: npm run test:ui
+
+      - name: Sync and verify Android identity
+        working-directory: app/Gjuha-Filmike-Final
+        run: |
+          set -euo pipefail
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+          node <<'NODE'
+          const fs = require('node:fs');
+          const gradle = 'android/app/build.gradle';
+          let source = fs.readFileSync(gradle, 'utf8');
+          if (!/applicationId\s+['"]mk\.gjuha\.filmike['"]/.test(source)) throw new Error('Android applicationId changed; refusing to produce a non-upgradeable APK.');
+          if (!/versionCode\s*(?:=\s*)?\d+/.test(source) || !/versionName\s*(?:=\s*)?['"][^'"]+['"]/.test(source)) throw new Error('Could not locate Android versionCode/versionName in generated Gradle config.');
+          source = source.replace(/versionCode\s*(?:=\s*)?\d+/, 'versionCode 4');
+          source = source.replace(/versionName\s*(?:=\s*)?['"][^'"]+['"]/, "versionName '1.2.2'");
+          fs.writeFileSync(gradle, source);
+          console.log('NEXTSHOT Android identity locked: mk.gjuha.filmike; versionCode 4; versionName 1.2.2');
+          NODE
+          mkdir -p android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/drawable android/app/src/main/res/values
+          cp ../../android-res-overrides/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/
+          cp ../../android-res-overrides/mipmap-anydpi-v26/ic_launcher_round.xml android/app/src/main/res/mipmap-anydpi-v26/
+          cp ../../android-res-overrides/drawable/ic_launcher_foreground.xml android/app/src/main/res/drawable/
+          cp ../../android-res-overrides/values/ic_launcher_background.xml android/app/src/main/res/values/
+          cp ../../android-res-overrides/values/strings.xml android/app/src/main/res/values/strings.xml
+          python3 -m venv /tmp/nextshot-icon-venv
+          /tmp/nextshot-icon-venv/bin/pip install --quiet pillow
+          /tmp/nextshot-icon-venv/bin/python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          source = Image.open("www/icons/icon-512.png").convert("RGBA")
+          root = Path("android/app/src/main/res")
+          for density, size in [("mdpi",48),("hdpi",72),("xhdpi",96),("xxhdpi",144),("xxxhdpi",192)]:
+              folder = root / ("mipmap-" + density)
+              folder.mkdir(parents=True, exist_ok=True)
+              icon = source.resize((size,size), Image.Resampling.LANCZOS)
+              icon.save(folder / "ic_launcher.png", optimize=True)
+              icon.save(folder / "ic_launcher_round.png", optimize=True)
+          print("Installed NEXTSHOT launcher icon in all legacy Android density buckets plus adaptive icon.")
+          PY
+
+      - name: Test non-destructive book backup migration
+        run: node scripts/test-book-backup-migration.js
+
+      - name: Build Android APK
+        working-directory: app/Gjuha-Filmike-Final/android
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Verify APK identity and packaged web assets
+        working-directory: app/Gjuha-Filmike-Final
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          unzip -t "$APK" >/dev/null
+          for asset in app.js workspace-shell.js app.css workspace-shell.css; do
+            cmp -s <(unzip -p "$APK" "assets/public/$asset") "www/$asset" || {
+              echo "APK does not contain the tested $asset"
+              exit 1
+            }
+          done
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$AAPT" dump badging "$APK" | grep -F "package: name='mk.gjuha.filmike' versionCode='4' versionName='1.2.2'"
+          sha256sum "$APK"
+          echo "Verified package identity, increasing version code, and exact tested web assets."
+
+      - name: Audit packaged Android permissions
+        working-directory: app/Gjuha-Filmike-Final
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          PERMISSIONS="$("$AAPT" dump permissions "$APK")"
+          printf '%s\n' "$PERMISSIONS"
+          UNEXPECTED=$(printf '%s\n' "$PERMISSIONS" | sed -n "s/.*name='\([^']*\)'.*/\1/p" | grep -Ev '^(android\.permission\.(INTERNET|ACCESS_NETWORK_STATE)|mk\.gjuha\.filmike\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)$' || true)
+          if [ -n "$UNEXPECTED" ]; then
+            echo "Unexpected Android permissions found:"
+            printf '%s\n' "$UNEXPECTED"
+            exit 1
+          fi
+          echo "Android permission audit passed: INTERNET/ACCESS_NETWORK_STATE plus the app-scoped AndroidX dynamic-receiver protection permission only."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXTSHOT-1.2.2-APK
+          path: app/Gjuha-Filmike-Final/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Package application source
+        run: zip -qr NEXTSHOT-application-source.zip app android-res-overrides docs platform-data scripts source-archives README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXTSHOT-application-source
+          path: NEXTSHOT-application-source.zip
+          if-no-files-found: error
+          retention-days: 30

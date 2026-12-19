@@ -1,0 +1,81 @@
+{
+  "format": "gjuha-filmike-books-backup",
+  "version": 1,
+  "exportedAt": "2026-12-16T14:30:00.000Z",
+  "books": [
+    {
+      "id": "book-fixture-1",
+      "name": "Libër prove",
+      "subtitle": "Test migrimi",
+      "author": "Ekipi testues",
+      "description": "Të dhëna sintetike për testim, jo material i përdoruesit.",
+      "status": "published",
+      "createdAt": "2026-12-15T10:00:00.000Z",
+      "updatedAt": "2026-12-16T10:00:00.000Z",
+      "coverAssetId": "asset-cover-1",
+      "chapters": [
+        {
+          "id": "chapter-fixture-1",
+          "title": "Kapitulli i parë",
+          "children": [
+            {
+              "id": "subchapter-fixture-1",
+              "title": "Nënkapitulli i parë",
+              "children": [],
+              "blocks": [
+                {
+                  "id": "block-video-1",
+                  "type": "video",
+                  "assetId": "asset-video-1",
+                  "fileName": "sample.mp4"
+                },
+                {
+                  "id": "block-pdf-1",
+                  "type": "pdf",
+                  "assetId": "asset-pdf-1",
+                  "fileName": "sample.pdf"
+                }
+              ]
+            }
+          ],
+          "blocks": [
+            {
+              "id": "block-text-1",
+              "type": "text",
+              "content": "Tekst prove."
+            },
+            {
+              "id": "block-image-1",
+              "type": "image",
+              "assetId": "asset-cover-1",
+              "fileName": "sample.png"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset-cover-1",
+      "name": "sample.png",
+      "type": "image/png",
+      "size": 68,
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/WioAAAAASUVORK5CYII="
+    },
+    {
+      "id": "asset-video-1",
+      "name": "sample.mp4",
+      "type": "video/mp4",
+      "size": 4,
+      "data": "data:video/mp4;base64,AAAA"
+    },
+    {
+      "id": "asset-pdf-1",
+      "name": "sample.pdf",
+      "type": "application/pdf",
+      "size": 14,
+      "data": "data:application/pdf;base64,JVBERi0xLjQKJUVPRg=="
+    }
+  ]
+}

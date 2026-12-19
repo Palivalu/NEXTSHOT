@@ -1,0 +1,114 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: course-catalogue-v1.csv>index,programmeId,rowNumber,courseCode,titleSource,semesterRoman,semesterNumber,weeklyLectureHours,weeklyExerciseHours,ects,courseType,sourceTable
+0,film-directing,1,814001,Филмска режија I / Regji filmi I,I,1,4.0,4.0,8,required-or-capstone,21
+1,film-directing,2,814002,Сценарио I / Skenar I,I,1,2.0,2.0,4,required-or-capstone,21
+2,film-directing,3,814003,Филмска глума I / Aktrim filmik I,I,1,2.0,2.0,4,required-or-capstone,21
+3,film-directing,4,814004,Основи на kинематографија I / Bazat e kinematografisë I,I,1,2.0,2.0,4,required-or-capstone,21
+4,film-directing,5,814005,Основи на монтажa I / Bazat e montazhës I,I,1,2.0,2.0,4,required-or-capstone,21
+5,film-directing,6,/,Изборен предмет (Табела 8.2),I,1,2.0,1.0,3,elective-placeholder,21
+6,film-directing,7,/,Изборен предмет (Табела 8.2),I,1,2.0,1.0,3,elective-placeholder,21
+7,film-directing,8,814010,Филмска режија II / Regji filmi II,II,2,4.0,4.0,8,required-or-capstone,21
+8,film-directing,9,814011,Сценарио II / Skenar II,II,2,2.0,2.0,4,required-or-capstone,21
+9,film-directing,10,814012,Филмска глума II / Aktrim filmik II,II,2,2.0,2.0,4,required-or-capstone,21
+10,film-directing,11,814013,Основи на kинематографија II / Bazat e kinematografisë II,II,2,2.0,2.0,4,required-or-capstone,21
+11,film-directing,12,814014,Основи на монтажa II Bazat e montazhës II,II,2,2.0,2.0,4,required-or-capstone,21
+12,film-directing,13,/,Изборен предмет (Табела 8.2),II,2,2.0,1.0,3,elective-placeholder,21
+13,film-directing,14,/,Изборен предмет (Табела 8.2),II,2,2.0,1.0,3,elective-placeholder,21
+14,film-directing,1,814019,Филмска режија III / Regji filmi III,III,3,4.0,4.0,8,required-or-capstone,22
+15,film-directing,2,814020,Сценарио III / Skenar III,III,3,2.0,2.0,4,required-or-capstone,22
+16,film-directing,3,814021,Филмска глума III / Aktrim filmik III,III,3,2.0,2.0,4,required-or-capstone,22
+17,film-directing,4,814022,Историја на филм I / Histori filmi I,III,3,2.0,2.0,4,required-or-capstone,22
+18,film-directing,5,814023,Дигитална пост-продукција I / Post-produksioni digjital I,III,3,2.0,2.0,4,required-or-capstone,22
+19,film-directing,6,/,Изборен предмет (Табела 8.2),III,3,2.0,1.0,3,elective-placeholder,22
+20,film-directing,7,/,Изборен предмет (Табела 8.2),III,3,2.0,1.0,3,elective-placeholder,22
+21,film-directing,8,814028,Филмска режија IV / Regji filmi IV,IV,4,4.0,4.0,8,required-or-capstone,22
+22,film-directing,9,814029,Сценарио IV / Skenar IV,IV,4,2.0,2.0,4,required-or-capstone,22
+23,film-directing,10,814030,Филмска глума IV / Aktrim filmik IV,IV,4,2.0,2.0,4,required-or-capstone,22
+24,film-directing,11,814031,Историја на филм II / Histori filmi II,IV,4,2.0,2.0,4,required-or-capstone,22
+25,film-directing,12,814032,Дигитална пост-продукција II / Post-produksioni digjital II,IV,4,2.0,2.0,4,required-or-capstone,22
+26,film-directing,13,/,Изборен предмет (Табела 8.2),IV,4,2.0,1.0,3,elective-placeholder,22
+27,film-directing,14,/,Изборен предмет (Табела 8.2),IV,4,2.0,1.0,3,elective-placeholder,22
+28,film-directing,1,814037,Филмска режија V / Regji filmi V,V,5,4.0,4.0,8,required-or-capstone,23
+29,film-directing,2,814038,Сценарио V / Skenar V,V,5,2.0,2.0,4,required-or-capstone,23
+30,film-directing,3,814039,Работа со актери I / Puna me аktor I,V,5,2.0,2.0,4,required-or-capstone,23
+31,film-directing,4,814040,Теорија на филм I / Teori filmi I,V,5,2.0,2.0,4,required-or-capstone,23
+32,film-directing,5,814041,Продукција I / Produksion I,V,5,2.0,2.0,4,required-or-capstone,23
+33,film-directing,6,/,Изборен предмет (Табела 8.2),V,5,2.0,1.0,3,elective-placeholder,23
+34,film-directing,7,/,Изборен предмет (Табела 8.2),V,5,2.0,1.0,3,elective-placeholder,23
+35,film-directing,8,814046,Филмска режија VI / Regji filmi VI,VI,6,4.0,4.0,8,required-or-capstone,23
+36,film-directing,9,814047,Сценарио VI / Skenar VI,VI,6,2.0,2.0,4,required-or-capstone,23
+37,film-directing,10,814048,Работа со актери II / Puna me аktor II,VI,6,2.0,2.0,4,required-or-capstone,23
+38,film-directing,11,814049,Теорија на филм II / Teori filmi II,VI,6,2.0,2.0,4,required-or-capstone,23
+39,film-directing,12,814050,Продукција II / Produksion II,VI,6,2.0,2.0,4,required-or-capstone,23
+40,film-directing,13,/,Изборен предмет (Табела 8.2),VI,6,2.0,1.0,3,elective-placeholder,23
+41,film-directing,14,/,Изборен предмет (Табела 8.2),VI,6,2.0,1.0,3,elective-placeholder,23
+42,film-directing,1,814055,Филмска режија VII / Regji filmi VII,VII,7,4.0,4.0,8,required-or-capstone,24
+43,film-directing,2,814056,Сценарио VII / Skenar VII,VII,7,2.0,2.0,4,required-or-capstone,24
+44,film-directing,3,814057,Работа со актери III / Puna me аktor III,VII,7,2.0,2.0,4,required-or-capstone,24
+45,film-directing,4,814058,Анализа на филм I / Analizë filmi I,VII,7,2.0,2.0,4,required-or-capstone,24
+46,film-directing,5,814059,Естетика I Estetikë I,VII,7,2.0,2.0,4,required-or-capstone,24
+47,film-directing,6,/,Изборен предмет (Табела 8.2),VII,7,2.0,1.0,3,elective-placeholder,24
+48,film-directing,7,/,Изборен предмет (Табела 8.2),VII,7,2.0,1.0,3,elective-placeholder,24
+49,film-directing,8,814064,Сценарио VIII / Skenar VIII,VIII,8,2.0,2.0,4,required-or-capstone,24
+50,film-directing,9,814065,Работа со актери VI / Puna me аktor VI,VIII,8,2.0,2.0,4,required-or-capstone,24
+51,film-directing,10,814066,Анализа на филм II / Analizë filmi II,VIII,8,2.0,1.0,3,required-or-capstone,24
+52,film-directing,11,814067,Естетика II / Estetikë II,VIII,8,2.0,1.0,3,required-or-capstone,24
+53,film-directing,12,814068,Дипломски труд / Филмска режија VIII Punim diplome / Regji filmi VIII,VIII,8,,,10,required-or-capstone,24
+54,film-directing,13,/,Изборен предмет (Табела 8.2),VIII,8,2.0,1.0,3,elective-placeholder,24
+55,film-directing,14,/,Изборен предмет (Табела 8.2),VIII,8,2.0,1.0,3,elective-placeholder,24
+56,acting,1,,Актерство I / Aktrim I,I,1,6.0,6.0,8,required-or-capstone,21
+57,acting,2,,Дикција I / Diksion I,I,1,2.0,2.0,4,required-or-capstone,21
+58,acting,3,,Сценски движења и танци I / Lëvizje dhe lojëra skenike I,I,1,2.0,2.0,4,required-or-capstone,21
+59,acting,4,,Филмска глума I / Aktrim filmik I,I,1,2.0,2.0,4,required-or-capstone,21
+60,acting,5,,Историја на светска драма и театар I / Historia e dramës dhe teatrit botëror I,I,1,2.0,2.0,4,required-or-capstone,21
+61,acting,6,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),I,1,2.0,1.0,3,elective-placeholder,21
+62,acting,7,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),I,1,2.0,1.0,3,elective-placeholder,21
+63,acting,8,,Актерство II / Aktrim II,II,2,6.0,6.0,8,required-or-capstone,21
+64,acting,9,,Дикција II / Diksion II,II,2,2.0,2.0,4,required-or-capstone,21
+65,acting,10,,Сценски движења и танци II / Lëvizje dhe lojëra skenike II,II,2,2.0,2.0,4,required-or-capstone,21
+66,acting,11,,Филмска глума II / Aktrim filmik II,II,2,2.0,2.0,4,required-or-capstone,21
+67,acting,12,,Историја на светска драма и театар II / Historia e dramës dhe teatrit botëror II,II,2,2.0,2.0,4,required-or-capstone,21
+68,acting,13,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),II,2,2.0,1.0,3,elective-placeholder,21
+69,acting,14,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),II,2,2.0,1.0,3,elective-placeholder,21
+70,acting,1,,Актерство III / Aktrim III,III,3,6.0,6.0,8,required-or-capstone,22
+71,acting,2,,Дикција III / Diksion III,III,3,2.0,2.0,4,required-or-capstone,22
+72,acting,3,,Сценски движења и танци III / Lëvizje dhe lojëra skenike III,III,3,2.0,2.0,4,required-or-capstone,22
+73,acting,4,,Филмска глума III / Aktrim filmik III,III,3,2.0,2.0,4,required-or-capstone,22
+74,acting,5,,Историја на светска драма и театар III / Historia e dramës dhe teatrit botëror III,III,3,2.0,2.0,4,required-or-capstone,22
+75,acting,6,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),III,3,2.0,1.0,3,elective-placeholder,22
+76,acting,7,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),III,3,2.0,1.0,3,elective-placeholder,22
+77,acting,8,,Актерство IV / Aktrim IV,IV,4,6.0,6.0,8,required-or-capstone,22
+78,acting,9,,Дикција IV / Diksion IV,IV,4,2.0,2.0,4,required-or-capstone,22
+79,acting,10,,Сценски движења и танци IV / Lëvizje dhe lojëra skenike IV,IV,4,2.0,2.0,4,required-or-capstone,22
+80,acting,11,,Филмска глума IV / Aktrim filmik IV,IV,4,2.0,2.0,4,required-or-capstone,22
+81,acting,12,,Историја на светска драма и театар IV / Historia e dramës dhe teatrit botëror IV,IV,4,2.0,2.0,4,required-or-capstone,22
+82,acting,13,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),IV,4,2.0,1.0,3,elective-placeholder,22
+83,acting,14,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),IV,4,2.0,1.0,3,elective-placeholder,22
+84,acting,1,,Актерство V / Aktrim V,V,5,6.0,6.0,8,required-or-capstone,23
+85,acting,2,,Дикција V / Diksion V,V,5,2.0,2.0,4,required-or-capstone,23
+86,acting,3,,Сценски движења и танци V / Lëvizje dhe lojëra skenike V,V,5,2.0,2.0,4,required-or-capstone,23
+87,acting,4,,Филмска глума V / Aktrim filmik V,V,5,2.0,2.0,4,required-or-capstone,23
+88,acting,5,,Основи на театарска режија I / Bazat e regjisë së teatrit I,V,5,2.0,2.0,4,required-or-capstone,23
+89,acting,6,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),V,5,2.0,1.0,3,elective-placeholder,23
+90,acting,7,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),V,5,2.0,1.0,3,elective-placeholder,23
+91,acting,8,,Актерство VI / Aktrim VI,VI,6,6.0,6.0,8,required-or-capstone,23
+92,acting,9,,Дикција VI / Diksion VI,VI,6,2.0,2.0,4,required-or-capstone,23
+93,acting,10,,Сценски движења и танци VI / Lëvizje dhe lojëra skenike VI,VI,6,2.0,2.0,4,required-or-capstone,23
+94,acting,11,,Филмска глума VI / Aktrim filmik VI,VI,6,2.0,2.0,4,required-or-capstone,23
+95,acting,12,,Основи на театарска режија II / Bazat e regjisë së teatrit II,VI,6,2.0,2.0,4,required-or-capstone,23
+96,acting,13,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),VI,6,2.0,1.0,3,elective-placeholder,23
+97,acting,14,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),VI,6,2.0,1.0,3,elective-placeholder,23
+98,acting,1,,Актерство VII / Aktrim VII,VII,7,6.0,6.0,8,required-or-capstone,24
+99,acting,2,,Дикција VII / Diksion VII,VII,7,2.0,2.0,4,required-or-capstone,24
+100,acting,3,,Сценски движења и танци VII / Lëvizje dhe lojëra skenike VII,VII,7,2.0,2.0,4,required-or-capstone,24
+101,acting,4,,Филмска глума VII / Aktrim filmik VII,VII,7,2.0,2.0,4,required-or-capstone,24
+102,acting,5,,Естетика I / Estetikë I,VII,7,2.0,2.0,4,required-or-capstone,24
+103,acting,6,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),VII,7,2.0,1.0,3,elective-placeholder,24
+104,acting,7,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),VII,7,2.0,1.0,3,elective-placeholder,24
+105,acting,8,,Дикција VIII / Diksion VIII,VIII,8,2.0,2.0,4,required-or-capstone,24
+106,acting,9,,Сценски движења и танци VIII / Lëvizje dhe lojëra skenike VIII,VIII,8,2.0,2.0,4,required-or-capstone,24
+107,acting,10,,Филмска глума VIII / Aktrim filmik VIII,VIII,8,2.0,1.0,3,required-or-capstone,24
+108,acting,11,,Естетика II / Estetikë II,VIII,8,2.0,1.0,3,required-or-capstone,24
+109,acting,12,,Дипломски труд (Aктерство VIII) / Punim diplome (Aktrim VIII),VIII,8,,,10,required-or-capstone,24
+110,acting,13,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),VIII,8,2.0,1.0,3,elective-placeholder,24
+111,acting,14,,Изборен предмет (називот на изборниот предмет се наведува во Табела 8.2),VIII,8,2.0,1.0,3,elective-placeholder,24

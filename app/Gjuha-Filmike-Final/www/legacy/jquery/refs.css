@@ -1,0 +1,18 @@
+/*
+ * Reference handling
+ */
+
+.cluetip-default {
+	background-color: #FFF;
+	border: 1px solid #AAA;
+}
+
+.cluetip-default .cluetip-outer {
+	background-color: #FFF;
+}
+
+span.tip {
+    text-decoration: none;
+    border-bottom: 1px dotted #033E8F;
+    color: #033E8F;
+}
