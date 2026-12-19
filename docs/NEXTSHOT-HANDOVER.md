@@ -11,7 +11,7 @@
 - **Product:** NEXTSHOT — FILM KNOWLEDGE. FOR LIFE.
 - **Operator details supplied by the owner:** PRIAM, Tetova, North Macedonia; artidramatik@gmail.com. Do not invent a legal suffix or street address.
 - **Production and active working branch:** `main`. Continue approved work directly on `main`; do not return to development-only workflows.
-- **Current main commit at this checkpoint:** `4ae2943efae9eb0ad70d05869db9211b1bad8552`.
+- **Latest tested application-code baseline:** `4ae2943efae9eb0ad70d05869db9211b1bad8552`. The later commits in this cleanup checkpoint only archive and rewrite handover documentation; use the live `main` branch page for the current HEAD.
 - **`development`:** fast-forwarded to the exact `main` commit on 19 December 2026. It is dormant/compatibility-only, not the working branch.
 - **Pull requests:** #1 German–Albanian editorial review, #2 Android Back/image viewer, and #3 platform/legal promotion are all closed as merged. Their approved work is represented on `main`.
 - **Historical branches:** `content/de-sq-editorial-review`, `fix/android-back-image-viewer`, and `legal/product-identity-privacy-v1` are superseded by the merged work on `main`. `release/nextshot-rc1` is stale and must not be merged: its workflow and precache manifest still reference the removed ChatGPT shell prototype. Branch deletion was not available through the connected GitHub actions; no historical branch was force-rewritten or deleted.
@@ -45,7 +45,7 @@ Preserve the twelve-volume collection plan from the historical handover. A catal
 
 ## 4. Verified content and repository inventory
 
-Latest main tree: **1,571 files** (1,610 tree entries including directories).
+Latest main tree after the handover archive: **1,572 files** (1,612 tree entries including directories).
 
 - 426 glossary entries.
 - 35 checklists (18 Check and 17 MCheck).
